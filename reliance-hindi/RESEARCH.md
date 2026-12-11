@@ -46,4 +46,4 @@ Items left out on purpose: unverified claims about political links, personal-lif
 Not used: "Dhirubhai Ambani Square" and "Reliance petrol pump" (Commons rate-limited the downloads, HTTP 429).
 
 ## Voice
-F5-Hindi-24KHz (SPRING Lab, IIT Madras, CC BY 4.0), a synthetic voice. Its reference clip is one of the model's own published samples, so no real person's voice is imitated. An earlier cut used Kokoro hm_psi; it was replaced because it sounded robotic and dropped aspirated consonants (भारत → "बारत").
+ElevenLabs (eleven_multilingual_v2), voice "Viraj". AI voice. Earlier cuts used Kokoro and then F5-Hindi; both were replaced for a more natural voice.
