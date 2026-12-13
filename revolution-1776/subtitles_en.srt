@@ -1,0 +1,443 @@
+1
+00:00:01,200 --> 00:00:02,121
+December 1776.
+
+2
+00:00:02,161 --> 00:00:06,540
+The American Revolution is five months old, and it is dying.
+
+3
+00:00:06,580 --> 00:00:10,076
+The army has been chased out of New York and across New Jersey.
+
+4
+00:00:10,116 --> 00:00:12,209
+Thousands of men are about to go home.
+
+5
+00:00:12,249 --> 00:00:15,577
+And on 18 December, George Washington writes to his brother:
+
+6
+00:00:15,617 --> 00:00:18,044
+“I think the game is pretty near up.”
+
+7
+00:00:20,324 --> 00:00:22,392
+Eight days later, everything changed.
+
+8
+00:00:22,432 --> 00:00:25,810
+This is the story of the ten weeks that nearly ended America
+
+9
+00:00:25,850 --> 00:00:27,361
+before it began.
+
+10
+00:00:36,261 --> 00:00:39,366
+In July, Congress had declared independence. In August,
+
+11
+00:00:39,406 --> 00:00:42,911
+the British arrived in New York with the largest expeditionary
+
+12
+00:00:42,951 --> 00:00:45,155
+force they had ever sent overseas.
+
+13
+00:00:45,195 --> 00:00:48,289
+Washington lost the Battle of Long Island on 27 August.
+
+14
+00:00:48,329 --> 00:00:50,682
+He escaped across the East River at night,
+
+15
+00:00:50,722 --> 00:00:53,351
+and then lost Manhattan, piece by piece.
+
+16
+00:00:53,531 --> 00:00:55,779
+On 16 November, Fort Washington fell.
+
+17
+00:00:55,819 --> 00:00:59,305
+Nearly 3,000 Americans surrendered in a single afternoon.
+
+18
+00:00:59,345 --> 00:01:02,273
+Four days later, the British crossed the Hudson,
+
+19
+00:01:02,313 --> 00:01:06,108
+and the Americans abandoned Fort Lee in such a hurry that they
+
+20
+00:01:06,148 --> 00:01:08,665
+left tents and supplies behind.
+
+21
+00:01:13,165 --> 00:01:16,660
+What followed was a retreat of more than 80 miles across New
+
+22
+00:01:16,700 --> 00:01:20,585
+Jersey, with the British under Lord Cornwallis close behind.
+
+23
+00:01:22,905 --> 00:01:23,838
+On 30 November,
+
+24
+00:01:23,878 --> 00:01:27,664
+the British commanders offered a pardon to any American who
+
+25
+00:01:27,704 --> 00:01:30,712
+would swear loyalty to the King within 60 days.
+
+26
+00:01:30,752 --> 00:01:34,604
+Across New Jersey, thousands of people took the offer.
+
+27
+00:01:35,154 --> 00:01:35,925
+By 8 December,
+
+28
+00:01:35,965 --> 00:01:38,995
+Washington's army had crossed the Delaware River into
+
+29
+00:01:39,035 --> 00:01:39,749
+Pennsylvania.
+
+30
+00:01:39,789 --> 00:01:41,486
+To stop the British following,
+
+31
+00:01:41,526 --> 00:01:44,847
+his men seized or destroyed every boat they could find for
+
+32
+00:01:44,887 --> 00:01:46,421
+miles along the river.
+
+33
+00:01:46,461 --> 00:01:47,906
+Then the news got worse.
+
+34
+00:01:47,946 --> 00:01:50,444
+Congress fled Philadelphia for Baltimore.
+
+35
+00:01:50,484 --> 00:01:53,663
+General Charles Lee, Washington's second in command,
+
+36
+00:01:53,703 --> 00:01:56,077
+was captured at a tavern in New Jersey.
+
+37
+00:01:56,117 --> 00:02:00,366
+And most of the army's enlistments would expire on 31 December.
+
+38
+00:02:01,116 --> 00:02:03,514
+The British settled into winter quarters,
+
+39
+00:02:03,554 --> 00:02:05,951
+in a chain of outposts across New Jersey.
+
+40
+00:02:05,991 --> 00:02:08,092
+One of them was the town of Trenton,
+
+41
+00:02:08,132 --> 00:02:10,291
+held by about 1,500 Hessian soldiers,
+
+42
+00:02:10,331 --> 00:02:13,369
+German troops hired by the British crown.
+
+43
+00:02:20,249 --> 00:02:23,511
+Marching with the retreat was a writer named Thomas Paine.
+
+44
+00:02:23,551 --> 00:02:26,814
+His pamphlet “Common Sense” had made him famous that year.
+
+45
+00:02:26,854 --> 00:02:28,651
+Now he wrote something new.
+
+46
+00:02:28,691 --> 00:02:30,069
+On 19 December 1776,
+
+47
+00:02:30,109 --> 00:02:34,041
+the first part of “The American Crisis” was published in
+
+48
+00:02:34,081 --> 00:02:34,963
+Philadelphia.
+
+49
+00:02:35,003 --> 00:02:36,736
+It opened with the words:
+
+50
+00:02:36,776 --> 00:02:40,175
+“These are the times that try men's souls.”
+
+51
+00:02:41,125 --> 00:02:44,057
+“The summer soldier and the sunshine patriot will,
+
+52
+00:02:44,097 --> 00:02:44,948
+in this crisis,
+
+53
+00:02:44,988 --> 00:02:48,693
+shrink from the service of their country; but he that stands by
+
+54
+00:02:48,733 --> 00:02:52,352
+it now, deserves the love and thanks of man and woman.”
+
+55
+00:02:53,702 --> 00:02:55,232
+According to tradition,
+
+56
+00:02:55,272 --> 00:02:59,395
+Washington had it read aloud to his troops in the days before
+
+57
+00:02:59,435 --> 00:03:00,145
+the attack.
+
+58
+00:03:00,185 --> 00:03:03,763
+Exactly how many heard it, and when, is not recorded.
+
+59
+00:03:03,803 --> 00:03:07,269
+This month, the essay turns 250 years old.
+
+60
+00:03:11,769 --> 00:03:13,389
+Washington's plan was a gamble.
+
+61
+00:03:13,429 --> 00:03:16,657
+Three columns would cross the Delaware on Christmas night and
+
+62
+00:03:16,697 --> 00:03:19,082
+converge on the British posts at dawn.
+
+63
+00:03:19,702 --> 00:03:22,547
+Washington's own column, about 2,400 men,
+
+64
+00:03:22,587 --> 00:03:24,798
+would cross at McConkey's Ferry,
+
+65
+00:03:24,838 --> 00:03:27,050
+nine miles upriver from Trenton,
+
+66
+00:03:27,090 --> 00:03:30,254
+with 18 cannon under Colonel Henry Knox.
+
+67
+00:03:30,704 --> 00:03:32,622
+The weather turned against them.
+
+68
+00:03:32,662 --> 00:03:36,293
+Ice choked the river, and a storm of snow and sleet blew in.
+
+69
+00:03:36,333 --> 00:03:39,596
+The other two columns could not get their guns across,
+
+70
+00:03:39,636 --> 00:03:40,575
+and turned back.
+
+71
+00:03:40,615 --> 00:03:42,472
+Washington did not know it yet.
+
+72
+00:03:42,512 --> 00:03:43,963
+He was on his own.
+
+73
+00:03:44,713 --> 00:03:47,632
+The crossing was meant to be finished by midnight.
+
+74
+00:03:47,672 --> 00:03:50,059
+It took until about three in the morning.
+
+75
+00:03:50,099 --> 00:03:52,722
+The men then marched nine miles in the storm.
+
+76
+00:03:52,762 --> 00:03:53,787
+Some had no shoes.
+
+77
+00:03:53,827 --> 00:03:55,622
+The countersign that night was:
+
+78
+00:03:55,662 --> 00:03:57,386
+“Victory or Death.”
+
+79
+00:04:02,486 --> 00:04:05,059
+Around eight in the morning of 26 December,
+
+80
+00:04:05,099 --> 00:04:08,883
+the Americans reached Trenton from two directions at once.
+
+81
+00:04:08,923 --> 00:04:11,912
+Knox's artillery fired down the two main streets.
+
+82
+00:04:11,952 --> 00:04:15,683
+The Hessians tried to form up in the open and were cut apart.
+
+83
+00:04:15,723 --> 00:04:19,720
+Their commander, Colonel Johann Rall, was mortally wounded.
+
+84
+00:04:21,600 --> 00:04:23,959
+The fighting was over in about an hour.
+
+85
+00:04:23,999 --> 00:04:25,866
+Around 20 Hessians were killed,
+
+86
+00:04:25,906 --> 00:04:28,081
+and roughly 900 were taken prisoner.
+
+87
+00:04:28,121 --> 00:04:31,059
+The exact counts vary between sources.
+
+88
+00:04:34,059 --> 00:04:36,270
+The Americans had only a handful of wounded.
+
+89
+00:04:36,310 --> 00:04:39,033
+One of them was a young lieutenant named James Monroe,
+
+90
+00:04:39,073 --> 00:04:41,259
+who would one day be president.
+
+91
+00:04:45,599 --> 00:04:47,763
+But the army was still about to dissolve.
+
+92
+00:04:47,803 --> 00:04:49,322
+On the last days of December,
+
+93
+00:04:49,362 --> 00:04:52,548
+Washington stood before his regiments and asked them to stay
+
+94
+00:04:52,588 --> 00:04:55,182
+six more weeks, for a bounty of ten dollars each.
+
+95
+00:04:55,222 --> 00:04:57,239
+Enough of them stepped forward.
+
+96
+00:04:57,789 --> 00:05:01,330
+On 2 January, Cornwallis caught Washington at Trenton again.
+
+97
+00:05:01,370 --> 00:05:04,612
+That night, the Americans left their campfires burning,
+
+98
+00:05:04,652 --> 00:05:08,702
+slipped around the British, and on 3 January won at Princeton.
+
+99
+00:05:09,452 --> 00:05:12,363
+Historians call these weeks the Ten Crucial Days.
+
+100
+00:05:12,403 --> 00:05:13,868
+They did not win the war,
+
+101
+00:05:13,908 --> 00:05:16,338
+which would last almost seven more years.
+
+102
+00:05:16,378 --> 00:05:20,591
+But they kept the army, and the idea of independence, alive.
+
+103
+00:05:27,171 --> 00:05:31,292
+The famous painting of the crossing was made in Germany in
+
+104
+00:05:31,332 --> 00:05:32,798
+1851, 75 years later.
+
+105
+00:05:32,838 --> 00:05:35,740
+The flag in it did not exist yet in 1776,
+
+106
+00:05:35,780 --> 00:05:39,901
+and no one would stand like that in a small boat in an icy
+
+107
+00:05:39,941 --> 00:05:41,141
+river.
+
+108
+00:05:42,101 --> 00:05:44,214
+The real story needed no decoration.
+
+109
+00:05:44,254 --> 00:05:47,861
+A beaten army, a pamphlet written in the middle of a retreat,
+
+110
+00:05:47,901 --> 00:05:51,210
+and one night when the people who were supposed to lose,
+
+111
+00:05:51,250 --> 00:05:52,450
+did not.
