@@ -1,0 +1,40 @@
+A Lost Land Lies Beneath the North Sea. What Sank It?
+
+In 1931 a fishing boat trawling off the coast of Norfolk pulled up a lump of peat with an antler point inside it, made by people who lived on land that is now under the North Sea.
+Archaeologists call that lost land Doggerland. We follow it from the Ice Age, when Britain was joined to Europe, through the rising seas, to the Storegga tsunami around 6200 BCE.
+Did one terrible wave finish Doggerland, or had the sea already drowned it? Scientists disagree, and we show the evidence on both sides.
+The animated sea-level maps use today's seabed with the water level changed. They are simplified: they ignore how the land itself has risen, sunk and been reshaped since.
+
+Chapters
+0:00 Intro: The Colinda Find
+0:37 The Ice Age Land
+1:07 A Green Lowland
+2:21 The Rising Sea
+3:07 The Wave from the North
+3:47 What Really Sank It?
+4:42 An Island Again
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Sources
+- H. Godwin and M. E. Godwin, "British Maglemose harpoon sites", Antiquity 7 (1933) (the Colinda point)
+- B. J. Coles, "Doggerland: a speculative survey", Proceedings of the Prehistoric Society 64 (1998)
+- V. Gaffney, K. Thomson and S. Fitch (eds.), Mapping Doggerland: The Mesolithic Landscapes of the Southern North Sea (Archaeopress, 2007)
+- J.-J. Hublin et al., "The first Neanderthal remains from an open-sea context", Journal of Human Evolution 57 (2009)
+- B. Weninger et al., "The catastrophic final flooding of Doggerland by the Storegga Slide tsunami", Documenta Praehistorica 35 (2008)
+- J. Walker et al., "A great wave: the Storegga tsunami and the end of Doggerland?", Antiquity 94 (2020): https://doi.org/10.15184/aqy.2020.49
+- S. Bondevik et al., "The Storegga Slide tsunami: comparing field observations with numerical simulations", Marine and Petroleum Geology 22 (2005)
+
+Image credits (all public domain, CC0 or CC BY; exact attributions)
+- Doggerland.png: James Walker, Vincent Gaffney, Simon Fitch, Merle Muru, Andrew Fraser, Martin Bates, Richard Bates, 'A great wave: the Storegga tsunami and the end of Doggerland?', Antiquity 94 (2020), Cambridge University Press. License: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). Source: https://commons.wikimedia.org/wiki/File:Doggerland.png
+- Trawer Hauling Nets.jpg: Robert K. Brigham, NOAA Photo Library (fish0813), August 1968. License: Public domain (US government work). Source: https://commons.wikimedia.org/wiki/File:Trawer_Hauling_Nets.jpg
+- Mammoth molars compared.jpg: after Louis Laurent Gabriel de Mortillet, in Robert Munro, Palaeolithic Man and Terramara Settlements in Europe (1912). License: Public domain. Source: https://commons.wikimedia.org/wiki/File:Mammoth_molars_compared.jpg
+- Terrain and seabed: Mapzen Terrain Tiles on AWS Open Data (https://registry.opendata.aws/terrain-tiles/), derived from ETOPO1, SRTM, GMTED2010, EU-DEM (produced using Copernicus data and information funded by the European Union) and other sources.
+- Ice-sheet outline, wave fronts, seismic channels and antler point: schematic illustrations made for this video.
+
+Music and sound
+- Original score composed for this video from CC0 sample libraries: VSCO 2 Community Edition (Versilian Studios, CC0) and VCSL (Versilian Community Sample Library, CC0). Sound effects generated procedurally.
+- Narration: AI voice generated with ElevenLabs.
+
+Disputed points are presented as disputed in the video. Dates in ancient history are approximate.
