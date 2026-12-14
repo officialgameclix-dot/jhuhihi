@@ -1,0 +1,383 @@
+1
+00:00:01,200 --> 00:00:03,691
+In the year 536, the sun went dim.
+
+2
+00:00:03,731 --> 00:00:07,861
+For more than a year, across Europe and the Middle East,
+
+3
+00:00:07,901 --> 00:00:10,559
+it shone weakly, like the moon.
+
+4
+00:00:11,309 --> 00:00:12,471
+Summers turned cold.
+
+5
+00:00:12,511 --> 00:00:13,433
+Harvests failed.
+
+6
+00:00:13,473 --> 00:00:14,755
+And within five years,
+
+7
+00:00:14,795 --> 00:00:18,150
+one of the deadliest pandemics in history arrived.
+
+8
+00:00:18,700 --> 00:00:19,123
+In 2018,
+
+9
+00:00:19,163 --> 00:00:22,419
+the medieval historian Michael McCormick told the journal
+
+10
+00:00:22,459 --> 00:00:25,947
+Science that it was the beginning of one of the worst periods
+
+11
+00:00:25,987 --> 00:00:29,479
+to be alive, if not the worst year. What happened?
+
+12
+00:00:38,379 --> 00:00:40,074
+The Roman Empire still existed,
+
+13
+00:00:40,114 --> 00:00:42,928
+ruled from Constantinople by the emperor Justinian.
+
+14
+00:00:42,968 --> 00:00:46,675
+His armies were fighting to win back Italy and North Africa.
+
+15
+00:00:47,225 --> 00:00:49,645
+With them traveled the historian Procopius.
+
+16
+00:00:49,685 --> 00:00:52,848
+In his history of the wars, he wrote about the year 536:
+
+17
+00:00:52,888 --> 00:00:55,651
+“the sun gave forth its light without brightness,
+
+18
+00:00:55,691 --> 00:00:58,272
+like the moon, during this whole year.”
+
+19
+00:00:59,422 --> 00:01:01,013
+And from that time, he added,
+
+20
+00:01:01,053 --> 00:01:04,389
+men were free “neither from war nor pestilence nor any other
+
+21
+00:01:04,429 --> 00:01:06,129
+thing leading to death.”
+
+22
+00:01:07,079 --> 00:01:07,577
+In Italy,
+
+23
+00:01:07,617 --> 00:01:11,406
+a Roman official named Cassiodorus wrote a letter full of alarm.
+
+24
+00:01:11,446 --> 00:01:13,021
+The sun had a bluish color.
+
+25
+00:01:13,061 --> 00:01:14,935
+At noon, people cast no shadows.
+
+26
+00:01:14,975 --> 00:01:18,436
+Summer had no warmth, and the crops would not ripen.
+
+27
+00:01:19,386 --> 00:01:21,763
+Other sources tell a similar story.
+
+28
+00:01:21,803 --> 00:01:26,823
+Irish annals record a “failure of bread” in the years after 536.
+
+29
+00:01:31,323 --> 00:01:34,241
+For centuries, no one knew what had caused it.
+
+30
+00:01:34,281 --> 00:01:38,039
+Theories included a comet, a meteorite, or a volcano.
+
+31
+00:01:38,589 --> 00:01:40,419
+The answer came from ice.
+
+32
+00:01:40,459 --> 00:01:44,831
+Polar ice sheets and mountain glaciers trap a record of the
+
+33
+00:01:44,871 --> 00:01:46,850
+air, year by year. In 2015,
+
+34
+00:01:46,890 --> 00:01:51,337
+a team led by Michael Sigl dated sulfate from large volcanic
+
+35
+00:01:51,377 --> 00:01:55,840
+eruptions in ice cores to 536, and again to around 540.
+
+36
+00:01:56,790 --> 00:02:00,551
+A volcanic eruption can throw sulfur high into the stratosphere.
+
+37
+00:02:00,591 --> 00:02:04,175
+There it forms a haze of tiny droplets that reflects sunlight
+
+38
+00:02:04,215 --> 00:02:07,178
+back into space, and cools the ground below.
+
+39
+00:02:08,828 --> 00:02:10,313
+Where was the volcano?
+
+40
+00:02:10,353 --> 00:02:11,561
+No one is certain.
+
+41
+00:02:11,601 --> 00:02:15,720
+Tiny glass particles in a Swiss glacier point to a source in
+
+42
+00:02:15,760 --> 00:02:18,077
+Iceland, or perhaps North America.
+
+43
+00:02:18,117 --> 00:02:20,573
+For the second eruption, around 540,
+
+44
+00:02:20,613 --> 00:02:23,900
+a leading candidate is Ilopango, in El Salvador,
+
+45
+00:02:23,940 --> 00:02:26,204
+but that too is debated.
+
+46
+00:02:30,904 --> 00:02:32,600
+Tree rings confirm the cold.
+
+47
+00:02:32,640 --> 00:02:34,584
+Trees grow less in cold summers,
+
+48
+00:02:34,624 --> 00:02:38,055
+and their rings from the years after 536 are some of the
+
+49
+00:02:38,095 --> 00:02:39,685
+narrowest on record.
+
+50
+00:02:40,435 --> 00:02:43,992
+A 2016 study of tree rings from the Alps and the Altai
+
+51
+00:02:44,032 --> 00:02:47,323
+mountains found summers cooling sharply after 536,
+
+52
+00:02:47,363 --> 00:02:50,588
+with a long cold period lasting until around 660.
+
+53
+00:02:50,628 --> 00:02:54,575
+The authors called it the Late Antique Little Ice Age.
+
+54
+00:02:55,725 --> 00:02:56,629
+How much colder?
+
+55
+00:02:56,669 --> 00:02:59,813
+The reconstructions suggest that, in the first decade,
+
+56
+00:02:59,853 --> 00:03:03,174
+summers in parts of Europe and Asia were around 2 degrees
+
+57
+00:03:03,214 --> 00:03:04,767
+Celsius colder than normal.
+
+58
+00:03:04,807 --> 00:03:06,477
+That may not sound like much,
+
+59
+00:03:06,517 --> 00:03:08,895
+but for farmers living close to the edge,
+
+60
+00:03:08,935 --> 00:03:12,955
+it could mean the difference between a harvest and famine.
+
+61
+00:03:17,655 --> 00:03:21,791
+Then, in 541, a new disease appeared at Pelusium, in Egypt.
+
+62
+00:03:21,831 --> 00:03:25,083
+The next year, it reached Constantinople.
+
+63
+00:03:26,133 --> 00:03:27,597
+Procopius was in the city,
+
+64
+00:03:27,637 --> 00:03:30,662
+and described the swellings in the groin and armpits.
+
+65
+00:03:30,702 --> 00:03:34,017
+He wrote that the dead at its height numbered 5,000 a day,
+
+66
+00:03:34,057 --> 00:03:35,679
+then 10,000, and more.
+
+67
+00:03:36,829 --> 00:03:40,082
+Even the emperor Justinian fell ill, and survived.
+
+68
+00:03:40,122 --> 00:03:43,567
+That is why we call it the Plague of Justinian.
+
+69
+00:03:44,117 --> 00:03:46,767
+For a long time, its cause was uncertain.
+
+70
+00:03:46,807 --> 00:03:50,834
+Then ancient DNA from burials of the period, first in Germany,
+
+71
+00:03:50,874 --> 00:03:53,524
+identified the bacterium Yersinia pestis,
+
+72
+00:03:53,564 --> 00:03:57,969
+the same germ that caused the Black Death 800 years later.
+
+73
+00:04:02,669 --> 00:04:04,114
+How many people died?
+
+74
+00:04:04,154 --> 00:04:06,907
+Here the experts sharply disagree.
+
+75
+00:04:08,157 --> 00:04:11,185
+Some historians have argued that the plague killed a quarter or
+
+76
+00:04:11,225 --> 00:04:13,523
+more of the population around the Mediterranean,
+
+77
+00:04:13,563 --> 00:04:15,520
+and helped end the ancient world.
+
+78
+00:04:16,270 --> 00:04:19,434
+Others, including Lee Mordechai and Merle Eisenberg,
+
+79
+00:04:19,474 --> 00:04:23,007
+argue that these numbers are exaggerated, and that papyri,
+
+80
+00:04:23,047 --> 00:04:23,377
+coins,
+
+81
+00:04:23,417 --> 00:04:27,135
+laws and pollen show no sign of a population collapse on that
+
+82
+00:04:27,175 --> 00:04:28,375
+scale.
+
+83
+00:04:28,845 --> 00:04:30,585
+Did the cold cause the plague?
+
+84
+00:04:30,625 --> 00:04:32,188
+That link is also unproven.
+
+85
+00:04:32,228 --> 00:04:35,807
+Some researchers suggest that a colder climate and famine may
+
+86
+00:04:35,847 --> 00:04:39,427
+have weakened people or changed how rodents and fleas spread.
+
+87
+00:04:39,467 --> 00:04:42,619
+Others say the timing could be coincidence.
+
+88
+00:04:47,319 --> 00:04:50,154
+What is not in doubt is what people saw.
+
+89
+00:04:50,194 --> 00:04:52,670
+A dim sun for a year. Cold summers.
+
+90
+00:04:52,710 --> 00:04:53,820
+Failed harvests.
+
+91
+00:04:53,860 --> 00:04:56,223
+And then a terrible disease.
+
+92
+00:04:56,973 --> 00:04:59,048
+Was 536 the worst year to be alive?
+
+93
+00:04:59,088 --> 00:05:02,673
+It is impossible to measure suffering across all of history.
+
+94
+00:05:02,713 --> 00:05:06,480
+But it is a year that left its mark everywhere: in the words of
+
+95
+00:05:06,520 --> 00:05:09,139
+eyewitnesses, in the rings of ancient trees,
+
+96
+00:05:09,179 --> 00:05:12,006
+and in the ice of the Alps and the poles.
