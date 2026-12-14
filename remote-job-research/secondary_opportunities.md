@@ -1,0 +1,29 @@
+# Secondary Opportunities: Score 75–84 (checked 14 Dec 2026)
+
+These are promising but each has one clear obstacle. The verification labels mean the same as in shortlist.md.
+
+| Company | Job title | Score | Salary | India eligibility | Main obstacle | Type | Verification | Apply |
+|---|---|---|---|---|---|---|---|---|
+| Clinic Success Partners | Meta Ads Media Buyer & Delivery Lead | 84 | **$3,000+/mo** | Confirmed ("anywhere", UK/EU hours) | Wants "real budgets" and GoHighLevel funnels; your spend is small | Contract | Listing-confirmed | [link](https://himalayas.app/companies/clinic-success-partners/jobs/meta-ads-media-buyer-delivery-lead) (expires 25 Dec) |
+| Alignerr | Marketing Task Author (AI training) | 84 | Not disclosed | Confirmed (India in a 10-country list) | Pay unknown; B2B/attribution focus | Contract | Listing-confirmed | [link](https://himalayas.app/companies/alignerr/jobs/marketing-task-author) |
+| Invisible Technologies | Business & Management Specialist, AI Trainer | 84 | $6–65/hr (set by location and experience) | Confirmed (worldwide) | Indian rates are usually at the low end of the range | Contract | Listing-confirmed | [link](https://himalayas.app/companies/inv/jobs/business-and-management-specialist-freelance-ai-trainer-project) |
+| Outsourcey | Social Media Marketing Specialist | 83 | Not disclosed | Confirmed (54 countries) | Australian (AEST) hours; pay probably low | Part-time, 20+ h/wk | Listing-confirmed | [link](https://himalayas.app/companies/outsourcey/jobs/social-media-marketing-specialist) |
+| Mercor | AI Annotation Specialist (English AI Safety) | 83 | $30/hr | Confirmed (107 countries) | Not marketing-related; work depends on projects | Contract | Listing-confirmed | [link](https://himalayas.app/companies/mercor/jobs/ai-annotation-specialist-fully-remote-up-to-30-hr) |
+| D2B (client: Kataki, NZ) | E-commerce & Digital Marketing Specialist | 80 | Not disclosed | Confirmed (54 countries) | Shopify and order operations (Odoo) not on your resume; NZ hours | Part-time 25–30 h, then full-time | Listing-confirmed | [link](https://himalayas.app/companies/d2b/jobs/e-commerce-digital-marketing-specialist) |
+| Forge HQ (Australia) | Account Manager (Meta Ads) | 80 | **$1,900/mo** | Confirmed ("anywhere") | Wants a design degree, Premiere/AE/Figma/Photoshop and Claude Code use; 3+ yrs Meta lead gen | Full-time contractor | Listing-confirmed (apply by email by **24 Dec**; the email must start with "Ducted") | [link](https://himalayas.app/companies/forge-hq/jobs/account-manager-meta-ads-6112624627) |
+| Syd Life AI | Growth Associate | 80 | $20k–40k/yr + equity | Confirmed ("anywhere") | 2–4 yrs content/ops; Figma decks | Consulting contract | Listing-confirmed | [careers.syd.life/careers/growth-associate](https://careers.syd.life/careers/growth-associate) (expires 22 Dec) |
+| Together Light Inc | Performance Marketing / Paid Ads Specialist | 79 | Not disclosed | Confirmed (India or US) | 3+ yrs across Meta, Google, TikTok and Bing, plus GTM ("or able to learn very fast") | Full-time | Listing-confirmed | [link](https://himalayas.app/companies/together-light-inc/jobs/performance-marketing-specialist-paid-ads-specialist) |
+| Hyre | Ads Specialist | 78 | Not disclosed | Confirmed (13 countries) | 3+ yrs of **both** Meta and Google Ads | Full-time | Listing-confirmed | [link](https://himalayas.app/companies/hyre/jobs/ads-specialist) |
+| Growthub Agency | Creative Strategist | 78 | Not disclosed | Worldwide (no restriction listed) | Wants proven creative-strategist experience; apply to the Junior role instead | Full-time | Listing-confirmed | [link](https://himalayas.app/companies/growthub-agency/jobs/creative-strategist) |
+| Mercor | Content Specialist (Task Writer) | 77 | $60/hr | Confirmed (107 countries) | Image-analysis tasks; asks for "advanced degree holders" (your MBA may count) | Contract | Listing-confirmed | [link](https://himalayas.app/companies/mercor/jobs/content-specialist-fully-remote-up-to-60-hr) |
+| micro1 | AI Video Evaluator | 77 | $12–15/hr | Confirmed (worldwide) | Robotics video judging, not marketing | Contract | Listing-confirmed | [link](https://himalayas.app/companies/micro1/jobs/ai-video-evaluator) |
+| Growthub Agency | UGC Manager | 76 | Not disclosed | Worldwide (no restriction listed) | Creator-management experience not on your resume | Full-time | Listing-confirmed | [link](https://himalayas.app/companies/growthub-agency/jobs/ugc-manager) |
+
+## Worth a stretch application
+- **Clinic Success Partners ($3,000+/mo):** apply if you can honestly describe how you'd decide to cut or scale ad sets, and can show any funnel or follow-up automation you've built (n8n or Make counts). Watch their role video first: the keyword they ask for is at the end of the job section.
+- **Forge HQ ($1,900/mo):** apply only if you can send 3–5 static ads and 2–3 edited videos you made yourself **without AI-generated imagery**. They reject portfolios that are mostly AI-generated.
+
+## Checked and rejected (scored below 75 or excluded)
+These are listed with reasons in `all_discovered_jobs.csv`. Examples: Kayzen Growth Analyst (74; needs programmatic/SQL), TechBiz Creative Strategist (74; needs a proven direct-response script track record), RWS search evaluators (73; verified but only $4–5/hr), Snapscale (healthcare ad experience mandatory), SME Careers Advertising Expert (5+ yrs), Colab (4+ yrs, agency mandatory), Darkroom (7+ yrs), ZipTalents (forex/casino experience mandatory), **VAme Media Buyer (excluded: LATAM-only despite a "worldwide" tag)**, Mercor Generalist Expert (excluded: US/Canada only).
+
+**Caution: Noventra Group Europe, "Paid Media Specialist" ($65–85k, worldwide, RemoteOK).** The company description is vague and the pay is unusually high for the stated requirements, which is a common pattern in fake job ads. Check the company independently before sharing any documents, and never pay a fee.
