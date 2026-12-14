@@ -1,0 +1,439 @@
+1
+00:00:01,200 --> 00:00:05,497
+5,000 years ago, on a flat plain in what is now southern Iraq,
+
+2
+00:00:05,537 --> 00:00:09,804
+people built something the world had never seen: cities.
+
+3
+00:00:10,054 --> 00:00:13,017
+They invented writing, written law, schools,
+
+4
+00:00:13,057 --> 00:00:15,542
+and some of the earliest known kings.
+
+5
+00:00:15,582 --> 00:00:17,589
+They called their land Kengir.
+
+6
+00:00:17,629 --> 00:00:19,139
+We call it Sumer.
+
+7
+00:00:19,889 --> 00:00:21,425
+And yet, again and again,
+
+8
+00:00:21,465 --> 00:00:24,072
+their cities and their empires fell apart.
+
+9
+00:00:24,112 --> 00:00:26,782
+Not once, but in a long chain of collapses.
+
+10
+00:00:26,822 --> 00:00:28,619
+So what went wrong?
+
+11
+00:00:37,519 --> 00:00:40,862
+It started with two rivers, the Tigris and the Euphrates.
+
+12
+00:00:40,902 --> 00:00:43,888
+The land between them is dry, but the soil is rich,
+
+13
+00:00:43,928 --> 00:00:44,837
+and with canals,
+
+14
+00:00:44,877 --> 00:00:48,342
+it could feed far more people than anywhere around it.
+
+15
+00:00:48,382 --> 00:00:49,536
+By around 3200 BCE,
+
+16
+00:00:49,576 --> 00:00:53,369
+the city of Uruk had grown into the largest settlement of its
+
+17
+00:00:53,409 --> 00:00:56,134
+time, and possibly the largest in the world.
+
+18
+00:00:56,174 --> 00:00:58,648
+Estimates of its population vary widely,
+
+19
+00:00:58,688 --> 00:01:01,866
+from about 20,000 to more than 50,000 people.
+
+20
+00:01:02,616 --> 00:01:04,668
+At its center stood huge temples.
+
+21
+00:01:04,708 --> 00:01:07,077
+Around them, workers received rations,
+
+22
+00:01:07,117 --> 00:01:10,057
+often measured out in mass-produced clay bowls,
+
+23
+00:01:10,097 --> 00:01:13,173
+which archaeologists find by the thousands.
+
+24
+00:01:14,323 --> 00:01:16,315
+To keep track of all this,
+
+25
+00:01:16,355 --> 00:01:20,223
+the people of Uruk began pressing signs into clay.
+
+26
+00:01:20,263 --> 00:01:24,209
+The earliest tablets, from around 3300 to 3100 BCE,
+
+27
+00:01:24,249 --> 00:01:26,866
+are mostly not stories or prayers.
+
+28
+00:01:26,906 --> 00:01:31,492
+They are accounts: grain, beer, sheep, and workers.
+
+29
+00:01:36,192 --> 00:01:38,253
+Sumer was never one country.
+
+30
+00:01:38,293 --> 00:01:41,254
+It was a patchwork of rival city-states:
+
+31
+00:01:41,294 --> 00:01:44,781
+Ur, Uruk, Lagash, Umma, Kish, Nippur, and more.
+
+32
+00:01:44,821 --> 00:01:49,283
+Each had its own god, its own ruler, and its own fields.
+
+33
+00:01:49,323 --> 00:01:51,906
+They fought each other over land and water.
+
+34
+00:01:51,946 --> 00:01:55,748
+Lagash and its neighbor Umma disputed a strip of fertile border
+
+35
+00:01:55,788 --> 00:01:57,029
+land for generations.
+
+36
+00:01:57,069 --> 00:01:58,005
+Around 2450 BCE,
+
+37
+00:01:58,045 --> 00:02:01,481
+a king of Lagash set up a stone monument to celebrate his
+
+38
+00:02:01,521 --> 00:02:01,969
+victory.
+
+39
+00:02:02,009 --> 00:02:05,653
+It shows vultures carrying away the heads of the dead.
+
+40
+00:02:06,603 --> 00:02:06,979
+At Ur,
+
+41
+00:02:07,019 --> 00:02:11,210
+archaeologists in the 1920s uncovered royal tombs filled with
+
+42
+00:02:11,250 --> 00:02:14,193
+gold, lapis lazuli and musical instruments,
+
+43
+00:02:14,233 --> 00:02:18,354
+and also the remains of dozens of attendants who were buried
+
+44
+00:02:18,394 --> 00:02:20,243
+with their rulers.
+
+45
+00:02:24,743 --> 00:02:28,579
+Around 2330 BCE, a ruler from the north, Sargon of Akkad,
+
+46
+00:02:28,619 --> 00:02:31,366
+conquered the Sumerian cities one by one.
+
+47
+00:02:31,406 --> 00:02:35,836
+He built what many historians call the world's first empire.
+
+48
+00:02:36,986 --> 00:02:38,730
+The exact dates are uncertain.
+
+49
+00:02:38,770 --> 00:02:41,882
+Mesopotamian chronology can shift by decades or more,
+
+50
+00:02:41,922 --> 00:02:44,591
+depending on which system scholars use.
+
+51
+00:02:45,141 --> 00:02:49,223
+His grandson Naram-Sin called himself king of the four corners
+
+52
+00:02:49,263 --> 00:02:50,087
+of the world.
+
+53
+00:02:50,127 --> 00:02:53,611
+But within a few generations, the empire broke apart,
+
+54
+00:02:53,651 --> 00:02:56,195
+sometime around 2200 to 2150 BCE.
+
+55
+00:02:56,745 --> 00:02:58,978
+Ancient writers blamed two things.
+
+56
+00:02:59,018 --> 00:03:02,924
+The Sumerian King List says kingship passed to the Gutians,
+
+57
+00:03:02,964 --> 00:03:05,264
+invaders from the Zagros mountains.
+
+58
+00:03:05,304 --> 00:03:07,470
+A later poem, the Curse of Agade,
+
+59
+00:03:07,510 --> 00:03:11,070
+blames Naram-Sin himself for offending the gods.
+
+60
+00:03:11,820 --> 00:03:15,373
+Modern scientists have added a third suspect: a severe drought
+
+61
+00:03:15,413 --> 00:03:18,444
+around 4,200 years ago, seen in some climate records.
+
+62
+00:03:18,484 --> 00:03:21,805
+Whether that drought caused the collapse is still debated.
+
+63
+00:03:21,845 --> 00:03:25,806
+Some sites were abandoned, while others nearby carried on.
+
+64
+00:03:30,506 --> 00:03:32,736
+Then Sumer rose one last time.
+
+65
+00:03:32,776 --> 00:03:36,899
+Around 2100 BCE, the city of Ur united the south again.
+
+66
+00:03:36,939 --> 00:03:41,058
+Historians call this state the Third Dynasty of Ur.
+
+67
+00:03:41,098 --> 00:03:42,499
+Its founder, Ur-Nammu,
+
+68
+00:03:42,539 --> 00:03:46,100
+built the great ziggurat whose ruins still stand at Ur.
+
+69
+00:03:46,140 --> 00:03:50,222
+A law code carrying his name is the oldest that survives.
+
+70
+00:03:51,772 --> 00:03:55,092
+His son Shulgi ran perhaps the most bureaucratic state of the
+
+71
+00:03:55,132 --> 00:03:55,864
+ancient world.
+
+72
+00:03:55,904 --> 00:03:59,059
+Tens of thousands of clay tablets record its deliveries of
+
+73
+00:03:59,099 --> 00:04:02,038
+animals, grain and labor, down to single sheep.
+
+74
+00:04:02,788 --> 00:04:06,269
+But the system depended on everything flowing to the center.
+
+75
+00:04:06,309 --> 00:04:09,726
+When the pressure came, it came from every side.
+
+76
+00:04:14,226 --> 00:04:16,206
+From the west came the Amorites,
+
+77
+00:04:16,246 --> 00:04:20,120
+semi-nomadic groups whom Sumerian texts describe as people who
+
+78
+00:04:20,160 --> 00:04:21,320
+did not know grain.
+
+79
+00:04:21,360 --> 00:04:24,855
+Ur's kings built a long defensive wall to keep them out.
+
+80
+00:04:24,895 --> 00:04:26,255
+It did not work.
+
+81
+00:04:26,805 --> 00:04:29,198
+Provinces stopped sending their taxes.
+
+82
+00:04:29,238 --> 00:04:33,232
+Letters from the last king, Ibbi-Sin, describe grain shortages,
+
+83
+00:04:33,272 --> 00:04:36,247
+and grain prices rising far above normal.
+
+84
+00:04:36,797 --> 00:04:38,959
+One of his own officials, Ishbi-Erra,
+
+85
+00:04:38,999 --> 00:04:40,923
+took control of the city of Isin,
+
+86
+00:04:40,963 --> 00:04:43,247
+and later made himself king there.
+
+87
+00:04:43,287 --> 00:04:46,673
+Then, in about 2004 BCE, an army from Elam,
+
+88
+00:04:46,713 --> 00:04:49,939
+in what is now western Iran, captured Ur.
+
+89
+00:04:49,979 --> 00:04:53,277
+Ibbi-Sin was led away into captivity.
+
+90
+00:04:54,027 --> 00:04:58,334
+A poem, the Lament for Ur, mourns the city: its walls breached,
+
+91
+00:04:58,374 --> 00:05:00,474
+its people dead in the streets,
+
+92
+00:05:00,514 --> 00:05:03,529
+and its gods abandoning their home.
+
+93
+00:05:08,629 --> 00:05:11,460
+So what happened to the world's first cities?
+
+94
+00:05:11,500 --> 00:05:13,119
+There was no single cause.
+
+95
+00:05:13,159 --> 00:05:15,480
+There were wars between rival cities,
+
+96
+00:05:15,520 --> 00:05:19,308
+empires that grew too centralized, outsiders at the borders,
+
+97
+00:05:19,348 --> 00:05:21,676
+and perhaps a changing climate.
+
+98
+00:05:22,426 --> 00:05:24,851
+Some scholars also point to farming itself.
+
+99
+00:05:24,891 --> 00:05:27,774
+Centuries of irrigation can leave salt in the soil.
+
+100
+00:05:27,814 --> 00:05:31,270
+Old research suggested that this pushed farmers from wheat to
+
+101
+00:05:31,310 --> 00:05:32,990
+the more salt-tolerant barley.
+
+102
+00:05:33,030 --> 00:05:35,053
+That idea has since been challenged,
+
+103
+00:05:35,093 --> 00:05:37,621
+and the evidence is still argued over.
+
+104
+00:05:38,571 --> 00:05:41,096
+And the cities did not simply vanish.
+
+105
+00:05:41,136 --> 00:05:44,077
+People lived in Ur for another 1,500 years.
+
+106
+00:05:44,117 --> 00:05:48,168
+Sumerian stopped being spoken, but scribes kept copying it,
+
+107
+00:05:48,208 --> 00:05:50,984
+like Latin, for almost 2,000 years.
+
+108
+00:05:51,934 --> 00:05:54,562
+The world's first cities fell apart many times.
+
+109
+00:05:54,602 --> 00:05:57,513
+What lasted was what they invented: the city itself,
+
+110
+00:05:57,553 --> 00:05:59,095
+and the written word.

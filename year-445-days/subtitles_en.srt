@@ -1,0 +1,411 @@
+1
+00:00:01,200 --> 00:00:01,918
+In 46 BCE,
+
+2
+00:00:01,958 --> 00:00:06,545
+the people of Rome lived through the longest year in recorded
+
+3
+00:00:06,585 --> 00:00:07,152
+history.
+
+4
+00:00:07,192 --> 00:00:08,983
+It lasted 445 days.
+
+5
+00:00:09,733 --> 00:00:10,968
+It was not a mistake.
+
+6
+00:00:11,008 --> 00:00:13,760
+It was a repair job, ordered by Julius Caesar,
+
+7
+00:00:13,800 --> 00:00:17,974
+and it gave us the calendar most of the world still uses today.
+
+8
+00:00:18,524 --> 00:00:21,210
+To understand why Rome needed a year that long,
+
+9
+00:00:21,250 --> 00:00:25,157
+you have to understand how badly its calendar had broken.
+
+10
+00:00:34,487 --> 00:00:37,801
+The traditional Roman year had only 355 days,
+
+11
+00:00:37,841 --> 00:00:40,948
+about ten days short of a solar year.
+
+12
+00:00:41,898 --> 00:00:45,278
+To keep it in line with the seasons, Roman priests,
+
+13
+00:00:45,318 --> 00:00:46,149
+the pontiffs,
+
+14
+00:00:46,189 --> 00:00:50,307
+were supposed to insert an extra month every other year or so,
+
+15
+00:00:50,347 --> 00:00:51,446
+of 22 or 23 days.
+
+16
+00:00:51,486 --> 00:00:53,860
+It was called the intercalary month,
+
+17
+00:00:53,900 --> 00:00:56,329
+sometimes known as Mercedonius.
+
+18
+00:00:57,079 --> 00:00:58,800
+But the decision was political.
+
+19
+00:00:58,840 --> 00:01:02,207
+A longer year meant more time in office for the officials in
+
+20
+00:01:02,247 --> 00:01:05,387
+power, and the pontiffs could add the month, or skip it,
+
+21
+00:01:05,427 --> 00:01:08,276
+to help their friends or hurt their enemies.
+
+22
+00:01:08,826 --> 00:01:11,466
+During the civil wars of the 50s and 40s BCE,
+
+23
+00:01:11,506 --> 00:01:13,372
+the extra months were neglected.
+
+24
+00:01:13,412 --> 00:01:15,278
+By the time Caesar took control,
+
+25
+00:01:15,318 --> 00:01:18,792
+the calendar had drifted roughly three months away from the
+
+26
+00:01:18,832 --> 00:01:19,268
+seasons.
+
+27
+00:01:19,308 --> 00:01:22,902
+The official harvest festivals were falling at the wrong time
+
+28
+00:01:22,942 --> 00:01:24,018
+of year.
+
+29
+00:01:28,718 --> 00:01:30,635
+Caesar was not just a general.
+
+30
+00:01:30,675 --> 00:01:34,158
+He was also Rome's chief priest, the Pontifex Maximus,
+
+31
+00:01:34,198 --> 00:01:37,093
+so the calendar was his responsibility.
+
+32
+00:01:37,813 --> 00:01:40,763
+According to the Roman writer Pliny the Elder,
+
+33
+00:01:40,803 --> 00:01:44,337
+he took advice from an astronomer from Alexandria named
+
+34
+00:01:44,377 --> 00:01:45,637
+Sosigenes. In Egypt,
+
+35
+00:01:45,677 --> 00:01:49,667
+a year of 365 days had been used for thousands of years.
+
+36
+00:01:50,417 --> 00:01:52,190
+The new plan was simple.
+
+37
+00:01:52,230 --> 00:01:54,532
+Every year would have 365 days,
+
+38
+00:01:54,572 --> 00:01:57,781
+with one extra day added every fourth year.
+
+39
+00:01:57,821 --> 00:02:01,797
+That gives an average of 365 and a quarter days.
+
+40
+00:02:02,947 --> 00:02:03,520
+But first,
+
+41
+00:02:03,560 --> 00:02:06,895
+the old calendar had to be brought back to the seasons.
+
+42
+00:02:06,935 --> 00:02:09,559
+And that meant one enormous year.
+
+43
+00:02:13,859 --> 00:02:18,008
+So 46 BCE got its regular intercalary month of 23 days,
+
+44
+00:02:18,048 --> 00:02:20,369
+and then two more extra months,
+
+45
+00:02:20,409 --> 00:02:25,177
+inserted between November and December, of 33 and 34 days.
+
+46
+00:02:26,657 --> 00:02:29,650
+355, plus 23, plus 67: 445 days.
+
+47
+00:02:29,690 --> 00:02:34,388
+The figure comes from the Roman writer Censorinus,
+
+48
+00:02:34,428 --> 00:02:37,621
+and most historians accept it.
+
+49
+00:02:38,971 --> 00:02:41,994
+Later writers called it the last year of confusion.
+
+50
+00:02:42,034 --> 00:02:45,178
+For ordinary Romans, it meant fifteen months of rent,
+
+51
+00:02:45,218 --> 00:02:46,860
+wages and taxes to sort out,
+
+52
+00:02:46,900 --> 00:02:49,472
+and a lot of uncertainty about dates.
+
+53
+00:02:50,022 --> 00:02:53,588
+The new Julian calendar began on 1 January 45 BCE.
+
+54
+00:02:53,628 --> 00:02:55,391
+Not everyone was pleased.
+
+55
+00:02:55,431 --> 00:02:56,977
+According to Plutarch,
+
+56
+00:02:57,017 --> 00:03:01,449
+when someone remarked that a constellation would rise the next
+
+57
+00:03:01,489 --> 00:03:05,478
+day, the orator Cicero replied: yes, by decree.
+
+58
+00:03:11,078 --> 00:03:13,497
+Caesar did not live to see it work.
+
+59
+00:03:13,537 --> 00:03:15,604
+He was killed in March 44 BCE.
+
+60
+00:03:15,644 --> 00:03:20,029
+That same year, his birth month, Quintilis, was renamed Julius.
+
+61
+00:03:20,069 --> 00:03:21,543
+We call it July.
+
+62
+00:03:22,563 --> 00:03:24,301
+Then the priests made a mistake.
+
+63
+00:03:24,341 --> 00:03:25,857
+Counting the way Romans did,
+
+64
+00:03:25,897 --> 00:03:29,024
+they added the leap day every third year instead of every
+
+65
+00:03:29,064 --> 00:03:29,413
+fourth.
+
+66
+00:03:29,453 --> 00:03:33,192
+Within about 36 years, three leap days too many had crept in.
+
+67
+00:03:34,842 --> 00:03:38,387
+Augustus fixed it by skipping leap years for a time.
+
+68
+00:03:38,427 --> 00:03:43,025
+The month Sextilis was later renamed in his honor: August.
+
+69
+00:03:47,525 --> 00:03:49,976
+But the Julian year had a tiny flaw.
+
+70
+00:03:50,016 --> 00:03:54,128
+The real solar year is about eleven minutes shorter than 365
+
+71
+00:03:54,168 --> 00:03:55,833
+and a quarter days.
+
+72
+00:03:56,583 --> 00:04:00,624
+Eleven minutes a year adds up to about one full day every 128
+
+73
+00:04:00,664 --> 00:04:01,026
+years.
+
+74
+00:04:01,066 --> 00:04:03,234
+By the 1500s, the spring equinox,
+
+75
+00:04:03,274 --> 00:04:05,308
+which fixes the date of Easter,
+
+76
+00:04:05,348 --> 00:04:09,110
+had slipped about ten days earlier on the calendar.
+
+77
+00:04:09,860 --> 00:04:13,416
+In 1582, Pope Gregory XIII issued a new rule.
+
+78
+00:04:13,456 --> 00:04:15,734
+Ten days were simply deleted.
+
+79
+00:04:15,774 --> 00:04:21,079
+In Rome, Thursday 4 October was followed by Friday 15 October.
+
+80
+00:04:22,229 --> 00:04:23,949
+And to stop the drift,
+
+81
+00:04:23,989 --> 00:04:28,829
+century years would only be leap years if they divide by 400.
+
+82
+00:04:28,869 --> 00:04:32,989
+That is why 1600 and 2000 were leap years, but 1700,
+
+83
+00:04:33,029 --> 00:04:35,469
+1800 and 1900 were not.
+
+84
+00:04:40,369 --> 00:04:42,397
+Catholic countries switched at once.
+
+85
+00:04:42,437 --> 00:04:45,717
+Protestant and Orthodox countries took much longer.
+
+86
+00:04:48,097 --> 00:04:51,322
+Britain and its American colonies changed in 1752.
+
+87
+00:04:51,362 --> 00:04:55,240
+Wednesday 2 September was followed by Thursday 14 September.
+
+88
+00:04:55,280 --> 00:04:57,199
+That is why George Washington,
+
+89
+00:04:57,239 --> 00:05:00,007
+born on 11 February under the old calendar,
+
+90
+00:05:00,047 --> 00:05:02,748
+celebrated his birthday on the 22nd.
+
+91
+00:05:05,078 --> 00:05:07,199
+You may have heard that Britons rioted,
+
+92
+00:05:07,239 --> 00:05:09,027
+demanding their eleven days back.
+
+93
+00:05:09,067 --> 00:05:12,296
+Historians have found little evidence that those riots ever
+
+94
+00:05:12,336 --> 00:05:13,536
+happened.
+
+95
+00:05:13,935 --> 00:05:17,378
+Russia switched only in 1918, after the revolution.
+
+96
+00:05:17,418 --> 00:05:21,408
+That is why the October Revolution of 1917 is remembered in
+
+97
+00:05:21,448 --> 00:05:22,023
+November.
+
+98
+00:05:22,063 --> 00:05:24,780
+Greece made the change in 1923.
+
+99
+00:05:29,480 --> 00:05:32,308
+Today's Gregorian calendar is still not perfect.
+
+100
+00:05:32,348 --> 00:05:35,745
+It is off by about one day every 3,000 years or so.
+
+101
+00:05:36,495 --> 00:05:41,428
+But every leap day, and every month from January to December,
+
+102
+00:05:41,468 --> 00:05:46,645
+goes back to a decision made in Rome, and to one very long year:
+
+103
+00:05:46,685 --> 00:05:48,665
+445 days, in 46 BCE.
