@@ -1,0 +1,22 @@
+The Best Chart Ever Drawn? Napoleon's 1812 Disaster
+
+In 1869 the retired French engineer Charles Joseph Minard drew Napoleon's invasion of Russia on a single page. The tan band is the army going in, its width proportional to the number of men; the black band is the retreat; below it, the temperature. Edward Tufte called it possibly "the best statistical graphic ever drawn".
+All numbers in this Short are Minard's own, read off his chart (422,000 at the Niemen, 100,000 at Moscow, 50,000 to 28,000 at the Berezina, about 10,000 at the end, -30 degrees Reaumur on 6 December). Modern estimates of the army's size and losses differ.
+
+#shorts #history #napoleon #dataviz #1812 #charts
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Sources
+- Charles Joseph Minard, "Carte figurative des pertes successives en hommes de l'Armee Francaise dans la campagne de Russie 1812-1813" (1869)
+- Edward R. Tufte, The Visual Display of Quantitative Information (Graphics Press, 1983)
+- Wikipedia, "French invasion of Russia": https://en.wikipedia.org/wiki/French_invasion_of_Russia
+
+Image credits
+- Charles Joseph Minard, Carte figurative (1869). Public domain. https://commons.wikimedia.org/wiki/File:Minard.png
+- Animation, labels and highlights: original, made for this Short.
+
+Music and sound
+- Original score made for this Short from CC0 sample libraries: VSCO 2 Community Edition and VCSL (Versilian Studios, CC0). Sound effects generated procedurally.
+- Narration: AI voice generated with ElevenLabs.
