@@ -1,0 +1,39 @@
+{
+ "voice": "TX3LPaxmHKxFdv7VOQHJ",
+ "stability": 0.32,
+ "style": 0.6,
+ "speed": 1.1,
+ "lead": 0.2,
+ "gap": 0.1,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "c01",
+   "say": "Some Roman concrete has survived for nearly two thousand years. So what's the secret?"
+  },
+  {
+   "id": "c02",
+   "say": "For a long time, scientists thought the little white lumps inside it were a mistake, just bad mixing."
+  },
+  {
+   "id": "c03",
+   "say": "But in 2023, researchers found those lumps of lime are the trick."
+  },
+  {
+   "id": "c04",
+   "say": "When a crack forms and rainwater seeps in, it hits one of those lumps."
+  },
+  {
+   "id": "c05",
+   "say": "The lime dissolves, the water fills with calcium, and new crystals grow right inside the crack, sealing it shut."
+  },
+  {
+   "id": "c06",
+   "say": "The researchers think the Romans mixed in quicklime while it was hot, which left those lumps behind."
+  },
+  {
+   "id": "c07",
+   "say": "And in seawater, Roman concrete even grows a rare crystal called tobermorite that helps it resist cracking."
+  }
+ ]
+}

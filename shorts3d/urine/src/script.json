@@ -1,0 +1,43 @@
+{
+ "voice": "TX3LPaxmHKxFdv7VOQHJ",
+ "stability": 0.32,
+ "style": 0.6,
+ "speed": 1.1,
+ "lead": 0.2,
+ "gap": 0.1,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "u01",
+   "say": "In ancient Rome, if you wanted a clean toga, someone had to stomp on it in pee."
+  },
+  {
+   "id": "u02",
+   "say": "Laundries called fullonicae collected urine from pots around the city."
+  },
+  {
+   "id": "u03",
+   "say": "Stale urine breaks down into ammonia, which cuts through grease and dirt and helps whiten wool."
+  },
+  {
+   "id": "u04",
+   "say": "Workers stood in tubs of it and trampled the cloth with their feet."
+  },
+  {
+   "id": "u05",
+   "say": "Then the cloth was rinsed in clean water, and it came out bright."
+  },
+  {
+   "id": "u06",
+   "say": "Urine was so valuable that Emperor Vespasian put a tax on it."
+  },
+  {
+   "id": "u07",
+   "say": "When his son complained, Vespasian held up a gold coin and asked if it smelled. It didn't. Yet it came from urine."
+  },
+  {
+   "id": "u08",
+   "say": "That's where the saying comes from: money doesn't smell."
+  }
+ ]
+}

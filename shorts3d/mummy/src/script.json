@@ -1,0 +1,39 @@
+{
+ "voice": "TX3LPaxmHKxFdv7VOQHJ",
+ "stability": 0.32,
+ "style": 0.6,
+ "speed": 1.1,
+ "lead": 0.2,
+ "gap": 0.1,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "m01",
+   "say": "Ancient Egyptians had a disgusting way to get rid of the brain."
+  },
+  {
+   "id": "m02",
+   "say": "Before a body was mummified, embalmers pushed a long metal tool up through the nose,"
+  },
+  {
+   "id": "m03",
+   "say": "punched through the bone behind it, and went straight into the skull."
+  },
+  {
+   "id": "m04",
+   "say": "Then they stirred the brain until it turned into liquid, and tilted the body so it drained out through the nose."
+  },
+  {
+   "id": "m05",
+   "say": "The Greek writer Herodotus said they used an iron hook. But modern scans suggest a rod that liquefied the brain instead."
+  },
+  {
+   "id": "m06",
+   "say": "One CT scan even found the tool still stuck inside a mummy's skull!"
+  },
+  {
+   "id": "m07",
+   "say": "The brain was thrown away, the skull was rinsed, and the body was dried in natron salt for seventy days."
+  }
+ ]
+}

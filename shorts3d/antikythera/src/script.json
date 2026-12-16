@@ -1,0 +1,39 @@
+{
+ "voice": "TX3LPaxmHKxFdv7VOQHJ",
+ "stability": 0.32,
+ "style": 0.6,
+ "speed": 1.1,
+ "lead": 0.2,
+ "gap": 0.1,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "a01",
+   "say": "In 1901, sponge divers pulled a lump of corroded bronze out of a shipwreck near the Greek island of Antikythera."
+  },
+  {
+   "id": "a02",
+   "say": "A year later, someone spotted a gear wheel hidden inside it."
+  },
+  {
+   "id": "a03",
+   "say": "Today it's called the oldest known analogue computer."
+  },
+  {
+   "id": "a04",
+   "say": "Built more than two thousand years ago, it had at least thirty bronze gears."
+  },
+  {
+   "id": "a05",
+   "say": "You turned a hand crank, and the gears moved pointers on its dials."
+  },
+  {
+   "id": "a06",
+   "say": "It could predict eclipses decades in advance, and even track the cycle of the ancient Olympic Games."
+  },
+  {
+   "id": "a07",
+   "say": "In 2005, X-ray scans finally revealed gears and writing hidden inside the broken pieces."
+  }
+ ]
+}

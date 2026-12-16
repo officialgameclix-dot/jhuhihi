@@ -1,0 +1,43 @@
+{
+ "voice": "TX3LPaxmHKxFdv7VOQHJ",
+ "stability": 0.32,
+ "style": 0.6,
+ "speed": 1.1,
+ "lead": 0.2,
+ "gap": 0.1,
+ "tail": 1.0,
+ "lines": [
+  {
+   "id": "n01",
+   "say": "In 1953, a fourteen-year-old paperboy in Brooklyn got paid with a nickel that felt way too light."
+  },
+  {
+   "id": "n02",
+   "say": "He dropped it, and it popped open."
+  },
+  {
+   "id": "n03",
+   "say": "Inside was a tiny piece of microfilm, covered in numbers."
+  },
+  {
+   "id": "n04",
+   "say": "The FBI got hold of it, but nobody could crack the code."
+  },
+  {
+   "id": "n05",
+   "say": "The coin was weird too. Its front was from 1948, but its back was made during World War Two."
+  },
+  {
+   "id": "n06",
+   "say": "For four years, the case went nowhere. Then in 1957, a Soviet agent named Reino Häyhänen defected."
+  },
+  {
+   "id": "n07",
+   "say": "The nickel was a message from Moscow that he'd picked up from a secret drop, and then spent by accident!"
+  },
+  {
+   "id": "n08",
+   "say": "His information led the FBI to the spy known as Rudolf Abel, who was later traded for the American pilot Francis Gary Powers."
+  }
+ ]
+}
