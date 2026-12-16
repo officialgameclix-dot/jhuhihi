@@ -88,7 +88,7 @@ export function blob(parent, o = {}) {
   const armL = limb(bodyG, [-.88, .05, 0], .75, .15, m), armR = limb(bodyG, [.88, .05, 0], .75, .15, m);
   armL.rotation.z = -.35; armR.rotation.z = .35;
   const legL = limb(g, [-.38, .55, 0], .38, .17, m), legR = limb(g, [.38, .55, 0], .38, .17, m);
-  const api = { g, bodyG, body, eyeL, eyeR, armL, armR, legL, legR, brows, mat: m,
+  const api = { g, bodyG, body, eyeL, eyeR, armL, armR, legL, legR, brows, mat: m, smileM: smile, openM: open, flatM: flat, mouthG,
     mouth(kind) { smile.visible = kind === 'smile'; open.visible = kind === 'open'; flat.visible = kind === 'flat'; },
     look(x, y) { eyeL.look(x, y); eyeR.look(x, y); },
     idle(t, amt = 1) { bodyG.scale.set(1 + Math.sin(t * 3) * .015 * amt, 1 - Math.sin(t * 3) * .02 * amt, 1); bodyG.position.y = 1.25 + Math.sin(t * 3) * .03 * amt; },

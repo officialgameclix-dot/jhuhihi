@@ -21,7 +21,7 @@ import * as L from './lib.js';
 const {THREE}=L;
 const slug=new URLSearchParams(location.search).get('slug');
 const TL=await (await fetch(`${slug}/timeline.json`)).json();
-const BEATS=(await import(`./scenes/${slug}.js`)).default(L);
+const BEATS=(await import(`./scenes/${slug}.js`).catch(()=>import('./scenes/generic.js'))).default(L,TL);
 if(BEATS.length!==TL.beats.length) throw new Error(`beat count mismatch ${BEATS.length} vs ${TL.beats.length}`);
 
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
@@ -63,9 +63,9 @@ window.renderAt=(t)=>{
   floor.visible=B.floor!==null;if(B.floor)floorMat.color.set(B.floor);
   hemi.intensity=1.1;sun.intensity=2.6;fill.intensity=.7;renderer.toneMappingExposure=1.05;
   // camera: dolly in + gentle sway
-  const c=B.cam||{p:[0,2.2,8],l:[0,1.3,0],d:.12};const k=L.easeIO(lt/dur)*(c.d??.12);
+  const c=B.cam||{p:[0,2.2,8],l:[0,1.3,0],d:.12};const u=Math.min(1,lt/dur);const k=(0.5*L.easeIO(u)+0.5*u)*(c.d??.12);
   const p=new THREE.Vector3(...c.p),l=new THREE.Vector3(...c.l);
-  p.lerp(l,k);p.x+=Math.sin(t*.7)*.08;p.y+=Math.sin(t*.9)*.05;
+  p.lerp(l,k);p.x+=Math.sin(t*.7)*.14+Math.sin(t*1.9)*.03;p.y+=Math.sin(t*.9)*.08;
   cam.position.copy(p);cam.lookAt(l);
   // pop-in on cut
   const pop=bi?0.94+0.06*L.back(lt/0.28):1;B.root.scale.setScalar(pop);

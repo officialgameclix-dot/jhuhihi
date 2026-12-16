@@ -1,6 +1,7 @@
 import json,subprocess
 SP=1.12
-for s in json.load(open("shorts.json")):
+import sys
+for s in json.load(open(sys.argv[1] if len(sys.argv)>1 else "shorts.json")):
     d=s["slug"]; al=json.load(open(f"{d}/align.json")); a=al["a"]; text=al["text"]
     ch=a["characters"]; st=a["character_start_times_seconds"]; en=a["character_end_times_seconds"]
     assert "".join(ch)==text

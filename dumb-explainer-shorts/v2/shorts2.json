@@ -1,0 +1,3517 @@
+[
+ {
+  "slug": "06-why-is-the-sky-blue",
+  "title": "Why Is the Sky Blue?",
+  "beats": [
+   {
+    "say": "Why is the sky blue?! And no, it is NOT reflecting the ocean!",
+    "label": "SKY BLUE",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "bubbles": true,
+     "a": [
+      [
+       "blob",
+       {
+        "act": "lookup",
+        "mouth": "open"
+       }
+      ],
+      [
+       "sun",
+       {
+        "pos": [
+         2,
+         5,
+         -4
+        ],
+        "s": 0.7
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Here's the thing. Sunlight looks white, but it's actually EVERY color mixed together!",
+    "label": "ALL COLORS",
+    "vis": {
+     "sky": "space",
+     "floor": null,
+     "cam": "center",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "sun",
+       {
+        "pos": [
+         -2.2,
+         2.4,
+         -1
+        ],
+        "s": 0.8
+       }
+      ],
+      [
+       "light",
+       {
+        "from": [
+         -1.6,
+         1.8,
+         0
+        ],
+        "to": [
+         3,
+         -3,
+         0
+        ],
+        "speed": 0.45
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "When that light crashes into our air, it smacks into tiny gas molecules and bounces all over the place!",
+    "label": "SCATTERING",
+    "vis": {
+     "sky": "blue",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "molecules",
+       {
+        "pos": [
+         0.6,
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "light",
+       {
+        "mode": "scatter",
+        "from": [
+         -3.5,
+         2.5,
+         0
+        ],
+        "to": [
+         3.5,
+         -3,
+         0
+        ],
+        "speed": 0.4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And blue light has shorter, choppier waves, so it gets bounced around WAY more than red!",
+    "label": "BLUE BOUNCES MORE",
+    "vis": {
+     "sky": "blue",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "molecules",
+       {
+        "pos": [
+         0,
+         0,
+         0
+        ],
+        "n": 10
+       }
+      ],
+      [
+       "light",
+       {
+        "mode": "scatter",
+        "colors": [
+         "#3fa9ff",
+         "#3fa9ff",
+         "#7b5cff",
+         "#ff4d4d"
+        ],
+        "from": [
+         -3.5,
+         2.5,
+         0
+        ],
+        "to": [
+         3.5,
+         -3,
+         0
+        ],
+        "speed": 0.5,
+        "n": 30
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So blue light ends up coming at you from every single direction in the sky. Boom. Blue sky!",
+    "label": "BLUE EVERYWHERE",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "jump",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ],
+      [
+       "light",
+       {
+        "mode": "rain",
+        "colors": [
+         "#3fa9ff",
+         "#7b5cff",
+         "#5bc0ff"
+        ],
+        "n": 34,
+        "speed": 0.45
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And at sunset, light travels through way more air. The blue gets scattered away, and you're left with orange and red!",
+    "label": "SUNSET",
+    "vis": {
+     "sky": "sunset",
+     "floor": "#e3b27a",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.9,
+         0,
+         0.5
+        ],
+        "act": "idle",
+        "eyes": "half",
+        "look": [
+         0.5,
+         0.3
+        ]
+       }
+      ],
+      [
+       "sun",
+       {
+        "pos": [
+         1.4,
+         1.4,
+         -5
+        ],
+        "low": true,
+        "anim": "fall",
+        "dist": 1.2,
+        "dur": 4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So the sky is basically air playing pinball with sunlight. How cool is that?!",
+    "label": "AIR PINBALL",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "bubbles": true,
+     "a": [
+      [
+       "blob",
+       {
+        "act": "laugh",
+        "mouth": "open"
+       }
+      ],
+      [
+       "sun",
+       {
+        "pos": [
+         2.2,
+         4.6,
+         -4
+        ],
+        "s": 0.6,
+        "face": true
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "07-why-do-we-yawn",
+  "title": "Why Do We Yawn?",
+  "beats": [
+   {
+    "say": "Why do we yawn?! Here's the crazy part: scientists STILL argue about it!",
+    "label": "YAWN",
+    "vis": {
+     "sky": "night",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "yawn",
+        "mouth": "open"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "For years people said it's to get more oxygen. But when researchers gave people extra oxygen, they yawned just as much!",
+    "label": "NOT OXYGEN",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.9,
+         0,
+         0
+        ],
+        "act": "yawn",
+        "mouth": "open"
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.6,
+         2.2,
+         0.5
+        ],
+        "s": 0.7
+       }
+      ],
+      [
+       "burst",
+       {
+        "pos": [
+         1.6,
+         2.2,
+         0
+        ],
+        "color": "#9fe6ff",
+        "n": 16,
+        "every": 2
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "One of the best ideas right now? Yawning cools your brain down, like a tiny air conditioner!",
+    "label": "BRAIN COOLING",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "brain",
+       {
+        "temp": "cold",
+        "eyes": true,
+        "pulse": "#bfe6ff"
+       }
+      ],
+      [
+       "drops",
+       {
+        "color": "#ffffff",
+        "n": 24,
+        "w": 5,
+        "h": 5,
+        "size": 0.07,
+        "speed": 0.4,
+        "pos": [
+         0,
+         -2,
+         -1
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "A big yawn pulls in a huge gulp of air and gets your blood pumping, which may help your brain stay at the right temperature!",
+    "label": "RIGHT TEMPERATURE",
+    "vis": {
+     "sky": "red",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "brain",
+       {
+        "pos": [
+         -0.9,
+         0.3,
+         0
+        ],
+        "s": 0.8,
+        "temp": "warm"
+       }
+      ],
+      [
+       "thermo",
+       {
+        "pos": [
+         1.7,
+         0.2,
+         0.5
+        ],
+        "from": 1.9,
+        "to": 0.8
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And the wildest part: yawning is contagious! Just seeing someone yawn makes you want to yawn too!",
+    "label": "CONTAGIOUS",
+    "vis": {
+     "sky": "night",
+     "cam": "wide",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -1.4,
+         0,
+         0
+        ],
+        "act": "yawn",
+        "mouth": "open",
+        "ry": 0.4
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         1.5,
+         0,
+         -0.2
+        ],
+        "act": "yawn",
+        "mouth": "open",
+        "color": "#b48cff",
+        "ry": -0.4,
+        "seed": 2
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Even reading about yawning can do it. So be honest. Are you yawning right now?",
+    "label": "GOTCHA",
+    "vis": {
+     "sky": "purple",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "point",
+        "mouth": "smile",
+        "brows": true,
+        "look": [
+         0,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "08-what-happens-if-you-swallow-gum",
+  "title": "What Happens If You Swallow Gum?",
+  "beats": [
+   {
+    "say": "What happens if you swallow gum?! Does it really stay in your stomach for seven years?!",
+    "label": "SWALLOWED GUM",
+    "vis": {
+     "sky": "pink",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.8,
+         0,
+         0
+        ],
+        "act": "shrug",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         1.6,
+         2.4,
+         0.5
+        ],
+        "face": true,
+        "anim": "float"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Nope! That is a total myth, and I love busting it!",
+    "label": "MYTH",
+    "vis": {
+     "sky": "red",
+     "cam": "mid",
+     "a": [
+      [
+       "gum",
+       {
+        "pos": [
+         -1,
+         1.3,
+         0
+        ],
+        "s": 1.4,
+        "face": true,
+        "anim": "bob"
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.3,
+         1.8,
+         0.5
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Okay, it's true your stomach can't break down gum base. It's made to be super tough and stretchy!",
+    "label": "CAN'T DIGEST",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "stomach",
+       {
+        "glass": true,
+        "face": true,
+        "s": 1.3
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         0.1,
+         -0.2,
+         0.3
+        ],
+        "s": 0.6,
+        "anim": "bob"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "But here's the thing. Your gut doesn't NEED to digest it. It just keeps squeezing it along, like everything else!",
+    "label": "KEEP MOVING",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "centerwide",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          -3,
+          2,
+          0
+         ],
+         [
+          2,
+          1.5,
+          0
+         ],
+         [
+          -2,
+          0,
+          0
+         ],
+         [
+          2,
+          -1,
+          0
+         ],
+         [
+          -1,
+          -2.5,
+          0
+         ]
+        ],
+        "color": "#ff9eb1",
+        "glass": true,
+        "items": 3,
+        "itemColor": "#ff7ab8",
+        "itemSize": 0.3,
+        "speed": 0.18,
+        "squeeze": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "A few days later, it just comes out the other end. Bye bye, gum!",
+    "label": "BYE GUM",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -1,
+         0,
+         0
+        ],
+        "act": "wave",
+        "mouth": "smile"
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         1.5,
+         0.8,
+         0.4
+        ],
+        "face": true,
+        "anim": [
+         "fly"
+        ],
+        "from": [
+         1.5,
+         0.8,
+         0.4
+        ],
+        "s": 0.9
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         3.5,
+         0.5,
+         -0.5
+        ],
+        "face": true,
+        "anim": [
+         "fly"
+        ],
+        "from": [
+         1.6,
+         0.8,
+         0.4
+        ],
+        "dur": 3
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "The only real danger is swallowing a TON of gum all at once, especially for little kids. That can cause a blockage. So chew, then spit!",
+    "label": "CHEW THEN SPIT",
+    "vis": {
+     "sky": "kitchen",
+     "cam": "mid",
+     "a": [
+      [
+       "gum",
+       {
+        "pos": [
+         -1.3,
+         0.5,
+         0
+        ],
+        "s": 0.7
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         -0.4,
+         0.5,
+         0.2
+        ],
+        "s": 0.7
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         0.5,
+         0.5,
+         0
+        ],
+        "s": 0.7
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         -0.8,
+         1.2,
+         0.1
+        ],
+        "s": 0.7
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         0,
+         1.2,
+         0
+        ],
+        "s": 0.7,
+        "face": true
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         1.5,
+         0.5,
+         0.3
+        ],
+        "s": 0.7
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "09-why-do-we-get-brain-freeze",
+  "title": "Why Do We Get Brain Freeze?",
+  "beats": [
+   {
+    "say": "Why do you get brain freeze?! Ice cream should NOT be able to hurt your head!",
+    "label": "BRAIN FREEZE",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.7,
+         0,
+         0
+        ],
+        "act": "eat",
+        "mouth": "open",
+        "eyes": "big",
+        "brows": true
+       }
+      ],
+      [
+       "icecream",
+       {
+        "pos": [
+         1.2,
+         2.1,
+         0.8
+        ],
+        "s": 0.7
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "It starts when something really cold hits the roof of your mouth.",
+    "label": "ROOF OF MOUTH",
+    "vis": {
+     "sky": "blue",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "idle",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ],
+      [
+       "drops",
+       {
+        "color": "#bfe6ff",
+        "n": 14,
+        "w": 2,
+        "h": 3,
+        "pos": [
+         0,
+         0.6,
+         1.2
+        ],
+        "size": 0.1,
+        "speed": 0.8
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "The blood vessels up there suddenly tighten from the cold, then quickly widen again to warm everything back up!",
+    "label": "BLOOD VESSELS",
+    "vis": {
+     "sky": "red",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          -3,
+          0.5,
+          0
+         ],
+         [
+          0,
+          -0.3,
+          0
+         ],
+         [
+          3,
+          0.5,
+          0
+         ]
+        ],
+        "color": "#e0243a",
+        "r": 0.5,
+        "items": 6,
+        "itemColor": "#ff8a8a",
+        "speed": 0.4,
+        "squeeze": true
+       }
+      ],
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          -3,
+          -1.5,
+          0
+         ],
+         [
+          0,
+          -2.3,
+          0
+         ],
+         [
+          3,
+          -1.5,
+          0
+         ]
+        ],
+        "color": "#e0243a",
+        "r": 0.3,
+        "items": 4,
+        "itemColor": "#ff8a8a",
+        "speed": 0.5,
+        "squeeze": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "That fast change sets off a pain nerve, and your brain gets confused and thinks the pain is coming from your forehead!",
+    "label": "WRONG ADDRESS",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "brain",
+       {
+        "eyes": true,
+        "pain": true,
+        "confused": true
+       }
+      ],
+      [
+       "sparkles",
+       {
+        "pos": [
+         0,
+         1.4,
+         0
+        ],
+        "color": "#ff4d4d",
+        "speed": 4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Quick fix: press your tongue to the roof of your mouth, or sip something warm. It heats things back up!",
+    "label": "QUICK FIX",
+    "vis": {
+     "sky": "kitchen",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.9,
+         0,
+         0
+        ],
+        "act": "idle",
+        "mouth": "smile"
+       }
+      ],
+      [
+       "mug",
+       {
+        "pos": [
+         1.5,
+         1.2,
+         0.6
+        ],
+        "s": 0.9
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Or, you know, eat it slower. But honestly, who does that?",
+    "label": "EAT SLOWER",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "shrug",
+        "mouth": "smile",
+        "brows": true
+       }
+      ],
+      [
+       "icecream",
+       {
+        "pos": [
+         1.8,
+         1.8,
+         0.6
+        ],
+        "s": 0.6,
+        "anim": "float"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "10-why-you-see-stars-when-you-stand-up",
+  "title": "Why Do You See Stars When You Stand Up Too Fast?",
+  "beats": [
+   {
+    "say": "Ever stand up too fast and suddenly see stars?! What is going ON?",
+    "label": "HEAD RUSH",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "stand",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ],
+      [
+       "sparkles",
+       {
+        "pos": [
+         0,
+         3.2,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "When you stand up, gravity yanks a bunch of your blood down into your legs!",
+    "label": "GRAVITY",
+    "vis": {
+     "sky": "red",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          0,
+          3,
+          0
+         ],
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          0,
+          -3,
+          0
+         ]
+        ],
+        "color": "#e0243a",
+        "glass": true,
+        "r": 0.6,
+        "items": 10,
+        "itemColor": "#e0243a",
+        "itemSize": 0.22,
+        "speed": 0.5
+       }
+      ],
+      [
+       "arrow",
+       {
+        "pos": [
+         1.6,
+         0,
+         0
+        ],
+        "rz": 3.1416,
+        "color": "#ffd21a"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So for a moment, less blood reaches your brain. And your brain does NOT like that!",
+    "label": "LESS BLOOD",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "brain",
+       {
+        "eyes": true,
+        "dim": true,
+        "look": [
+         0,
+         0.3
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Your body races to fix it, squeezing your blood vessels and speeding up your heart!",
+    "label": "HEART SPEEDS UP",
+    "vis": {
+     "sky": "red",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "heart",
+       {
+        "rate": 9,
+        "face": true,
+        "s": 1.3
+       }
+      ],
+      [
+       "rings",
+       {
+        "color": "#ffb3b3",
+        "n": 3,
+        "speed": 1.4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "But until it catches up, your brain runs a little low on oxygen, so you get sparkles, dizziness, and that weird floaty feeling!",
+    "label": "SPARKLES",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "dizzy",
+        "mouth": "open"
+       }
+      ],
+      [
+       "sparkles",
+       {
+        "pos": [
+         0,
+         3.2,
+         0
+        ],
+        "n": 8,
+        "r": 1.4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So stand up slowly! And if it happens a lot, tell a doctor. Your brain deserves better!",
+    "label": "STAND UP SLOWLY",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "wave",
+        "mouth": "smile"
+       }
+      ],
+      [
+       "heart",
+       {
+        "pos": [
+         1.8,
+         3.2,
+         0
+        ],
+        "s": 0.4,
+        "rate": 4
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "11-why-does-your-foot-fall-asleep",
+  "title": "Why Does Your Foot Fall Asleep?",
+  "beats": [
+   {
+    "say": "Why does your foot fall asleep?! Your foot doesn't even get tired!",
+    "label": "FOOT ASLEEP",
+    "vis": {
+     "sky": "night",
+     "cam": "mid",
+     "a": [
+      [
+       "foot",
+       {
+        "pos": [
+         -0.6,
+         0,
+         0
+        ],
+        "ry": -0.4
+       }
+      ],
+      [
+       "zzz",
+       {
+        "pos": [
+         1.2,
+         1.2,
+         0.3
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "When you sit on your leg, you squish the nerves, AND the blood vessels that feed them!",
+    "label": "SQUISHED NERVES",
+    "vis": {
+     "sky": "teal",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          -3.2,
+          0,
+          0
+         ],
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          3.2,
+          0,
+          0
+         ]
+        ],
+        "color": "#ffd21a",
+        "r": 0.35,
+        "items": 5,
+        "itemColor": "#ffffff",
+        "glow": true,
+        "speed": 0.5,
+        "squash": true
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         0,
+         0.4,
+         -0.5
+        ],
+        "s": 0.7,
+        "act": "sit",
+        "mouth": "flat"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Squished nerves stop sending messages properly, so your foot goes totally numb!",
+    "label": "NUMB",
+    "vis": {
+     "sky": "blue",
+     "cam": "mid",
+     "a": [
+      [
+       "foot",
+       {
+        "pos": [
+         -0.6,
+         0,
+         0
+        ],
+        "ry": -0.4,
+        "numb": true
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.8,
+         2.6,
+         0
+        ],
+        "s": 0.5
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Then you move, the pressure comes off, and the nerves wake up ALL at once, firing a flood of random signals!",
+    "label": "WAKE UP",
+    "vis": {
+     "sky": "teal",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          -3.2,
+          0,
+          0
+         ],
+         [
+          0,
+          0.3,
+          0
+         ],
+         [
+          3.2,
+          0,
+          0
+         ]
+        ],
+        "color": "#ffd21a",
+        "r": 0.35,
+        "items": 16,
+        "itemColor": "#ffffff",
+        "glow": true,
+        "speed": 1.4,
+        "flood": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "That's the pins and needles feeling! Your foot is basically buzzing back to life!",
+    "label": "PINS AND NEEDLES",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "foot",
+       {
+        "pos": [
+         -0.6,
+         0,
+         0
+        ],
+        "ry": -0.4,
+        "pins": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So your foot isn't asleep at all. It's rebooting!",
+    "label": "REBOOTING",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "jump",
+        "mouth": "open"
+       }
+      ],
+      [
+       "sparkles",
+       {
+        "pos": [
+         0,
+         0.3,
+         0
+        ],
+        "n": 6,
+        "r": 1.3,
+        "color": "#ffe14d"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "12-what-if-you-never-brushed-your-teeth",
+  "title": "What If You Never Brushed Your Teeth?",
+  "beats": [
+   {
+    "say": "What if you just... never brushed your teeth again?",
+    "label": "NO BRUSHING",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "tooth",
+       {
+        "pos": [
+         0,
+         1,
+         0
+        ],
+        "face": true,
+        "s": 1.1
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Your mouth is packed with bacteria, and they absolutely LOVE the sugar you leave behind!",
+    "label": "BACTERIA",
+    "vis": {
+     "sky": "green",
+     "cam": "mid",
+     "a": [
+      [
+       "tooth",
+       {
+        "pos": [
+         0,
+         1,
+         0
+        ],
+        "face": true,
+        "sad": true
+       }
+      ],
+      [
+       "germ",
+       {
+        "pos": [
+         0,
+         1.3,
+         0
+        ],
+        "n": 5
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "They eat it and make acid, and that acid slowly eats holes right into your teeth. Cavities!",
+    "label": "CAVITIES",
+    "vis": {
+     "sky": "red",
+     "cam": "close",
+     "a": [
+      [
+       "tooth",
+       {
+        "pos": [
+         0,
+         0.9,
+         0
+        ],
+        "face": true,
+        "sad": true,
+        "cavity": true
+       }
+      ],
+      [
+       "germ",
+       {
+        "pos": [
+         0,
+         1.4,
+         0
+        ],
+        "n": 3,
+        "spread": 0.8
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "They also build a sticky layer called plaque, which can harden into crusty tartar!",
+    "label": "PLAQUE",
+    "vis": {
+     "sky": "green",
+     "cam": "mid",
+     "a": [
+      [
+       "tooth",
+       {
+        "pos": [
+         0,
+         1,
+         0
+        ],
+        "face": true,
+        "sad": true,
+        "plaque": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Then your gums get angry. Red, swollen, and bleeding!",
+    "label": "ANGRY GUMS",
+    "vis": {
+     "sky": "red",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "gums",
+       {
+        "pos": [
+         0,
+         -1.6,
+         0
+        ],
+        "angry": true
+       }
+      ],
+      [
+       "tooth",
+       {
+        "pos": [
+         -1.2,
+         -0.6,
+         0
+        ],
+        "s": 0.8,
+        "face": true,
+        "sad": true
+       }
+      ],
+      [
+       "tooth",
+       {
+        "pos": [
+         1.2,
+         -0.6,
+         0
+        ],
+        "s": 0.8,
+        "plaque": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Keep that up for years, and teeth can actually get loose and fall out!",
+    "label": "TEETH FALL OUT",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "tooth",
+       {
+        "pos": [
+         0,
+         2.2,
+         0
+        ],
+        "face": true,
+        "sad": true,
+        "loose": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So brush twice a day! Your teeth are not self-cleaning!",
+    "label": "BRUSH TWICE",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "bubbles": true,
+     "a": [
+      [
+       "tooth",
+       {
+        "pos": [
+         -0.4,
+         1,
+         0
+        ],
+        "face": true
+       }
+      ],
+      [
+       "toothbrush",
+       {
+        "pos": [
+         1.5,
+         2.6,
+         0.8
+        ],
+        "rz": -0.4,
+        "s": 0.8
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "13-why-do-your-ears-pop-on-a-plane",
+  "title": "Why Do Your Ears Pop on a Plane?",
+  "beats": [
+   {
+    "say": "Why do your ears pop on a plane?! Let's crack this open!",
+    "label": "EARS POP",
+    "vis": {
+     "sky": "sky",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "plane",
+       {
+        "climb": true,
+        "anim": "float"
+       }
+      ],
+      [
+       "cloud",
+       {
+        "pos": [
+         -2,
+         -2,
+         -2
+        ]
+       }
+      ],
+      [
+       "cloud",
+       {
+        "pos": [
+         2.3,
+         2.4,
+         -3
+        ],
+        "seed": 8
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Right behind your eardrum, there's a tiny pocket of air.",
+    "label": "AIR POCKET",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "centerclose",
+     "a": [
+      [
+       "eardrum",
+       {
+        "pos": [
+         0,
+         0.6,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "When the plane climbs or drops, the air pressure outside changes fast. But the air inside that pocket? It doesn't change!",
+    "label": "PRESSURE CHANGE",
+    "vis": {
+     "sky": "sky",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "plane",
+       {
+        "climb": true,
+        "pos": [
+         0,
+         1.5,
+         0
+        ],
+        "s": 0.8
+       }
+      ],
+      [
+       "arrow",
+       {
+        "pos": [
+         -1.5,
+         -1.5,
+         0
+        ],
+        "color": "#ff4d4d"
+       }
+      ],
+      [
+       "arrow",
+       {
+        "pos": [
+         1.5,
+         -1.5,
+         0
+        ],
+        "rz": 3.1416,
+        "color": "#3fa9ff"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So your eardrum gets pushed or pulled out of shape, and everything sounds muffled!",
+    "label": "MUFFLED",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "centerclose",
+     "a": [
+      [
+       "eardrum",
+       {
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "bulge": 1
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         -2.4,
+         0.6,
+         0
+        ],
+        "side": true,
+        "fade": true,
+        "n": 3
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Then a tiny tube connecting your ear to your throat pops open, air rushes through, and POP! Pressure balanced!",
+    "label": "POP!",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "centerclose",
+     "a": [
+      [
+       "eardrum",
+       {
+        "pos": [
+         0,
+         0.6,
+         0
+        ],
+        "bulge": 1,
+        "pop": true,
+        "open": true
+       }
+      ],
+      [
+       "burst",
+       {
+        "pos": [
+         -0.9,
+         0.6,
+         0
+        ],
+        "color": "#ffe14d",
+        "at": 1.6,
+        "every": 9,
+        "n": 20
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "That's why yawning, swallowing, or chewing gum helps. They all open that tube!",
+    "label": "CHEW GUM",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "yawn",
+        "mouth": "open"
+       }
+      ],
+      [
+       "gum",
+       {
+        "pos": [
+         1.8,
+         2.6,
+         0.4
+        ],
+        "s": 0.6,
+        "face": true,
+        "anim": "float"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "14-why-your-voice-sounds-weird-on-recordings",
+  "title": "Why Does Your Voice Sound Weird on Recordings?",
+  "beats": [
+   {
+    "say": "Why does your voice sound SO weird on recordings?! Is that really what I sound like?!",
+    "label": "WEIRD VOICE",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.7,
+         0,
+         0
+        ],
+        "act": "listen",
+        "mouth": "open",
+        "eyes": "big",
+        "brows": true
+       }
+      ],
+      [
+       "phone",
+       {
+        "pos": [
+         1.4,
+         2.2,
+         0.6
+        ],
+        "rz": -0.2
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         1.4,
+         2.2,
+         0.8
+        ],
+        "n": 3,
+        "color": "#7fe7ff"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Okay, here's what's happening. When you talk, you hear your own voice in TWO different ways.",
+    "label": "TWO WAYS",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "idle",
+        "mouth": "open"
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         0,
+         2.6,
+         0
+        ],
+        "n": 4,
+        "color": "#ffffff"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Through the air into your ears, AND through the bones of your own skull!",
+    "label": "THROUGH BONES",
+    "vis": {
+     "sky": "blue",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "idle",
+        "mouth": "open",
+        "look": [
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         0,
+         2.6,
+         0
+        ],
+        "n": 5,
+        "color": "#ffd21a",
+        "speed": 1.2,
+        "size": 2
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Those bones make your voice sound deeper and richer to you. Like a built-in bass boost!",
+    "label": "BASS BOOST",
+    "vis": {
+     "sky": "pink",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "laugh",
+        "mouth": "open"
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         0,
+         2.6,
+         0
+        ],
+        "n": 5,
+        "color": "#ff7ab8",
+        "speed": 0.6,
+        "size": 4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "But a recording only catches the air part. So the voice you hear on the recording is how everyone else hears you!",
+    "label": "YOUR REAL VOICE",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -1.2,
+         0,
+         0
+        ],
+        "act": "idle",
+        "mouth": "open",
+        "color": "#b48cff",
+        "ry": 0.4
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         1.4,
+         0,
+         -0.2
+        ],
+        "act": "listen",
+        "mouth": "smile",
+        "ry": -0.4,
+        "seed": 2
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         -1.2,
+         2.6,
+         0
+        ],
+        "n": 3,
+        "color": "#ffffff"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Sorry. That weird voice? That's really you!",
+    "label": "SORRY",
+    "vis": {
+     "sky": "teal",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "shrug",
+        "mouth": "smile",
+        "brows": true
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "15-why-do-you-get-dizzy-when-you-spin",
+  "title": "Why Do You Get Dizzy When You Spin?",
+  "beats": [
+   {
+    "say": "Why do you get dizzy when you spin around?! Your body literally forgets which way is up!",
+    "label": "DIZZY",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "spin",
+        "mouth": "open"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Deep inside your ears are three tiny loops filled with fluid. They're your balance sensors!",
+    "label": "BALANCE LOOPS",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "loops",
+       {
+        "s": 1.6
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "When you spin, that fluid starts swirling around too!",
+    "label": "FLUID SPINS",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "loops",
+       {
+        "s": 1.6,
+        "mode": "spin"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "But when you stop, your body stops, and the fluid keeps sloshing for a few more seconds!",
+    "label": "STILL SLOSHING",
+    "vis": {
+     "sky": "teal",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "loops",
+       {
+        "s": 1.6,
+        "mode": "slosh"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So your brain thinks you're still spinning, even though you're standing still. The whole room seems to move!",
+    "label": "CONFUSED BRAIN",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "dizzy",
+        "mouth": "open"
+       }
+      ],
+      [
+       "sparkles",
+       {
+        "pos": [
+         0,
+         3.2,
+         0
+        ],
+        "n": 7
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "That's why dancers use a trick called spotting. They lock their eyes on one spot as they turn, so they stay steady!",
+    "label": "SPOTTING",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "bubbles": true,
+     "a": [
+      [
+       "blob",
+       {
+        "act": "spin",
+        "mouth": "smile",
+        "color": "#b48cff"
+       }
+      ],
+      [
+       "check",
+       {
+        "pos": [
+         1.9,
+         3,
+         0
+        ],
+        "s": 0.5
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "16-what-if-you-fell-into-a-black-hole",
+  "title": "What If You Fell Into a Black Hole?",
+  "beats": [
+   {
+    "say": "What if you fell into a black hole?! Let's find out!",
+    "label": "BLACK HOLE",
+    "vis": {
+     "sky": "black",
+     "floor": null,
+     "cam": "centerwide",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "blackhole",
+       {
+        "pos": [
+         0,
+         -1,
+         -2
+        ]
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         1.2,
+         1.5,
+         1
+        ],
+        "s": 0.5,
+        "act": "idle",
+        "mouth": "open",
+        "eyes": "big",
+        "anim": "tumble"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "A black hole's gravity is so insanely strong that once you get too close, nothing can escape. Not even light!",
+    "label": "NO ESCAPE",
+    "vis": {
+     "sky": "black",
+     "floor": null,
+     "cam": "center",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "blackhole",
+       {
+        "pos": [
+         0,
+         0,
+         -1
+        ]
+       }
+      ],
+      [
+       "light",
+       {
+        "from": [
+         -4,
+         2.5,
+         0
+        ],
+        "to": [
+         0,
+         0,
+         -1
+        ],
+        "colors": [
+         "#ffe14d",
+         "#ffffff"
+        ],
+        "speed": 0.6,
+        "n": 14
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Fall in feet first, and gravity pulls WAY harder on your feet than your head!",
+    "label": "FEET FIRST",
+    "vis": {
+     "sky": "black",
+     "floor": null,
+     "cam": "centerwide",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "blackhole",
+       {
+        "pos": [
+         0,
+         -3,
+         -2
+        ],
+        "s": 0.9
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         0,
+         0.5,
+         1
+        ],
+        "s": 0.6,
+        "rz": 3.1416,
+        "act": "idle",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ],
+      [
+       "arrow",
+       {
+        "pos": [
+         1.6,
+         0.2,
+         1
+        ],
+        "rz": 3.1416,
+        "color": "#ff4d4d",
+        "s": 0.8
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So you get stretched out long and thin like a noodle. Scientists actually call this spaghettification!",
+    "label": "SPAGHETTIFICATION",
+    "vis": {
+     "sky": "black",
+     "floor": null,
+     "cam": "centerwide",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "blackhole",
+       {
+        "pos": [
+         0,
+         -3.4,
+         -2
+        ],
+        "s": 0.9
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         0,
+         -1.4,
+         1
+        ],
+        "s": 0.6,
+        "act": "stretch",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And to a friend watching from far away, you'd seem to slow down and fade out at the edge, like time itself is stretching!",
+    "label": "SLOW FADE",
+    "vis": {
+     "sky": "black",
+     "floor": null,
+     "cam": "centerwide",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "blackhole",
+       {
+        "pos": [
+         0,
+         -0.5,
+         -2
+        ]
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         0.8,
+         0.4,
+         0
+        ],
+        "s": 0.4,
+        "act": "idle",
+        "anim": [
+         "fade"
+        ],
+        "delay": 0.5
+       }
+      ],
+      [
+       "blob",
+       {
+        "pos": [
+         -2,
+         3,
+         1
+        ],
+        "s": 0.4,
+        "act": "wave",
+        "color": "#b48cff",
+        "seed": 3
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So yeah. Whatever you do, don't fall into a black hole!",
+    "label": "DON'T DO IT",
+    "vis": {
+     "sky": "black",
+     "floor": null,
+     "cam": "center",
+     "space": true,
+     "stars": true,
+     "a": [
+      [
+       "blackhole",
+       {
+        "pos": [
+         0,
+         -1.2,
+         -2
+        ],
+        "s": 0.8
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         0,
+         2.2,
+         0
+        ],
+        "s": 0.8
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "17-why-cant-you-hum-while-holding-your-nose",
+  "title": "Why Can't You Hum While Holding Your Nose?",
+  "beats": [
+   {
+    "say": "Try this right now. Pinch your nose shut, close your mouth, and hum. You CAN'T! Why?!",
+    "label": "TRY IT",
+    "vis": {
+     "sky": "purple",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "pinch",
+        "mouth": "flat",
+        "eyes": "big",
+        "brows": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Humming makes sound by pushing air out of your lungs, past your vocal cords, making them buzz!",
+    "label": "VOCAL CORDS",
+    "vis": {
+     "sky": "teal",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          0,
+          -3,
+          0
+         ],
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          0,
+          3,
+          0
+         ]
+        ],
+        "color": "#ff9eb1",
+        "glass": true,
+        "r": 0.5,
+        "items": 8,
+        "itemColor": "#ffffff",
+        "glow": true,
+        "speed": 0.6
+       }
+      ],
+      [
+       "rings",
+       {
+        "pos": [
+         0,
+         0.2,
+         0
+        ],
+        "flat": true,
+        "n": 3,
+        "color": "#ffd21a",
+        "size": 2.5
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And with your mouth closed, there's only ONE way out for that air. Your nose!",
+    "label": "NOSE EXIT",
+    "vis": {
+     "sky": "blue",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "idle",
+        "mouth": "flat",
+        "look": [
+         0,
+         0
+        ]
+       }
+      ],
+      [
+       "burst",
+       {
+        "pos": [
+         0,
+         2.3,
+         1
+        ],
+        "dir": "fwd",
+        "n": 18,
+        "every": 1.4,
+        "at": 0,
+        "color": "#ffffff"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Pinch it shut, and the air is trapped! The hum dies out in just a few seconds!",
+    "label": "TRAPPED",
+    "vis": {
+     "sky": "red",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "pinch",
+        "mouth": "flat",
+        "eyes": "big",
+        "anim": "shake"
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.9,
+         3.4,
+         0
+        ],
+        "s": 0.45
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "No moving air, no buzzing vocal cords, no sound. It's that simple!",
+    "label": "NO AIR NO SOUND",
+    "vis": {
+     "sky": "teal",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          0,
+          -3,
+          0
+         ],
+         [
+          0,
+          0,
+          0
+         ],
+         [
+          0,
+          3,
+          0
+         ]
+        ],
+        "color": "#ff9eb1",
+        "glass": true,
+        "r": 0.5,
+        "items": 8,
+        "itemColor": "#ffffff",
+        "glow": true,
+        "speed": 0.6,
+        "stop": true
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.8,
+         1.8,
+         0
+        ],
+        "s": 0.6
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "You literally can't hum without breathing out. Go on. Try it again. I'll wait!",
+    "label": "TRY AGAIN",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "laugh",
+        "mouth": "open"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "18-why-cant-you-sneeze-with-your-eyes-open",
+  "title": "Why Can't You Sneeze With Your Eyes Open?",
+  "beats": [
+   {
+    "say": "Can you sneeze with your eyes open? Almost nobody can, and the reason is wild!",
+    "label": "SNEEZE",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "sneeze"
+       }
+      ],
+      [
+       "burst",
+       {
+        "pos": [
+         0,
+         2.2,
+         1
+        ],
+        "dir": "fwd",
+        "at": 1.2,
+        "every": 3.2,
+        "n": 30,
+        "color": "#bfe6ff"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "A sneeze is a full body explosion! Air blasts out of your nose and mouth super fast to blow out whatever's bugging you!",
+    "label": "EXPLOSION",
+    "vis": {
+     "sky": "red",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "sneeze"
+       }
+      ],
+      [
+       "burst",
+       {
+        "pos": [
+         0,
+         2.2,
+         1
+        ],
+        "dir": "fwd",
+        "at": 1.2,
+        "every": 3.2,
+        "n": 44,
+        "color": "#ffffff",
+        "size": 0.1
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And shutting your eyes is part of the same automatic reflex. Your brain bundles them together like a combo move!",
+    "label": "COMBO MOVE",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "brain",
+       {
+        "eyes": true,
+        "eyesClosed": true,
+        "pulse": "#ffd21a",
+        "dots": 24
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "And no, your eyeballs would NOT pop out if you kept them open. That's a total myth!",
+    "label": "MYTH",
+    "vis": {
+     "sky": "purple",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         -0.8,
+         0,
+         0
+        ],
+        "act": "shrug",
+        "eyes": "big",
+        "mouth": "smile"
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.6,
+         2.2,
+         0.5
+        ],
+        "s": 0.7
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Some people can force their eyes open, but it's really hard, because the reflex is SO strong!",
+    "label": "RARE TALENT",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "idle",
+        "eyes": "big",
+        "mouth": "open",
+        "brows": true,
+        "anim": "shake"
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So your body is basically yelling: big sneeze coming, eyes closed, BRACE YOURSELF!",
+    "label": "BRACE YOURSELF",
+    "vis": {
+     "sky": "red",
+     "cam": "mid",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "sneeze"
+       }
+      ],
+      [
+       "burst",
+       {
+        "pos": [
+         0,
+         2.2,
+         1
+        ],
+        "dir": "fwd",
+        "at": 1.2,
+        "every": 3.2,
+        "n": 40,
+        "color": "#bfe6ff"
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "19-how-do-birds-sleep-without-falling",
+  "title": "How Do Birds Sleep Without Falling Off Branches?",
+  "beats": [
+   {
+    "say": "How do birds sleep on a branch without falling off?! You'd faceplant in two seconds!",
+    "label": "SLEEPING BIRDS",
+    "vis": {
+     "sky": "night",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "branch",
+       {
+        "pos": [
+         0,
+         -0.4,
+         0
+        ]
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         0,
+         -0.2,
+         0
+        ],
+        "sleep": true
+       }
+      ],
+      [
+       "zzz",
+       {
+        "pos": [
+         0.9,
+         1.6,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Here's the genius trick. When a bird crouches down, tendons in its legs pull its toes tight around the branch!",
+    "label": "TOE LOCK",
+    "vis": {
+     "sky": "teal",
+     "floor": null,
+     "cam": "centerclose",
+     "a": [
+      [
+       "branch",
+       {
+        "pos": [
+         0,
+         -0.4,
+         0
+        ]
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         0,
+         -0.2,
+         0
+        ],
+        "grip": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "The more it relaxes and squats, the tighter it grips. Totally automatic!",
+    "label": "AUTO GRIP",
+    "vis": {
+     "sky": "dusk",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "branch",
+       {
+        "pos": [
+         0,
+         -0.4,
+         0
+        ]
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         0,
+         -0.2,
+         0
+        ],
+        "grip": true,
+        "sleep": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So it doesn't need to stay awake to hold on. Its body does the holding for it!",
+    "label": "NO EFFORT",
+    "vis": {
+     "sky": "night",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "branch",
+       {
+        "pos": [
+         0,
+         -0.4,
+         0
+        ]
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         -1,
+         -0.2,
+         0
+        ],
+        "sleep": true,
+        "grip": true,
+        "s": 0.8
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         1.2,
+         -0.2,
+         0
+        ],
+        "sleep": true,
+        "grip": true,
+        "s": 0.8,
+        "color": "#ff7a5c",
+        "color2": "#e0533c"
+       }
+      ],
+      [
+       "zzz",
+       {
+        "pos": [
+         1.8,
+         1.4,
+         0
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Some birds can even sleep with HALF their brain, keeping one eye open to watch for danger!",
+    "label": "HALF ASLEEP",
+    "vis": {
+     "sky": "night",
+     "floor": null,
+     "cam": "centerclose",
+     "a": [
+      [
+       "branch",
+       {
+        "pos": [
+         0,
+         -0.4,
+         0
+        ]
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         0,
+         -0.2,
+         0
+        ],
+        "sleep": true,
+        "halfAwake": true,
+        "grip": true
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Basically, birds come with built-in seatbelts. Meanwhile, we fall off the couch!",
+    "label": "SEATBELTS",
+    "vis": {
+     "sky": "sky",
+     "floor": null,
+     "cam": "center",
+     "bubbles": true,
+     "a": [
+      [
+       "branch",
+       {
+        "pos": [
+         0,
+         -0.4,
+         0
+        ]
+       }
+      ],
+      [
+       "bird",
+       {
+        "pos": [
+         0,
+         -0.2,
+         0
+        ],
+        "flap": true
+       }
+      ],
+      [
+       "check",
+       {
+        "pos": [
+         1.8,
+         2,
+         0
+        ],
+        "s": 0.5
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "20-why-do-we-have-belly-buttons",
+  "title": "Why Do We Have Belly Buttons?",
+  "beats": [
+   {
+    "say": "Why do we even HAVE a belly button?! What is it for?!",
+    "label": "BELLY BUTTON",
+    "vis": {
+     "sky": "pink",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "shrug",
+        "mouth": "open",
+        "eyes": "big"
+       }
+      ],
+      [
+       "navel",
+       {
+        "pos": [
+         0,
+         0.95,
+         0.93
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Before you were born, you were connected to your mom by a tube called the umbilical cord!",
+    "label": "UMBILICAL CORD",
+    "vis": {
+     "sky": "pink",
+     "cam": "wide",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         1.4,
+         0,
+         0
+        ],
+        "color": "#c98bd8",
+        "act": "idle",
+        "s": 1.2,
+        "ry": -0.4
+       }
+      ],
+      [
+       "baby",
+       {
+        "pos": [
+         -1.6,
+         0.6,
+         0.6
+        ],
+        "ry": 0.4
+       }
+      ],
+      [
+       "cord",
+       {
+        "pts": [
+         [
+          -1.5,
+          1.0,
+          1.1
+         ],
+         [
+          -0.2,
+          0.6,
+          1.6
+         ],
+         [
+          0.9,
+          1.4,
+          1.1
+         ]
+        ]
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "That cord was your life support! It brought you food and oxygen, and carried waste away!",
+    "label": "LIFE SUPPORT",
+    "vis": {
+     "sky": "red",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "tube",
+       {
+        "pts": [
+         [
+          -3,
+          1,
+          0
+         ],
+         [
+          0,
+          -0.5,
+          0
+         ],
+         [
+          3,
+          1,
+          0
+         ]
+        ],
+        "color": "#e8a0b4",
+        "r": 0.4,
+        "items": 8,
+        "itemColor": "#ffe14d",
+        "glow": true,
+        "speed": 0.5
+       }
+      ],
+      [
+       "heart",
+       {
+        "pos": [
+         0,
+         1.8,
+         0
+        ],
+        "s": 0.5,
+        "rate": 5
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "After you were born, you didn't need it anymore. So it got clamped and cut. And it doesn't hurt, because the cord has no nerves!",
+    "label": "SNIP",
+    "vis": {
+     "sky": "pink",
+     "cam": "wide",
+     "a": [
+      [
+       "blob",
+       {
+        "pos": [
+         1.4,
+         0,
+         0
+        ],
+        "color": "#c98bd8",
+        "act": "idle",
+        "s": 1.2,
+        "ry": -0.4
+       }
+      ],
+      [
+       "baby",
+       {
+        "pos": [
+         -1.6,
+         0.6,
+         0.6
+        ],
+        "ry": 0.4
+       }
+      ],
+      [
+       "cord",
+       {
+        "pts": [
+         [
+          -1.5,
+          1.0,
+          1.1
+         ],
+         [
+          -0.2,
+          0.6,
+          1.6
+         ],
+         [
+          0.9,
+          1.4,
+          1.1
+         ]
+        ],
+        "cut": true
+       }
+      ],
+      [
+       "check",
+       {
+        "pos": [
+         0,
+         3.4,
+         0
+        ],
+        "s": 0.5,
+        "delay": 1.3
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "The little stump dried up and fell off a week or two later. And what was left behind? Your belly button!",
+    "label": "THE STUMP",
+    "vis": {
+     "sky": "pink",
+     "cam": "close",
+     "a": [
+      [
+       "baby",
+       {
+        "pos": [
+         0,
+         0.8,
+         0
+        ],
+        "s": 1.6
+       }
+      ],
+      [
+       "navel",
+       {
+        "pos": [
+         0,
+         1.75,
+         1.4
+        ],
+        "s": 1.6
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So your belly button is literally a scar. Your very first one!",
+    "label": "FIRST SCAR",
+    "vis": {
+     "sky": "purple",
+     "cam": "close",
+     "a": [
+      [
+       "blob",
+       {
+        "act": "laugh",
+        "mouth": "open"
+       }
+      ],
+      [
+       "navel",
+       {
+        "pos": [
+         0,
+         0.95,
+         0.93
+        ]
+       }
+      ],
+      [
+       "sparkles",
+       {
+        "pos": [
+         0,
+         1,
+         0
+        ],
+        "r": 1.3
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "slug": "21-how-do-cats-always-land-on-their-feet",
+  "title": "How Do Cats Always Land on Their Feet?",
+  "beats": [
+   {
+    "say": "How do cats always land on their feet?! It looks like they're breaking physics!",
+    "label": "CAT FLIP",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "cat",
+       {
+        "act": "fall",
+        "ry": 0.5
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "The moment a cat starts falling, its inner ear instantly tells it which way is up!",
+    "label": "INNER EAR",
+    "vis": {
+     "sky": "pink",
+     "floor": null,
+     "cam": "center",
+     "a": [
+      [
+       "loops",
+       {
+        "s": 1.5,
+        "mode": "slosh"
+       }
+      ],
+      [
+       "arrow",
+       {
+        "pos": [
+         2.2,
+         0.5,
+         0
+        ],
+        "color": "#3ddc84",
+        "s": 0.8
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Then it twists the FRONT half of its body first, then the back half. Like a furry corkscrew!",
+    "label": "FURRY CORKSCREW",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "a": [
+      [
+       "cat",
+       {
+        "act": "fall",
+        "ry": -0.4
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "It can do this because its spine is super bendy, and its collarbones aren't locked in place like ours!",
+    "label": "BENDY SPINE",
+    "vis": {
+     "sky": "teal",
+     "cam": "mid",
+     "a": [
+      [
+       "cat",
+       {
+        "act": "arch",
+        "ry": 0.6
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "Then it arches its back and spreads its legs, like a tiny parachute, to soften the landing!",
+    "label": "SOFT LANDING",
+    "vis": {
+     "sky": "sky",
+     "cam": "mid",
+     "bubbles": true,
+     "a": [
+      [
+       "cat",
+       {
+        "act": "arch",
+        "ry": -0.5
+       }
+      ],
+      [
+       "check",
+       {
+        "pos": [
+         1.9,
+         3,
+         0
+        ],
+        "s": 0.5
+       }
+      ]
+     ]
+    }
+   },
+   {
+    "say": "But please, don't test it! Cats can still get badly hurt from falls!",
+    "label": "DON'T TEST IT",
+    "vis": {
+     "sky": "red",
+     "cam": "mid",
+     "a": [
+      [
+       "cat",
+       {
+        "ry": 0.5
+       }
+      ],
+      [
+       "xmark",
+       {
+        "pos": [
+         1.8,
+         3,
+         0
+        ],
+        "s": 0.6
+       }
+      ]
+     ]
+    }
+   }
+  ]
+ }
+]
