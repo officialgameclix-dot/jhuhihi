@@ -1,0 +1,59 @@
+{
+ "total": 29.113,
+ "lines": [
+  {
+   "i": 0,
+   "spk": "narrator",
+   "start": 0.35,
+   "end": 1.766
+  },
+  {
+   "i": 1,
+   "spk": "dadi",
+   "start": 2.046,
+   "end": 3.281
+  },
+  {
+   "i": 2,
+   "spk": "papa",
+   "start": 3.561,
+   "end": 4.494
+  },
+  {
+   "i": 3,
+   "spk": "dadi",
+   "start": 4.774,
+   "end": 10.138
+  },
+  {
+   "i": 4,
+   "spk": "bunty",
+   "start": 10.418,
+   "end": 11.544
+  },
+  {
+   "i": 5,
+   "spk": "dadi",
+   "start": 11.824,
+   "end": 16.956
+  },
+  {
+   "i": 6,
+   "spk": "mummy",
+   "start": 17.236,
+   "end": 21.084
+  },
+  {
+   "i": 7,
+   "spk": "dadi",
+   "start": 21.364,
+   "end": 26.076
+  },
+  {
+   "i": 8,
+   "spk": "narrator",
+   "start": 26.356,
+   "end": 28.213
+  }
+ ]
+}

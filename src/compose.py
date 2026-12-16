@@ -58,8 +58,8 @@ def R(d, box, fill, r=30, w=6):
     d.rounded_rectangle(box, r, fill=fill, outline=OUTLINE, width=w)
 
 
-def draw_char(img, who, cx, mouth, blink, bob, prop=None, talking=False):
-    c = CAST[who]; s = c["scale"] * 1.05
+def draw_char(img, who, cx, mouth, blink, bob, prop=None, talking=False, mult=1.0, ground=GROUND, shake=False):
+    c = CAST[who]; s = c["scale"] * 1.05 * mult
     layer = Image.new("RGBA", (700, 1000), (0, 0, 0, 0))
     d = ImageDraw.Draw(layer)
     ox, fy = 350, 990          # local origin: feet centre
@@ -102,6 +102,21 @@ def draw_char(img, who, cx, mouth, blink, bob, prop=None, talking=False):
         E(d, B(110, -345 - sw, 180, -275 - sw), (245, 170, 40), 5)
         for k in range(6):
             d.ellipse(B(125 + k * 7, -320 - sw + (k % 2) * 14, 131 + k * 7, -314 - sw + (k % 2) * 14), fill=(200, 120, 20))
+    elif prop == "remote":
+        R(d, B(120, -400 - sw, 165, -270 - sw), (35, 35, 45), 12, 4)
+        d.ellipse(B(133, -385 - sw, 152, -366 - sw), fill=(230, 50, 50))
+        for k in range(3):
+            d.rectangle(B(130, -350 + k * 22 - sw, 155, -340 + k * 22 - sw), fill=(160, 160, 170))
+    elif prop == "spoon":
+        d.line([P(140, -300 - sw), P(140, -420 - sw)], fill=(190, 190, 200), width=12)
+        E(d, B(122, -460 - sw, 158, -405 - sw), (210, 210, 220), 4)
+    elif prop == "diary":
+        R(d, B(60, -420 - sw, 200, -250 - sw), (40, 110, 200), 8, 5)
+        d.rectangle(B(70, -410 - sw, 85, -260 - sw), fill=(250, 200, 40))
+    elif prop == "muffler":
+        for k in range(9):
+            col = (220, 40, 60) if k % 2 == 0 else (250, 220, 60)
+            d.rectangle(B(110 - k * 4, -330 - sw + k * 34, 180 - k * 4, -296 - sw + k * 34), fill=col, outline=OUTLINE, width=3)
     elif prop == "bag":
         R(d, B(105, -300 - sw, 195, -180 - sw), (255, 255, 255), 14, 5)
         d.text(P(120, -270 - sw), "?", font=F_TAG, fill=(200, 40, 40))
@@ -163,8 +178,9 @@ def draw_char(img, who, cx, mouth, blink, bob, prop=None, talking=False):
     # scale + paste
     sz = (int(700 * s), int(1000 * s))
     layer = layer.resize(sz, Image.LANCZOS)
-    y = GROUND - sz[1] + int(math.sin(bob) * (8 if talking else 3))
-    img.alpha_composite(layer, (int(cx - sz[0] / 2), y))
+    y = ground - sz[1] + int(math.sin(bob) * (8 if talking else 3))
+    jx = int(math.sin(bob * 23) * 7) if shake else 0
+    img.alpha_composite(layer, (int(cx - sz[0] / 2) + jx, y))
 
 
 # ---------------------------------------------------------------- scenes
@@ -236,6 +252,225 @@ def fog_layer(t, strength):
     return fog.filter(ImageFilter.GaussianBlur(40))
 
 
+
+def bg_news():
+    im = Image.new("RGBA", (W, H), (18, 32, 80, 255)); d = ImageDraw.Draw(im)
+    for k in range(0, H, 6):
+        d.line([(0, k), (W, k)], fill=(18 + k // 40, 32 + k // 40, 90 + k // 30))
+    for x in range(0, W, 120):
+        d.line([(x, 300), (x - 300, GROUND)], fill=(40, 70, 140), width=3)
+    R(d, [120, 420, 960, 1000], (10, 14, 30), 20, 10)          # studio screen
+    d.text((540, 620), "GHAR", font=font(find_font(), 150), fill=(255, 210, 0), anchor="mm")
+    d.text((540, 790), "SAMACHAR", font=font(find_font(), 120), fill="white", anchor="mm")
+    E(d, [440, 860, 640, 960], (220, 30, 60), 6)
+    d.text((540, 910), "LIVE", font=F_TAG, fill="white", anchor="mm")
+    R(d, [60, 1150, 1020, GROUND + 60], (200, 30, 50), 30, 8)   # anchor desk
+    d.text((540, 1330), "NEWS DESK", font=font(find_font(), 90), fill="white", anchor="mm")
+    E(d, [500, 1060, 580, 1160], (40, 40, 40), 5)                # desk mic
+    d.rectangle([530, 1160, 550, 1200], fill=(40, 40, 40))
+    return im
+
+
+def bg_promo():
+    im = Image.new("RGBA", (W, H), (255, 200, 40, 255)); d = ImageDraw.Draw(im)
+    cx, cy = W // 2, 800
+    for k in range(24):
+        a0, a1 = k * 15, k * 15 + 7.5
+        p = [(cx, cy)] + [(cx + 1600 * math.cos(math.radians(a)), cy + 1600 * math.sin(math.radians(a))) for a in (a0, a1)]
+        d.polygon(p, fill=(255, 170, 30))
+    d.rectangle([0, GROUND, W, H], fill=(200, 40, 70))
+    R(d, [140, 300, 940, 420], (200, 30, 60), 40, 8)
+    d.text((540, 360), "TV SHOPPING", font=font(find_font(), 70), fill="white", anchor="mm")
+    return im
+
+
+def bg_diary():
+    im = Image.new("RGBA", (W, H), (252, 248, 232, 255)); d = ImageDraw.Draw(im)
+    for y in range(320, H, 64):
+        d.line([(0, y), (W, y)], fill=(170, 200, 235), width=3)
+    d.line([(120, 0), (120, H)], fill=(235, 120, 120), width=5)
+    for y in range(120, H, 160):
+        d.ellipse([30, y, 70, y + 40], fill=(220, 215, 200))
+    # crayon doodles
+    d.arc([780, 300, 980, 500], 0, 360, fill=(255, 180, 0), width=10)
+    for k in range(8):
+        a = math.radians(k * 45)
+        d.line([(880 + 120 * math.cos(a), 400 + 120 * math.sin(a)), (880 + 160 * math.cos(a), 400 + 160 * math.sin(a))], fill=(255, 180, 0), width=8)
+    d.text((170, 330), "17 Dec - Winter Vacation!", font=font(SERIF_I, 56), fill=(40, 70, 170))
+    return im
+
+
+SERIF_I = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-BoldItalic.ttf"
+SERIF = "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf"
+_HEADS = {}
+
+
+def head_icon(who, size=110):
+    if who not in _HEADS:
+        tmp = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        draw_char(tmp, who, 540, 0, False, 0, None, False, mult=1.0)
+        s = CAST[who]["scale"] * 1.05
+        szy = int(1000 * s); top = GROUND - szy
+        x0 = 540 - 135 * s; x1 = 540 + 135 * s
+        y0 = top + (990 - 920) * s; y1 = top + (990 - 590) * s
+        side = max(x1 - x0, y1 - y0)
+        cy = (y0 + y1) / 2
+        crop = tmp.crop((int(540 - side / 2), int(cy - side / 2), int(540 + side / 2), int(cy + side / 2)))
+        circ = Image.new("RGBA", crop.size, TAGCOL[who] + (255,))
+        circ.alpha_composite(crop)
+        m = Image.new("L", crop.size, 0); ImageDraw.Draw(m).ellipse([0, 0, crop.size[0], crop.size[1]], fill=255)
+        circ.putalpha(m)
+        _HEADS[who] = circ
+    return _HEADS[who].resize((size, size), Image.LANCZOS)
+
+
+F_CHAT = None
+
+
+def render_chat(lines, spans, idx, t):
+    global F_CHAT
+    F_CHAT = F_CHAT or font(find_font(), 50)
+    im = Image.new("RGBA", (W, H), (236, 229, 221, 255)); d = ImageDraw.Draw(im)
+    for y in range(0, H, 90):           # wallpaper doodles
+        for x in range((y // 90 % 2) * 60, W, 120):
+            d.ellipse([x, y, x + 14, y + 14], fill=(222, 214, 204))
+    d.rectangle([0, 270, W, 400], fill=(7, 94, 84))
+    d.text((60, 335), "<", font=F_TITLE, fill="white", anchor="lm")
+    for k, who in enumerate(["dadi", "papa", "mummy", "bunty"]):
+        im.alpha_composite(head_icon(who, 80), (110 + k * 50, 295))
+    d.text((400, 315), "Parivaar Group", font=font(find_font(), 50), fill="white", anchor="lm")
+    d.text((400, 365), "Dadi, Papa, Mummy, Bunty", font=font(FONT_B, 32), fill=(200, 235, 225), anchor="lm")
+    # bubbles bottom-up, newest at bottom
+    items = []
+    for k in range(idx + 1):
+        if t < spans[k]["start"] - 0.15:
+            continue
+        items.append((k, lines[k]))
+    y = 1520
+    for k, ln in reversed(items):
+        spk = ln["spk"]
+        pop = min(1.0, (t - spans[k]["start"] + 0.15) / 0.25)
+        if spk == "narrator":
+            wl = wrap(ln["en"], F_TAG, 880)
+            tw = max(F_TAG.getlength(x) for x in wl) + 60
+            ph = 20 + 52 * len(wl)
+            if y - ph - 18 < 420: break
+            y -= ph + 18
+            d.rounded_rectangle([(W - tw) / 2, y, (W + tw) / 2, y + ph], 20, fill=(255, 243, 196))
+            for j, x in enumerate(wl):
+                d.text((W / 2, y + 36 + j * 52), x, font=F_TAG, fill=(90, 80, 60), anchor="mm")
+            y -= 20
+            continue
+        mine = spk == "bunty"
+        wl = wrap(ln["en"], F_CHAT, 640)
+        bh = 70 + 62 * len(wl)
+        bw = max(F_CHAT.getlength(x) for x in wl) + 60
+        bw = max(bw, F_TAG.getlength(NAMES[spk]) + 60)
+        if y - bh < 420: break
+        y -= bh
+        x0 = W - 60 - bw if mine else 170
+        ox = 0 if pop >= 1 else int((1 - pop) * 40) * (1 if mine else -1)
+        d.rounded_rectangle([x0 + ox, y, x0 + bw + ox, y + bh - 10], 26, fill=(217, 253, 211) if mine else (255, 255, 255))
+        d.text((x0 + 30 + ox, y + 34), NAMES[spk], font=font(FONT_B, 34), fill=TAGCOL[spk], anchor="lm")
+        for j, wln in enumerate(wl):
+            d.text((x0 + 30 + ox, y + 92 + j * 62), wln, font=F_CHAT, fill=(20, 20, 20), anchor="lm")
+        if not mine:
+            im.alpha_composite(head_icon(spk, 96), (50, y + bh - 110))
+        y -= 24
+    # typing bar
+    d.rectangle([0, 1600, W, H], fill=(240, 240, 240))
+    R(d, [40, 1640, 900, 1740], (255, 255, 255), 50, 3)
+    d.text((90, 1690), "Message", font=F_TAG, fill=(150, 150, 150), anchor="lm")
+    E(d, [930, 1640, 1030, 1740], (7, 94, 84), 3)
+    return im
+
+
+def style_fx(img, r, ln, t, sp):
+    """Per-style graphics drawn over the scene (before captions)."""
+    st = r.get("style", "classic"); d = ImageDraw.Draw(img)
+    if st == "pov":
+        R(d, [60, 290, 300, 400], (20, 20, 30), 24, 0)
+        d.text((180, 345), "POV", font=font(find_font(), 80), fill=(255, 215, 0), anchor="mm")
+        d.ellipse([W - 120, 310, W - 80, 350], fill=(230, 30, 40))      # REC dot
+        d.text((W - 140, 330), "REC", font=F_TAG, fill="white", anchor="rm", stroke_width=3, stroke_fill="black")
+    elif st == "news":
+        d.rectangle([0, 1440, 330, 1508], fill=(220, 30, 50))
+        d.text((165, 1474), "BREAKING", font=F_TAG, fill="white", anchor="mm")
+        d.rectangle([330, 1440, W, 1508], fill=(255, 215, 0))
+        d.text((360, 1474), "GHAR SAMACHAR LIVE", font=F_TAG, fill="black", anchor="lm")
+        tick = r.get("ticker", "")
+        d.rectangle([0, H - 84, W, H - 14], fill=(10, 14, 40))
+        tw = F_TAG.getlength(tick) + 80
+        x = W - (t * 180) % (tw + W)
+        d.text((x, H - 49), tick + "   " + tick, font=F_TAG, fill="white", anchor="lm")
+    elif st == "list" and ln.get("num"):
+        E(d, [40, 300, 240, 500], (220, 30, 60), 10)
+        d.text((140, 400), f"#{ln['num']}", font=font(find_font(), 100), fill="white", anchor="mm")
+    elif st == "quiz" and ln.get("options"):
+        y = 300
+        for k, o in enumerate(ln["options"]):
+            win = ln.get("reveal") == k
+            lose = ln.get("reveal") is not None and not win
+            col = (40, 170, 80) if win else ((120, 120, 130) if lose else (30, 40, 90))
+            R(d, [70, y, W - 70, y + 88], col, 26, 6)
+            d.text((110, y + 44), o, font=font(find_font(), 46), fill="white", anchor="lm")
+            y += 100
+        if ln.get("reveal") is None:
+            n = max(0, 3 - int(max(0, t - sp["start"]) / max(0.6, (sp["end"] - sp["start"]) / 3)))
+            if "3..." in ln["en"]:
+                E(d, [W - 200, 700, W - 60, 840], (255, 215, 0), 8)
+                d.text((W - 130, 770), str(max(1, n)), font=font(find_font(), 90), fill="black", anchor="mm")
+    elif st == "shayari":
+        for k in range(3):
+            d.rectangle([20 + k * 12, 20 + k * 12, W - 20 - k * 12, H - 20 - k * 12], outline=(200, 150, 40), width=4)
+    elif st == "split" and ln.get("label"):
+        hua = ln["label"] == "HUA"
+        txt = "HUA KYA" if hua else "SOCHA THA"
+        col = (220, 40, 50) if hua else (40, 120, 220)
+        R(d, [240, 290, 840, 420], col, 30, 8)
+        d.text((540, 355), txt, font=font(find_font(), 84), fill="white", anchor="mm")
+    elif st == "interview" and ln.get("label"):
+        nm, role = ln["label"].split(" - ")
+        R(d, [50, 1420, 700, 1520], (255, 255, 255), 16, 4)
+        d.rectangle([50, 1420, 70, 1520], fill=TAGCOL[ln["spk"]])
+        d.text((95, 1450), nm, font=font(find_font(), 44), fill="black", anchor="lm")
+        d.text((95, 1495), role, font=font(FONT_B, 34), fill=(180, 30, 50), anchor="lm")
+        d.ellipse([W - 150, 310, W - 110, 350], fill=(230, 30, 40))
+        d.text((W - 170, 330), "INTERVIEW", font=F_TAG, fill="white", anchor="rm", stroke_width=3, stroke_fill="black")
+    elif st == "timer" and ln.get("timer"):
+        E(d, [W - 330, 290, W - 50, 570], (255, 255, 255), 12)
+        d.rectangle([W - 210, 260, W - 170, 292], fill=OUTLINE)
+        frac = min(1.0, max(0.0, int("".join(c for c in ln["timer"] if c.isdigit()) or 0) / 60))
+        d.pieslice([W - 310, 310, W - 70, 550], -90, -90 + 360 * frac, fill=(255, 120, 120))
+        d.text((W - 190, 430), ln["timer"], font=font(find_font(), 58), fill="black", anchor="mm", stroke_width=4, stroke_fill="white")
+    elif st == "infomercial" and ln.get("sticker"):
+        stk = Image.new("RGBA", (520, 520), (0, 0, 0, 0)); sd = ImageDraw.Draw(stk)
+        pts = []
+        for k in range(32):
+            rr = 250 if k % 2 == 0 else 200
+            a = math.radians(k * 360 / 32)
+            pts.append((260 + rr * math.cos(a), 260 + rr * math.sin(a)))
+        sd.polygon(pts, fill=(230, 30, 50), outline=(255, 255, 255))
+        for k, wl in enumerate(wrap(ln["sticker"], font(find_font(), 56), 300)):
+            sd.text((260, 220 + k * 70), wl, font=font(find_font(), 56), fill="white", anchor="mm")
+        sc = 0.75 + 0.05 * math.sin(t * 8)
+        stk = stk.rotate(12, resample=Image.BICUBIC).resize((int(520 * sc), int(520 * sc)))
+        img.alpha_composite(stk, (W - stk.size[0] - 10, 430))
+    elif st == "diary":
+        pass
+
+
+def post_fx(img, r, ln, t):
+    st = r.get("style", "classic")
+    if st == "trailer":
+        img = Image.blend(img, Image.new("RGBA", (W, H), (20, 10, 30, 255)), 0.28)
+        d = ImageDraw.Draw(img)
+        d.rectangle([0, 0, W, 280], fill="black"); d.rectangle([0, 1640, W, H], fill="black")
+    elif st == "split" and ln.get("label") == "HUA":
+        img = Image.blend(img, Image.new("RGBA", (W, H), (120, 20, 30, 255)), 0.12)
+    return img
+
+
 # ---------------------------------------------------------------- overlays
 def wrap(text, fnt, maxw):
     words, lines, cur = text.split(), [], ""
@@ -249,7 +484,7 @@ def wrap(text, fnt, maxw):
     return lines
 
 
-def overlays(img, title, spk, text, prog):
+def overlays(img, title, spk, text, prog, style="classic"):
     d = ImageDraw.Draw(img)
     # brand pill
     bw = F_BRAND.getlength(BRAND) + 80
@@ -258,22 +493,50 @@ def overlays(img, title, spk, text, prog):
     tw = F_TITLE.getlength(title) + 70
     d.rounded_rectangle([(W - tw) / 2, 170, (W + tw) / 2, 250], 22, fill=(20, 20, 30, 220))
     d.text((W / 2, 210), title, font=F_TITLE, fill=(255, 215, 0), anchor="mm")
-    # caption box
-    lines = wrap(text, F_CAP, W - 160)
+    if style == "chat":
+        d.rectangle([0, H - 14, int(W * prog), H], fill=(220, 30, 60))
+        return
+    if style == "trailer":
+        fnt = font(find_font(), 66)
+        for k, ln_ in enumerate(wrap(text, fnt, W - 120)[:3]):
+            d.text((W / 2, 1700 + k * 76), ln_, font=fnt, fill=(255, 225, 150), anchor="mm")
+        if spk != "narrator":
+            d.text((W / 2, 1655), NAMES[spk].upper(), font=F_TAG, fill=TAGCOL[spk], anchor="mm")
+        d.rectangle([0, H - 14, int(W * prog), H], fill=(220, 30, 60))
+        return
+    fnt = F_CAP
+    box, fg, stroke = (15, 15, 22, 225), "white", 3
+    if style == "shayari":
+        fnt = font(SERIF_I if spk == "dadi" else SERIF, 58); box, fg = (110, 20, 40, 235), (255, 225, 140)
+    elif style == "diary":
+        fnt = font(SERIF_I, 60); box, fg, stroke = (255, 250, 200, 245), (30, 60, 160), 0
+    lines = wrap(text, fnt, W - 160)
     lh = 78; bh = len(lines) * lh + 60
     top = 1560
-    d.rounded_rectangle([50, top, W - 50, top + bh], 34, fill=(15, 15, 22, 225))
+    d.rounded_rectangle([50, top, W - 50, top + bh], 34, fill=box,
+                        outline=(200, 150, 40) if style == "shayari" else None, width=6)
     tag = NAMES[spk]; tgw = F_TAG.getlength(tag) + 60
     d.rounded_rectangle([80, top - 34, 80 + tgw, top + 30], 30, fill=TAGCOL[spk])
     d.text((80 + tgw / 2, top - 2), tag, font=F_TAG, fill="black" if spk == "narrator" else "white", anchor="mm")
     for k, ln in enumerate(lines):
-        d.text((W / 2, top + 45 + k * lh + lh / 2), ln, font=F_CAP, fill="white", anchor="mm",
-               stroke_width=3, stroke_fill="black")
-    if spk == "narrator":  # mic badge
+        d.text((W / 2, top + 45 + k * lh + lh / 2), ln, font=fnt, fill=fg, anchor="mm",
+               stroke_width=stroke, stroke_fill="black")
+    if spk == "narrator" and style not in ("news", "pov", "quiz", "timer", "infomercial", "diary"):  # mic badge
         E(d, [W - 190, 300, W - 70, 420], (255, 196, 0), 6)
         R(d, [W - 147, 320, W - 113, 380], (40, 30, 30), 16, 3)
         d.arc([W - 160, 345, W - 100, 395], 0, 180, fill=(40, 30, 30), width=6)
         d.line([(W - 130, 395), (W - 130, 408)], fill=(40, 30, 30), width=6)
+    d.rectangle([0, H - 14, int(W * prog), H], fill=(220, 30, 60))
+
+
+def overlays_trailer(img, spk, text, prog, show_caption):
+    d = ImageDraw.Draw(img)
+    if show_caption:
+        fnt = font(find_font(), 56)
+        if spk != "narrator":
+            d.text((W / 2, 1675), NAMES[spk].upper(), font=F_TAG, fill=TAGCOL[spk], anchor="mm")
+        for k, wl in enumerate(wrap(text, fnt, W - 100)[:3]):
+            d.text((W / 2, 1735 + k * 64), wl, font=fnt, fill=(255, 225, 150), anchor="mm")
     d.rectangle([0, H - 14, int(W * prog), H], fill=(220, 30, 60))
 
 
@@ -290,18 +553,28 @@ def envelope(wav, total):
 POS = {1: [540], 2: [330, 750], 3: [210, 540, 870], 4: [175, 418, 665, 912]}
 
 
-def main(slug):
+def main(slug, preview=None):
     r = REELS[slug]; d_ = reel_dir(slug); w = os.path.join(d_, "work")
     tm = json.load(open(os.path.join(w, "timings.json")))
     total = tm["total"]; nfr = int(math.ceil(total * FPS))
     env = envelope(os.path.join(w, "vo.wav"), total)
-    bgs = {"home": bg_home(), "newyear": bg_home("newyear"), "gali_fog": bg_gali(), "door_fog": bg_door()}
+    bgs = {"home": bg_home(), "newyear": bg_home("newyear"), "gali_fog": bg_gali(), "door_fog": bg_door(),
+           "news": bg_news(), "promo": bg_promo(), "diary": bg_diary()}
     lines = r["lines"]; spans = tm["lines"]
     silent = os.path.join(w, "silent.mp4")
-    ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    if preview is not None:
+        class _N:
+            def write(self, b): pass
+            def close(self): pass
+        class _P:
+            stdin = _N()
+            def wait(self): pass
+        ff = _P()
+    else:
+      ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
                            "-pix_fmt", "yuv420p", silent], stdin=subprocess.PIPE)
-    for f in range(nfr):
+    for f in (range(nfr) if preview is None else [min(nfr - 1, int((s_["start"] + s_["end"]) / 2 * FPS)) for s_ in tm["lines"]]):
         t = f / FPS
         idx = 0
         for k, sp in enumerate(spans):
@@ -309,26 +582,59 @@ def main(slug):
                 idx = k
         ln, sp = lines[idx], spans[idx]
         speaking = sp["start"] <= t <= sp["end"]
-        img = bgs[ln["scene"]].copy()
-        cast = ln["cast"]; props = ln.get("props", {})
-        # gentle push-in on the speaker's scene
-        order = sorted(range(len(cast)), key=lambda k: cast[k] in props)  # prop holders on top
-        for k in order:
-            who = cast[k]
-            talk = speaking and who == ln["spk"]
-            mouth = float(env[f]) if talk else 0.0
-            blink = ((f + k * 37) % 90) < 3
-            draw_char(img, who, POS[len(cast)][k], mouth, blink, t * 2 + k, props.get(who), talk)
-        if "fog" in ln["scene"]:
-            img.alpha_composite(fog_layer(t, 1.0 if ln["scene"] == "gali_fog" else 0.6))
-        # zoom 1.0 -> 1.04 within each line for motion
-        z = 1 + 0.04 * min(1, max(0, (t - sp["start"]) / max(0.5, sp["end"] - sp["start"] + 0.3)))
-        if z > 1.001:
-            cw, ch = int(W / z), int(H / z)
-            img = img.crop(((W - cw) // 2, (H - ch) // 3, (W - cw) // 2 + cw, (H - ch) // 3 + ch)).resize((W, H), Image.BILINEAR)
-        overlays(img, r["title"].rsplit(" ", 1)[0], ln["spk"], ln["en"], (f + 1) / nfr)
+        st = r.get("style", "classic")
+        if ln["scene"] == "chat":
+            img = render_chat(lines, spans, idx, t)
+        elif st == "trailer" and not ln["cast"]:
+            img = Image.new("RGBA", (W, H), (0, 0, 0, 255))
+            fnt = font(find_font(), 96)
+            a = min(1.0, max(0.0, (t - sp["start"] + 0.15) / 0.5))
+            dd = ImageDraw.Draw(img)
+            for k, wl in enumerate(wrap(ln["en"], fnt, W - 160)):
+                dd.text((W / 2, 860 + k * 120), wl, font=fnt, fill=(int(255 * a), int(215 * a), int(120 * a)), anchor="mm")
+        else:
+            img = bgs[ln["scene"]].copy()
+            cast = ln["cast"]; props = ln.get("props", {}); shake = ln.get("shake", [])
+            solo = ln.get("solo")
+            order = sorted(range(len(cast)), key=lambda k: cast[k] in props)  # prop holders on top
+            for k in order:
+                who = cast[k]
+                talk = speaking and who == ln["spk"]
+                mouth = float(env[f]) if talk else 0.0
+                blink = ((f + k * 37) % 90) < 3
+                if solo:
+                    mult = 1.45 if who != "bunty" else 1.7
+                    draw_char(img, who, 540, mouth, blink, t * 2 + k, props.get(who), talk, mult=mult, ground=GROUND + 330)
+                else:
+                    draw_char(img, who, POS[len(cast)][k], mouth, blink, t * 2 + k, props.get(who), talk,
+                              shake=who in shake)
+            if "fog" in ln["scene"]:
+                img.alpha_composite(fog_layer(t, 1.0 if ln["scene"] == "gali_fog" else 0.6))
+            # zoom 1.0 -> 1.04 within each line for motion
+            z = 1 + 0.04 * min(1, max(0, (t - sp["start"]) / max(0.5, sp["end"] - sp["start"] + 0.3)))
+            if st == "pov":   # handheld wobble
+                z = 1.05
+            if z > 1.001:
+                cw, ch = int(W / z), int(H / z)
+                ox = int(math.sin(t * 2.1) * 18) if st == "pov" else 0
+                oy = int(math.cos(t * 1.7) * 14) if st == "pov" else 0
+                img = img.crop(((W - cw) // 2 + ox, (H - ch) // 3 + oy, (W - cw) // 2 + cw + ox, (H - ch) // 3 + ch + oy)).resize((W, H), Image.BILINEAR)
+            style_fx(img, r, ln, t, sp)
+        img = post_fx(img, r, ln, t)
+        if st == "trailer":
+            ImageDraw.Draw(img).text((W / 2, 140), r["title"].rsplit(" ", 1)[0].upper(), font=F_TITLE, fill=(255, 215, 0), anchor="mm")
+            ImageDraw.Draw(img).text((W / 2, 220), BRAND, font=F_TAG, fill=(220, 30, 60), anchor="mm")
+            overlays_tr = True
+        if st == "trailer":
+            overlays_trailer(img, ln["spk"], ln["en"], (f + 1) / nfr, bool(ln["cast"]))
+        else:
+            overlays(img, r["title"].rsplit(" ", 1)[0], ln["spk"], ln["en"], (f + 1) / nfr, st)
+        if preview is not None:
+            preview.append(img.convert("RGB").resize((270, 480)))
         ff.stdin.write(img.convert("RGB").tobytes())
     ff.stdin.close(); ff.wait()
+    if preview is not None:
+        return preview
     # loudness normalise (two-pass) + mux; no tempo change
     vo = os.path.join(w, "vo.wav")
     m = subprocess.run(["ffmpeg", "-v", "info", "-i", vo, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
