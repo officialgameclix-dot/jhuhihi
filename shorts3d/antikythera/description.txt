@@ -1,0 +1,18 @@
+How The 2,000-Year-Old Greek Computer Works ⚙️
+
+In 1901 sponge divers found an ancient shipwreck off the Greek island of Antikythera. In 1902 someone noticed a gear inside one of the corroded lumps. The Antikythera mechanism is the oldest known analogue computer, made around the 2nd century BC, with at least 30 bronze gears. Turning a hand crank moved pointers that showed the positions of the Sun and Moon, predicted eclipses decades in advance and tracked the cycle of the ancient games. X-ray CT scans in 2005 revealed thousands of hidden inscriptions.
+
+#shorts #history #ancientgreece #antikythera #engineering #science
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Sources
+- Wikipedia, "Antikythera mechanism": https://en.wikipedia.org/wiki/Antikythera_mechanism
+
+Visuals
+- Original 3D animation made for this Short in Blender. Characters are generic stylised figures, not portraits of real people. Numbers and objects shown are illustrations, not copies of the originals.
+
+Music and sound
+- Original score made for this Short from CC0 sample libraries: VSCO 2 Community Edition and VCSL (Versilian Studios, CC0). Sound effects generated procedurally.
+- Narration: AI voice generated with ElevenLabs.
