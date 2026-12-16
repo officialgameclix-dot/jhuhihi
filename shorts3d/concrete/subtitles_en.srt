@@ -1,0 +1,39 @@
+1
+00:00:00,200 --> 00:00:03,434
+Some Roman concrete has survived for nearly two thousand years.
+
+2
+00:00:03,590 --> 00:00:04,512
+So what's the secret?
+
+3
+00:00:04,532 --> 00:00:09,792
+For a long time, scientists thought the little white lumps inside it were a mistake, just bad mixing.
+
+4
+00:00:09,812 --> 00:00:13,072
+But in 2023, researchers found those lumps of lime are the trick.
+
+5
+00:00:13,092 --> 00:00:17,149
+When a crack forms and rainwater seeps in, it hits one of those lumps.
+
+6
+00:00:17,169 --> 00:00:19,846
+The lime dissolves, the water fills with calcium,
+
+7
+00:00:19,866 --> 00:00:22,972
+and new crystals grow right inside the crack, sealing it shut.
+
+8
+00:00:22,992 --> 00:00:26,365
+The researchers think the Romans mixed in quicklime while it was hot,
+
+9
+00:00:26,521 --> 00:00:28,076
+which left those lumps behind.
+
+10
+00:00:28,096 --> 00:00:34,191
+And in seawater, Roman concrete even grows a rare crystal called tobermorite that helps it resist cracking.
