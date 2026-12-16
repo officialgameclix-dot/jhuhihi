@@ -1,0 +1,35 @@
+1
+00:00:00,200 --> 00:00:06,610
+In 1901, sponge divers pulled a lump of corroded bronze out of a shipwreck near the Greek island of Antikythera.
+
+2
+00:00:06,630 --> 00:00:09,712
+A year later, someone spotted a gear wheel hidden inside it.
+
+3
+00:00:09,732 --> 00:00:12,533
+Today it's called the oldest known analogue computer.
+
+4
+00:00:12,553 --> 00:00:14,719
+Built more than two thousand years ago,
+
+5
+00:00:14,759 --> 00:00:16,607
+it had at least thirty bronze gears.
+
+6
+00:00:16,627 --> 00:00:20,100
+You turned a hand crank, and the gears moved pointers on its dials.
+
+7
+00:00:20,120 --> 00:00:22,733
+It could predict eclipses decades in advance,
+
+8
+00:00:22,753 --> 00:00:25,369
+and even track the cycle of the ancient Olympic Games.
+
+9
+00:00:25,389 --> 00:00:31,668
+In 2005, X-ray scans finally revealed gears and writing hidden inside the broken pieces.
