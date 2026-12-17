@@ -35,6 +35,11 @@ About 42 roles were scored by hand against the resume (weights: skills 30, exper
 ### URLs already checked (to avoid duplicates next session)
 Every URL in `all_discovered_jobs.csv` (557 rows) was checked on 14 Dec 2026. Next session: re-run the same Himalayas queries and compare against that file's "Job URL" column.
 
+## Session 2: 17 Dec 2026
+- Re-ran all 40 Himalayas queries: 1,136 live jobs, **44 new relevant** (after the same title/language filters). Compared against the earlier CSV by URL, so no duplicates.
+- Re-checked all 21 jobs scoring 75+ from session 1: **all still live.** Hire Hangar's official Ashby posting is still live.
+- Results in `new_jobs_2026-12-17.md`; CSV now 601 rows.
+
 ### Ideas for next session
 - Check DataAnnotation, Outlier, TELUS Digital and Welocalize directly (no API reachable this time).
 - Add the Workable/Breezy boards of agencies that appear often.
