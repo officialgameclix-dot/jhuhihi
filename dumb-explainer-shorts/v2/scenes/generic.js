@@ -48,6 +48,9 @@ export default (L, TL) => {
         case 'sleep': b.eyeL.scale.y = b.eyeR.scale.y = .08; b.g.rotation.z = Math.sin(t * 1.5) * .05; b.bodyG.scale.y *= 1 + Math.sin(t * 1.5) * .03; break;
         case 'sit': A.z = -.6; B.z = .6; break;
         case 'stand': { const k = ease(lt / .5); b.g.position.y = lerp(-.6, 0, k); b.g.rotation.z = Math.sin(t * 2.5) * .12 * k; break; }
+        case 'walk': b.g.position.y = Math.abs(Math.sin(t * 6)) * .15; b.legL.rotation.x = Math.sin(t * 6) * .6; b.legR.rotation.x = -Math.sin(t * 6) * .6; A.z = -.35; B.z = .35; A.x = -Math.sin(t * 6) * .6; B.x = Math.sin(t * 6) * .6; break;
+        case 'flex': A.z = -2.2; B.z = 2.2; A.x = B.x = Math.sin(t * 4) * .2; b.g.scale.x *= 1 + Math.sin(t * 4) * .03; break;
+        case 'breathe': { const k = (lt % 2.4) / 2.4; b.bodyG.scale.x *= 1 + Math.sin(k * Math.PI * 2) * .05; b.mouth(k > .5 ? 'open' : 'smile'); A.z = -.4; B.z = .4; break; }
         case 'faint': { const k = ease((lt - .8) / .8); b.g.rotation.z = k * 1.4; b.g.position.y = k * .95; break; }
         default: A.z = -.35 + Math.sin(t * 2) * .05; B.z = .35 - Math.sin(t * 2) * .05;
       }
@@ -301,6 +304,55 @@ export default (L, TL) => {
   P.navel = (root, o) => { const m = mesh(new THREE.TorusGeometry(.12, .05, 8, 20), clay('#c98a6a'), root); return (lt, t) => m.scale.setScalar(back((lt - .6) / .4)); };
 
   P.bed = (root) => { const g = group(root); mesh(new THREE.BoxGeometry(3.2, .5, 1.8), clay('#7fb3ff'), g, [0, .55, 0]); mesh(new THREE.BoxGeometry(3.4, .5, 1.9), clay('#8a5a3a'), g, [0, .2, 0]); mesh(new THREE.BoxGeometry(.9, .3, 1.2), clay('#ffffff'), g, [-1.1, .95, 0]); return () => {}; };
+
+
+  // ---- fat-loss props ----
+  P.fatcell = (root, o) => { const g = group(root, [0, 0, 0]);
+    const mem = mesh(S(1, 40, 30), glossy(o.color || '#ffd75e', { opacity: .55, unique: true }), g); mem.castShadow = false;
+    const r = rng(7 + (o.seed || 0)), drops = [];
+    for (let i = 0; i < (o.n || 9); i++) { const d = mesh(S(.26 + r() * .12, 18, 14), glossy('#ffb627', { emissive: '#ff9a00', ei: .25 }), g, [(r() - .5) * 1, (r() - .5) * 1, (r() - .5) * .8]); d.userData.p = d.position.clone(); d.userData.a = r() * 6; drops.push(d); }
+    mesh(S(.22, 16, 12), clay('#b0567a'), g, [.55, .45, .2]);
+    let eyes = null; if (o.face) eyes = [L.eye(g, [-.3, .25, .9], .2), L.eye(g, [.3, .25, .9], .2)];
+    return (lt, t) => { g.scale.set(1 + Math.sin(t * 2) * .03, 1 - Math.sin(t * 2) * .03, 1);
+      const fill = o.fill ? ease(lt / 3) : 1, out = o.release ? clamp((lt - .5) / 4) : 0, shrink = o.shrinkcell ? 1 - ease((lt - .6) / 3.5) * .55 : 1;
+      mem.scale.setScalar(shrink * (o.fill ? .6 + .4 * fill : 1));
+      drops.forEach((d, i) => { const ki = clamp(out * drops.length - i); d.visible = ki < 1;
+        d.position.copy(d.userData.p).multiplyScalar(shrink); d.position.x += ki * 3.5; d.position.y += Math.sin(t * 2 + d.userData.a) * .05;
+        d.scale.setScalar((o.fill ? clamp(fill * drops.length - i) : 1) * shrink * (1 - ki * .5)); });
+      if (eyes) eyes.forEach(e => e.look(Math.sin(t) * .3, .1)); }; };
+
+  P.plate = (root, o) => { const g = group(root);
+    mesh(new THREE.CylinderGeometry(1.4, 1.1, .16, 40), glossy('#ffffff'), g, [0, .1, 0]);
+    const foods = { burger: () => { [['#d9a05b', .2, .5], ['#6b3b1f', .45, .28], ['#ffd34d', .62, .1], ['#59b947', .72, .12], ['#d9a05b', .95, .45]].forEach(([c, y, h]) => mesh(new THREE.CylinderGeometry(.7, .7, h, 28), clay(c), g, [0, y, 0])); },
+      protein: () => { mesh(S(.5, 24, 16), clay('#c8743f'), g, [-.4, .45, 0], [1.3, .6, 1]); mesh(S(.32, 20, 14), clay('#ffffff'), g, [.55, .35, .2], [1, .6, 1]); mesh(S(.16, 14, 10), clay('#ffcc33'), g, [.55, .5, .25]);
+        for (let i = 0; i < 5; i++) mesh(S(.14, 12, 8), clay('#3fa34d'), g, [.3 + Math.cos(i) * .3, .32, -.5 + Math.sin(i) * .2]); },
+      small: () => { mesh(S(.35, 20, 14), clay('#c8743f'), g, [-.2, .35, 0], [1.3, .6, 1]); for (let i = 0; i < 6; i++) mesh(S(.15, 12, 8), clay(['#3fa34d', '#ff6b4a'][i % 2]), g, [.5 + Math.cos(i) * .25, .3, Math.sin(i) * .3]); } };
+    (foods[o.food || 'burger'])();
+    return (lt, t) => { g.rotation.y = Math.sin(t * .6) * .3; }; };
+
+  P.balance = (root, o) => { const g = group(root); const m = glossy('#e8eef7'), dk = clay('#56607a');
+    mesh(new THREE.CylinderGeometry(.12, .12, 3, 16), dk, g, [0, 1.5, 0]); mesh(new THREE.CylinderGeometry(.9, 1.1, .3, 28), dk, g, [0, .15, 0]);
+    const beam = group(g, [0, 3, 0]); mesh(new THREE.BoxGeometry(5, .16, .3), m, beam);
+    const pans = [-1, 1].map(s => { const p = group(beam, [s * 2.3, 0, 0]); const h = group(p, [0, -1.1, 0]);
+      mesh(new THREE.CylinderGeometry(.03, .03, 1.1, 6), dk, p, [0, -.55, 0]); mesh(new THREE.CylinderGeometry(.9, .6, .18, 28), m, h); return { p, h }; });
+    const lab = [o.left || '#ff7a59', o.right || '#3ddc84'];
+    pans.forEach(({ h }, i) => { const r = rng(5 + i); for (let k = 0; k < (i ? (o.rn || 6) : (o.ln || 3)); k++) mesh(S(.2, 12, 10), clay(lab[i], { emissive: lab[i], ei: .2 }), h, [(r() - .5) * 1, .25 + Math.floor(k / 3) * .3, (r() - .5) * .5]); });
+    return (lt, t) => { const tilt = (o.tilt ?? -.25) * ease((lt - .4) / 1.5) + Math.sin(t * 2) * .02; beam.rotation.z = tilt; pans.forEach(({ p }) => p.rotation.z = -tilt); }; };
+
+  P.mito = (root, o) => { const g = group(root);
+    mesh(new THREE.CapsuleGeometry(.9, 2, 12, 28), glossy('#ff8a3d', { opacity: .6, unique: true }), g).rotation.z = Math.PI / 2;
+    const folds = []; for (let i = 0; i < 6; i++) { const f = mesh(new THREE.TorusGeometry(.5, .08, 8, 20, Math.PI), clay('#ffd166', { emissive: '#ff7b00', ei: .6 }), g, [-1.3 + i * .52, (i % 2 ? .25 : -.25), 0]); f.rotation.z = i % 2 ? Math.PI : 0; folds.push(f); }
+    return (lt, t) => { g.rotation.y = Math.sin(t * .7) * .4; folds.forEach((f, i) => f.material.emissiveIntensity = .5 + Math.sin(t * 6 + i) * .4); }; };
+
+  P.dumbbell = (root, o) => { const g = group(root); const dk = glossy('#2b2f3a'), st = glossy('#c9ced8');
+    mesh(new THREE.CylinderGeometry(.09, .09, 2.4, 14), st, g).rotation.z = Math.PI / 2;
+    [-1, 1].forEach(s => { mesh(new THREE.CylinderGeometry(.5, .5, .3, 24), dk, g, [s * .9, 0, 0]).rotation.z = Math.PI / 2; mesh(new THREE.CylinderGeometry(.38, .38, .2, 24), dk, g, [s * 1.15, 0, 0]).rotation.z = Math.PI / 2; });
+    return (lt, t) => { if (o.lift) g.position.y = Math.abs(Math.sin(t * 2.2)) * 1.2; }; };
+
+  P.scale = (root, o) => { const g = group(root);
+    mesh(new THREE.BoxGeometry(2.4, .3, 2.4), glossy('#f4f6fa'), g, [0, .15, 0]); mesh(new THREE.BoxGeometry(1, .05, .45), clay('#1c2230'), g, [0, .32, -.6]);
+    const dig = mesh(new THREE.BoxGeometry(.7, .06, .25), clay('#3ddc84', { emissive: '#3ddc84', ei: 1 }), g, [0, .34, -.6]);
+    return (lt, t) => { dig.scale.x = .6 + .4 * Math.abs(Math.sin(t * 3)); }; };
 
   // ---------------- motion wrapper ----------------
   function motion(g, base, a, lt, t, o) {
