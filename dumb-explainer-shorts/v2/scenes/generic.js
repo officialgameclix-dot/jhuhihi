@@ -354,6 +354,28 @@ export default (L, TL) => {
     const dig = mesh(new THREE.BoxGeometry(.7, .06, .25), clay('#3ddc84', { emissive: '#3ddc84', ei: 1 }), g, [0, .34, -.6]);
     return (lt, t) => { dig.scale.x = .6 + .4 * Math.abs(Math.sin(t * 3)); }; };
 
+
+  // ---- room / memory props ----
+  P.door = (root, o) => { const g = group(root); const fr = clay(o.frame || '#f4efe6'), pn = clay(o.color || '#8a5a3a');
+    mesh(new THREE.BoxGeometry(.25, 4.2, .35), fr, g, [-1.15, 2.1, 0]); mesh(new THREE.BoxGeometry(.25, 4.2, .35), fr, g, [1.15, 2.1, 0]); mesh(new THREE.BoxGeometry(2.55, .25, .35), fr, g, [0, 4.25, 0]);
+    const hinge = group(g, [-1.02, 0, 0]); mesh(new THREE.BoxGeometry(2.04, 4, .14), pn, hinge, [1.02, 2.02, 0]); mesh(S(.11, 12, 10), glossy('#ffd166'), hinge, [1.75, 2, .12]);
+    return (lt, t) => { hinge.rotation.y = o.open ? -ease((lt - (o.at || .3)) / 1) * 1.6 : (o.ajar ? -.5 : 0); }; };
+  P.wall = (root, o) => { const g = group(root); const m = clay(o.color || '#f6d9b8');
+    mesh(new THREE.BoxGeometry(4, 4.5, .3), m, g, [-3.15, 2.25, 0]); mesh(new THREE.BoxGeometry(4, 4.5, .3), m, g, [3.15, 2.25, 0]); mesh(new THREE.BoxGeometry(2.3, .3, .3), m, g, [0, 4.35, 0]); return () => {}; };
+  P.thought = (root, o) => { const g = group(root); const w = clay('#ffffff', { smooth: true });
+    [[0, 0, .14], [.35, .45, .2], [.8, 1, .3]].forEach(([x, y, r]) => mesh(S(r, 16, 12), w, g, [x, y, 0]));
+    const c = group(g, [1.4, 1.5, 0]); L.cloud(c, [0, 0, 0], '#ffffff', .8, o.seed || 3);
+    const it = group(c, [0, .1, .9]);
+    if (o.item === 'q') { const m = clay('#ff4d6d', { emissive: '#ff4d6d', ei: .3 }); mesh(new THREE.TorusGeometry(.35, .11, 10, 24, Math.PI * 1.3), m, it, [0, .3, 0]).rotation.z = -.6; mesh(new THREE.CylinderGeometry(.1, .1, .3, 10), m, it, [.05, -.2, 0]); mesh(S(.11, 10, 8), m, it, [.05, -.55, 0]); }
+    else if (o.item === 'keys') { const m = glossy('#ffc83d'); mesh(new THREE.TorusGeometry(.22, .07, 8, 18), m, it, [-.3, .1, 0]); mesh(new THREE.BoxGeometry(.7, .12, .08), m, it, [.2, .1, 0]); mesh(new THREE.BoxGeometry(.1, .2, .08), m, it, [.45, -.02, 0]); }
+    else if (o.item === 'glass') { mesh(new THREE.CylinderGeometry(.3, .25, .8, 20), clay('#9fd8ff', { opacity: .6, smooth: true, unique: true }), it); }
+    else mesh(S(.3, 16, 12), clay('#ffd166'), it);
+    return (lt, t) => { g.scale.setScalar(back((lt - (o.at || .2)) / .5)); c.position.y = 1.5 + Math.sin(t * 2) * .08; if (o.pop) { const k = clamp((lt - o.pop) / .3); c.scale.setScalar(1 + k * .6); c.visible = k < 1; } }; };
+  P.files = (root, o) => { const g = group(root); const cols = ['#ff7a59', '#ffd166', '#3ddc84', '#4cc9f0', '#b388ff']; const cards = [];
+    for (let i = 0; i < (o.n || 5); i++) { const c = mesh(new THREE.BoxGeometry(1.6, 1.1, .08), clay(cols[i % 5]), g, [0, 0, 0]); c.userData.i = i; cards.push(c); }
+    return (lt, t) => { cards.forEach((c, i) => { const k = ease((lt - .3 - i * .35) / .5); c.position.set(lerp(-3, -1.6 + i * .8, k), .2 + i * .05, -i * .1); c.rotation.z = (1 - k) * .8 + Math.sin(t * 2 + i) * .04; c.visible = lt > .3 + i * .35 || i === 0; });
+      if (o.drop) { const last = cards[cards.length - 1]; const k = clamp((lt - (o.drop)) / 1); last.position.y -= k * k * 4; last.rotation.z += k * 2; } }; };
+
   // ---------------- motion wrapper ----------------
   function motion(g, base, a, lt, t, o) {
     const list = Array.isArray(a) ? a : a ? [a] : [];
