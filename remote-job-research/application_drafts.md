@@ -68,6 +68,21 @@
 
 ---
 
+## 5b. Lunavia: AI Drama Creative Strategist
+**Link:** https://weworkremotely.com/remote-jobs/lunavia-ai-drama-creative-strategist-3k-10k-mo-base-of-ad-spend-uncapped
+**Attach:** `portfolio/lunavia_ai_drama_script.md` (export as PDF or a Google Doc link)
+> Hi Lunavia team,
+>
+> You said scripts matter more than years, so I've attached one: *"The Wedding Photo,"* a 70-second AI drama for a spec skincare brand, with 4 hooks, a full script, AI production notes and a testing plan.
+>
+> I'm a performance marketer with 2+ years running Meta ads for D2C brands. I'm used to writing hooks, testing creative variations and reading the numbers. On a fashion brand, creative testing drove roughly 10x organic reach, and I build creative with AI tools (Midjourney, HeyGen, Arcads, CapCut AI) every week. I hold an MBA in Marketing & Advertising.
+>
+> I'd love to try a paid test script for one of your products. I'm open to full-time.
+>
+> Akash Yadav · [LinkedIn] · [Portfolio]
+
+---
+
 ## 6. Hire Hangar: Growth & Marketing Associate (confirmed on their official page)
 **Link:** https://jobs.ashbyhq.com/hirehangar/451d78a1-6cba-4c40-9afc-d50322e5f8f9. Fill in every field; **the video is mandatory.**
 **60-second video outline:** who you are (performance marketer, Indore, 2+ years) → one result (10x reach or −18% CPM) → content, social and cold-email personalisation skills → why growth/GTM → available on US hours.
