@@ -16,6 +16,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 </head><body>
 <canvas id="c"></canvas><div id="flash"></div>
 <div id="label" class="ov"></div><div id="cap" class="ov"></div>
+<script>globalThis.CLEAN=new URLSearchParams(location.search).get('style')==='clean';</script>
 <script type="module">
 import * as L from './lib.js';
 const {THREE}=L;
@@ -25,7 +26,7 @@ const BEATS=(await import(`./scenes/${slug}.js`).catch(()=>import('./scenes/gene
 if(BEATS.length!==TL.beats.length) throw new Error(`beat count mismatch ${BEATS.length} vs ${TL.beats.length}`);
 
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,preserveDrawingBuffer:true});
-renderer.setPixelRatio(0.62);renderer.setSize(1080,1920,false);
+renderer.setPixelRatio(globalThis.CLEAN?0.9:0.62);renderer.setSize(1080,1920,false);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
 const scene=new THREE.Scene();
@@ -48,6 +49,11 @@ const built=BEATS.map((b,i)=>{const root=new THREE.Group();root.visible=false;sc
   const ctx={root,lights,scene,cam};const update=b.build(root,L,ctx)||(()=>{});
   return {...b,root,update,bg:gradTex(...(b.sky||['#173a6b','#2f6db0']))};});
 
+if(globalThis.CLEAN){const om=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:{w:{value:.04}},
+  vertexShader:'uniform float w;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*w*(-p.z)*0.08;gl_Position=projectionMatrix*p;}',
+  fragmentShader:'void main(){gl_FragColor=vec4(0.08,0.06,0.1,1.);}'});
+  built.forEach(B=>{const list=[];B.root.traverse(o=>{if(o.isMesh&&!o.userData.outline&&!(o.material.transparent)&&o.geometry.attributes.normal)list.push(o);});
+    list.forEach(o=>{const e=new THREE.Mesh(o.geometry,om);e.userData.outline=true;e.castShadow=false;e.receiveShadow=false;o.add(e);});});}
 // captions: chunks of up to 3 words
 const chunks=[];let cur=[];
 TL.words.forEach(w=>{if(cur.length&&cur[0].beat!==w.beat){chunks.push(cur);cur=[];}cur.push(w);

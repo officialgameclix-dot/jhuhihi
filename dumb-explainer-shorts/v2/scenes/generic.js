@@ -376,6 +376,94 @@ export default (L, TL) => {
     return (lt, t) => { cards.forEach((c, i) => { const k = ease((lt - .3 - i * .35) / .5); c.position.set(lerp(-3, -1.6 + i * .8, k), .2 + i * .05, -i * .1); c.rotation.z = (1 - k) * .8 + Math.sin(t * 2 + i) * .04; c.visible = lt > .3 + i * .35 || i === 0; });
       if (o.drop) { const last = cards[cards.length - 1]; const k = clamp((lt - (o.drop)) / 1); last.position.y -= k * k * 4; last.rotation.z += k * 2; } }; };
 
+
+  // ---- batch 3 props ----
+  P.block = (root, o) => { const g = group(root); const metal = o.kind === 'metal';
+    const m = metal ? glossy('#c7ced8', { metal: .6 }) : clay('#b9773e'); mesh(new THREE.BoxGeometry(2, 1, 1.4), m, g, [0, .5, 0]);
+    if (!metal) for (let i = 0; i < 4; i++) mesh(new THREE.BoxGeometry(2.02, .04, 1.42), clay('#8f5427'), g, [0, .2 + i * .2, 0]);
+    let hand = null; if (o.hand) { hand = group(g, [0, 1.6, 0]); mesh(S(.4, 20, 14), clay('#f1c27d'), hand, [0, 0, 0], [1.3, .6, 1]); }
+    const heat = []; if (o.flow) for (let i = 0; i < 6; i++) { const d = mesh(S(.1, 10, 8), clay('#ff6b4a', { emissive: '#ff3b1a', ei: .8, smooth: true }), g); d.castShadow = false; heat.push(d); }
+    return (lt, t) => { if (hand) hand.position.y = 1.0 + .6 * (1 - ease((lt - .3) / .6));
+      heat.forEach((d, i) => { const k = ((lt * (metal ? 1.2 : .25)) + i / 6) % 1; d.position.set(-.8 + i * .32, 1.05 - k * (metal ? .9 : .3), .72); d.visible = lt > .9; d.scale.setScalar(1 - k * .5); }); }; };
+
+  P.water = (root, o) => { const geo = new THREE.PlaneGeometry(o.w || 22, o.d || 14, 60, 40); geo.rotateX(-Math.PI / 2);
+    const m = mesh(geo, clay(o.color || '#2f8fd6', { smooth: true, unique: true }), root); m.castShadow = false; const pos = geo.attributes.position, base = pos.array.slice();
+    return (lt, t) => { for (let i = 0; i < pos.count; i++) { const x = base[i * 3], z = base[i * 3 + 2];
+        let y = Math.sin(x * .8 + t * 2) * .12 + Math.sin(z * 1.1 + t * 1.6) * .1;
+        if (o.rogue) { const k = ease((lt - (o.at || 1)) / 1.5), d = Math.hypot(x - (o.rx || 0), z - (o.rz || 0)); y += k * (o.h || 3.2) * Math.exp(-d * d / 2.5) * (1 + Math.sin(t * 2) * .05); }
+        if (o.merge) { y += Math.sin(x * .7 - t * 2.4) * .35 + Math.sin(x * .45 + t * 1.3 + 1) * .35; }
+        pos.array[i * 3 + 1] = y; } pos.needsUpdate = true; geo.computeVertexNormals(); }; };
+
+  P.bolt = (root, o) => { const g = group(root); const m = clay('#fff36b', { emissive: '#ffe600', ei: 1.5, smooth: true });
+    const pts = [[0, 3, 0], [-.5, 1.8, 0], [.3, 1.5, 0], [-.4, 0, 0], [.4, -.2, 0], [-.2, -1.8, 0]]; const segs = [];
+    for (let i = 0; i < pts.length - 1; i++) { const a = new THREE.Vector3(...pts[i]), b = new THREE.Vector3(...pts[i + 1]); const len = a.distanceTo(b);
+      const c = mesh(new THREE.CylinderGeometry(.12, .12, len, 8), m, g); c.position.copy(a.clone().add(b).multiplyScalar(.5)); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), b.clone().sub(a).normalize()); c.castShadow = false; segs.push(c); }
+    return (lt, t) => { const per = o.every || 1.6, k = (lt % per) / per; g.visible = o.steady ? true : k < .35; g.scale.setScalar(1 + Math.sin(t * 40) * .03); }; };
+
+  P.boat = (root, o) => { const g = group(root); const hull = clay(o.color || '#e63946');
+    mesh(new THREE.BoxGeometry(3, .7, 1.1), hull, g, [0, .35, 0]); mesh(new THREE.ConeGeometry(.55, 1, 4), hull, g, [1.9, .35, 0]).rotation.z = -Math.PI / 2;
+    mesh(new THREE.BoxGeometry(1, .8, .8), clay('#f4f6fa'), g, [-.5, 1.1, 0]); mesh(new THREE.CylinderGeometry(.15, .15, .6, 12), clay('#333'), g, [-.5, 1.8, 0]);
+    return (lt, t) => { g.rotation.z = Math.sin(t * 1.8) * (o.rock || .08); g.position.y += Math.sin(t * 1.6) * .15 + (o.lift ? ease((lt - (o.lift)) / 1.2) * 2 : 0); }; };
+
+  P.radar = (root, o) => { const g = group(root); const m = clay('#e8eef7');
+    mesh(new THREE.CylinderGeometry(.15, .25, 1.6, 12), clay('#56607a'), g, [0, .8, 0]); const dish = group(g, [0, 1.8, 0]);
+    const d = mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, 1.0), m, dish); d.rotation.x = -Math.PI / 2 - .5; d.material.side = THREE.DoubleSide;
+    return (lt, t) => { dish.rotation.y = Math.sin(t * .8) * .6; }; };
+
+  P.stealth = (root, o) => { const g = group(root); const m = clay('#2b3140');
+    const sh = new THREE.Shape(); sh.moveTo(0, 2); sh.lineTo(2.2, -1.2); sh.lineTo(.8, -.7); sh.lineTo(0, -1.2); sh.lineTo(-.8, -.7); sh.lineTo(-2.2, -1.2); sh.closePath();
+    const w = mesh(new THREE.ExtrudeGeometry(sh, { depth: .25, bevelEnabled: true, bevelSize: .05, bevelThickness: .05, bevelSegments: 1 }), m, g); w.rotation.x = -Math.PI / 2;
+    mesh(new THREE.ConeGeometry(.5, 1.6, 4), m, g, [0, .2, -.2]).rotation.x = -Math.PI / 2;
+    mesh(new THREE.BoxGeometry(.5, .12, .7), clay('#ffd166', { emissive: '#ffb000', ei: .4 }), g, [0, .35, -.6]);
+    return (lt, t) => { g.rotation.z = Math.sin(t * 1.3) * .08; }; };
+
+  P.shark = (root, o) => { const g = group(root); const m = clay('#7d93a8'), b = clay('#eef2f5');
+    mesh(S(1, 32, 20), m, g, [0, 0, 0], [2.2, .7, .7]); mesh(S(1, 28, 16), b, g, [.1, -.25, 0], [1.9, .45, .62]);
+    const fin = mesh(new THREE.ConeGeometry(.45, 1.1, 4), m, g, [-.1, .85, 0]); fin.scale.z = .3;
+    const tail = group(g, [-2.1, 0, 0]); const tf = mesh(new THREE.ConeGeometry(.5, 1.2, 4), m, tail, [-.3, 0, 0]); tf.rotation.z = Math.PI / 2; tf.scale.z = .3;
+    [-1, 1].forEach(sd => L.eye(g, [1.55, .2, sd * .45], .15));
+    return (lt, t) => { tail.rotation.y = Math.sin(t * 6) * .4; g.rotation.y = Math.sin(t * .8) * .2 + (o.ry || 0); }; };
+
+  P.snake = (root, o) => { const g = group(root); const m = clay(o.color || '#5cb85c');
+    const pts = []; for (let i = 0; i <= 40; i++) { const a = i / 40 * Math.PI * 3.2, r = 1.4 - i / 40 * .9; pts.push(new THREE.Vector3(Math.cos(a) * r, .25 + i * .03, Math.sin(a) * r)); }
+    mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 120, .25, 14), m, g); const head = group(g, [pts[40].x, pts[40].y + .5, pts[40].z]);
+    mesh(S(.38, 20, 14), m, head, [0, 0, 0], [1, .8, 1.3]); [-1, 1].forEach(sd => L.eye(head, [sd * .18, .2, .25], .12));
+    const tongue = mesh(new THREE.BoxGeometry(.05, .03, .4), clay('#e63946'), head, [0, -.05, .6]);
+    return (lt, t) => { head.position.y = pts[40].y + .5 + Math.sin(t * 2) * .1; tongue.visible = Math.sin(t * 5) > 0; head.rotation.y = Math.sin(t) * .4; }; };
+
+  P.mosquito = (root, o) => { const g = group(root); const m = clay('#3a3f4b');
+    mesh(S(.35, 20, 14), m, g, [0, 0, 0], [1.6, .8, .8]); mesh(S(.25, 16, 12), m, g, [.6, .1, 0]); [-1, 1].forEach(sd => L.eye(g, [.75, .2, sd * .14], .1));
+    mesh(new THREE.CylinderGeometry(.02, .02, .7, 6), m, g, [1.05, -.1, 0]).rotation.z = Math.PI / 2 + .3;
+    const wings = [-1, 1].map(sd => { const w = mesh(S(.5, 16, 10), clay('#dfe8ff', { opacity: .55, smooth: true, unique: true }), g, [0, .35, sd * .4], [1, .08, .45]); return w; });
+    for (let i = 0; i < 6; i++) { const l = mesh(new THREE.CylinderGeometry(.015, .015, .9, 5), m, g, [-.3 + (i % 3) * .3, -.4, (i < 3 ? 1 : -1) * .25]); l.rotation.x = (i < 3 ? 1 : -1) * .5; }
+    return (lt, t) => { wings.forEach((w, i) => w.rotation.x = Math.sin(t * 60) * .5 * (i ? 1 : -1)); }; };
+
+  P.hippo = (root, o) => { const g = group(root); const m = clay('#8e7f9e');
+    mesh(S(1, 32, 22), m, g, [0, 1.2, 0], [1.6, 1, 1]); const head = group(g, [1.5, 1.4, 0]); mesh(S(.75, 28, 20), m, head, [0, 0, 0], [1.1, .9, .95]);
+    mesh(S(.5, 20, 14), clay('#a998b8'), head, [.6, -.2, 0], [.9, .8, 1.2]); [-1, 1].forEach(sd => { L.eye(head, [.25, .5, sd * .35], .14); mesh(S(.15, 10, 8), m, head, [-.1, .7, sd * .4]); });
+    for (let i = 0; i < 4; i++) mesh(new THREE.CylinderGeometry(.25, .25, .7, 12), m, g, [i < 2 ? .8 : -.8, .35, i % 2 ? .5 : -.5]);
+    const jaw = group(head, [.4, -.35, 0]); mesh(S(.45, 16, 10), clay('#c27a8a'), jaw, [.2, 0, 0], [1, .4, 1]);
+    return (lt, t) => { jaw.rotation.z = o.yawn ? -Math.abs(Math.sin(t * 1.5)) * .6 : 0; head.rotation.z = Math.sin(t * 1.2) * .05; }; };
+
+  P.croc = (root, o) => { const g = group(root); const m = clay('#4f7d3a'), lite = clay('#9cc46b');
+    mesh(S(1, 28, 18), m, g, [0, .55, 0], [1.6, .42, .62]); mesh(S(1, 24, 14), lite, g, [0, .42, 0], [1.5, .28, .55]);
+    for (let i = 0; i < 6; i++) mesh(S(.12, 8, 6), clay('#3c6a2a'), g, [-1 + i * .4, .95, 0]);
+    const head = group(g, [1.55, .6, 0]); mesh(S(.45, 20, 14), m, head, [0, .05, 0], [1, .7, .9]);
+    const up = mesh(new THREE.BoxGeometry(1.2, .2, .5), m, head, [.75, .08, 0]); const jaw = group(head, [.2, -.08, 0]); mesh(new THREE.BoxGeometry(1.15, .16, .46), lite, jaw, [.55, -.05, 0]);
+    for (let i = 0; i < 5; i++) mesh(new THREE.ConeGeometry(.05, .14, 4), clay('#ffffff'), head, [.35 + i * .2, -.06, .22]).rotation.x = Math.PI;
+    [-1, 1].forEach(sd => L.eye(head, [0, .38, sd * .2], .13));
+    const tail = group(g, [-1.5, .5, 0]); mesh(new THREE.ConeGeometry(.35, 1.8, 12), m, tail, [-.85, 0, 0]).rotation.z = Math.PI / 2;
+    for (let i = 0; i < 4; i++) { const l = mesh(new THREE.CylinderGeometry(.1, .12, .45, 8), m, g, [i < 2 ? .8 : -.8, .2, i % 2 ? .45 : -.45]); l.rotation.x = (i % 2 ? 1 : -1) * .5; }
+    return (lt, t) => { jaw.rotation.z = -Math.abs(Math.sin(t * 2)) * .45; tail.rotation.y = Math.sin(t * 2) * .25; }; };
+
+  P.dog = (root, o) => { const g = group(root); const m = clay('#c08552');
+    mesh(new THREE.CapsuleGeometry(.4, 1.1, 8, 16), m, g, [0, .9, 0]).rotation.z = Math.PI / 2; const head = group(g, [.95, 1.3, 0]);
+    mesh(S(.42, 24, 16), m, head); mesh(S(.22, 16, 10), clay('#e0b48a'), head, [.35, -.08, 0], [1.3, .8, .9]); mesh(S(.07, 8, 6), clay('#222'), head, [.62, 0, 0]);
+    [-1, 1].forEach(sd => { L.eye(head, [.25, .15, sd * .18], .1); mesh(S(.15, 10, 8), clay('#8a5a33'), head, [-.05, .3, sd * .3], [.6, 1.4, .5]); });
+    for (let i = 0; i < 4; i++) mesh(new THREE.CylinderGeometry(.1, .1, .6, 8), m, g, [i < 2 ? .5 : -.5, .3, i % 2 ? .22 : -.22]);
+    const tail = mesh(new THREE.CylinderGeometry(.06, .04, .6, 8), m, g, [-.85, 1.15, 0]); tail.rotation.z = .8;
+    return (lt, t) => { tail.rotation.x = Math.sin(t * 14) * .5; }; };
+
   // ---------------- motion wrapper ----------------
   function motion(g, base, a, lt, t, o) {
     const list = Array.isArray(a) ? a : a ? [a] : [];

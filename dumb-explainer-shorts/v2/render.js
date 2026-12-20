@@ -10,7 +10,7 @@ const srv=http.createServer((q,r)=>{const f=path.join(root,decodeURIComponent(q.
  const p=await b.newPage({viewport:{width:1080,height:1920}});
  p.on('pageerror',e=>{console.error('PAGEERROR',slug,e.message);process.exit(1);});
  p.on('console',m=>{if(m.type()==='error')console.error('CONSOLE',m.text());});
- await p.goto(`http://localhost:${port}/engine.html?slug=${slug}`);await p.waitForFunction('window.READY===true',null,{timeout:120000});
+ await p.goto(`http://localhost:${port}/engine.html?slug=${slug}&style=${process.env.STYLE||""}`);await p.waitForFunction('window.READY===true',null,{timeout:120000});
  const tl=JSON.parse(fs.readFileSync(`${root}/${slug}/timeline.json`));
  if(mode==='stills'){const out=[];for(const t of ts){await p.evaluate(t=>renderAt(t),+t);const f=`${root}/${slug}/still_${t}.png`;await p.screenshot({path:f});out.push(f);}
    await b.close();srv.close();return;}

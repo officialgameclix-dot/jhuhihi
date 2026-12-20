@@ -31,9 +31,16 @@ function bumpTex() {
   return _bump;
 }
 const _mats = {};
+let _grad = null;
+function gradMap() { if (_grad) return _grad; const d = new Uint8Array([90, 90, 90, 255, 175, 175, 175, 255, 255, 255, 255, 255]);
+  _grad = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); _grad.minFilter = _grad.magFilter = THREE.NearestFilter; _grad.needsUpdate = true; return _grad; }
 export function clay(color, o = {}) {
   const key = color + JSON.stringify(o);
   if (_mats[key] && !o.unique) return _mats[key];
+  if (globalThis.CLEAN) {
+    const m = new THREE.MeshToonMaterial({ color, gradientMap: gradMap(), transparent: o.opacity != null, opacity: o.opacity ?? 1,
+      emissive: o.emissive || '#000000', emissiveIntensity: o.ei ?? 1, depthWrite: o.opacity == null || o.opacity > .9 });
+    if (!o.unique) _mats[key] = m; return m; }
   const m = new THREE.MeshStandardMaterial({ color, roughness: o.rough ?? 0.88, metalness: o.metal ?? 0,
     bumpMap: o.smooth ? null : bumpTex(), bumpScale: o.bump ?? 1.2, transparent: o.opacity != null,
     opacity: o.opacity ?? 1, emissive: o.emissive || '#000000', emissiveIntensity: o.ei ?? 1, depthWrite: o.opacity == null || o.opacity > .9 });
