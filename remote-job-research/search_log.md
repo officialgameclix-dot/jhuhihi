@@ -40,6 +40,11 @@ Every URL in `all_discovered_jobs.csv` (557 rows) was checked on 14 Dec 2026. Ne
 - Re-checked all 21 jobs scoring 75+ from session 1: **all still live.** Hire Hangar's official Ashby posting is still live.
 - Results in `new_jobs_2026-12-17.md`; CSV now 601 rows.
 
+## Session 3: 20 Dec 2026 (wider search)
+- New sources: We Work Remotely RSS (4 categories, 1 feed malformed), RemoteOK tag API (8 tags), Jobicy tag API (6 tags), Himalayas (40 new keywords: tiktok ads, copywriter, community manager, email marketing, klaviyo, influencer, creator manager, ad creative, direct response, user acquisition, amazon ppc, google ads, ai video, hindi, search evaluator, data labeling and more), Lever APIs for Jobgether and Wing (found via web search), 4 extended web searches.
+- About 2,300 listings scanned; 136 new added; CSV now 737 rows. Results in `new_jobs_2026-12-20.md`.
+- Common problem: many "Anywhere/Worldwide" tags are wrong (the text says US-only, LATAM, etc.). Every shortlisted job's text was checked.
+
 ### Ideas for next session
 - Check DataAnnotation, Outlier, TELUS Digital and Welocalize directly (no API reachable this time).
 - Add the Workable/Breezy boards of agencies that appear often.
