@@ -1,0 +1,480 @@
+{
+ "lines": [
+  {
+   "id": "L00",
+   "sc": "lab",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Professor Glorb! Apparently people think about the Roman Empire every single day. Why?"
+  },
+  {
+   "id": "L01",
+   "sc": "lab",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Because it's the greatest sitcom ever made, Dex. Twelve hundred years of backstabbing. Literally. Get in the time taxi."
+  },
+  {
+   "id": "L02",
+   "sc": "lab",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Destination: Rome, seven fifty-three BC. Please keep all three eyes inside the vehicle."
+  },
+  {
+   "id": "L03",
+   "sc": "lab",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Two of them are on stalks, Chrona. I can't promise anything."
+  },
+  {
+   "id": "L04",
+   "sc": "title",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Rome. The whole thing."
+  },
+  {
+   "id": "L05",
+   "sc": "founding",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Seven fifty-three BC. According to Roman legend, twin brothers Romulus and Remus were raised by a she-wolf, and later founded a city right here."
+  },
+  {
+   "id": "L06",
+   "sc": "founding",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Wait. A wolf raised them?"
+  },
+  {
+   "id": "L07",
+   "sc": "founding",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Legend, Dex. Legend! What archaeologists actually find is a few huts on hills beside the Tiber river. Very humble. Very muddy."
+  },
+  {
+   "id": "L08",
+   "sc": "founding",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "In one version of the legend, Romulus kills his own brother, and names the city after himself."
+  },
+  {
+   "id": "L09",
+   "sc": "founding",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Great start."
+  },
+  {
+   "id": "L10",
+   "sc": "kings",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Roman tradition says seven kings ruled. The last one, Tarquin the Proud, was thrown out around five-oh-nine BC."
+  },
+  {
+   "id": "L11",
+   "sc": "kings",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "And the Romans said: no more kings. Ever! Instead, two consuls, elected every single year, and a Senate full of rich old guys."
+  },
+  {
+   "id": "L12",
+   "sc": "kings",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "So, a democracy?"
+  },
+  {
+   "id": "L13",
+   "sc": "kings",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "A republic. Mostly run by rich families. But hey, they put it on everything. S P Q R. The Senate and People of Rome."
+  },
+  {
+   "id": "L14",
+   "sc": "punic",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Over the next centuries, Rome conquers Italy. Then it collides with Carthage, a sea power in North Africa."
+  },
+  {
+   "id": "L15",
+   "sc": "punic",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "The Punic Wars! Three of them, from two sixty-four to one forty-six BC."
+  },
+  {
+   "id": "L16",
+   "sc": "alps",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Professor... are those elephants? On a mountain?"
+  },
+  {
+   "id": "L17",
+   "sc": "alps",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Hannibal of Carthage marched an army with war elephants across the Alps in two eighteen BC. He crushed Roman armies for years."
+  },
+  {
+   "id": "L18",
+   "sc": "alps",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Rome won anyway. In one forty-six BC, Carthage was destroyed."
+  },
+  {
+   "id": "L19",
+   "sc": "alps",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Okay. Remind me never to annoy Rome."
+  },
+  {
+   "id": "L20",
+   "sc": "rubicon",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Now Rome is rich, huge, and absolutely furious with itself. Generals with private armies start civil wars."
+  },
+  {
+   "id": "L21",
+   "sc": "rubicon",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Forty-nine BC. Julius Caesar crosses the Rubicon river with his army. That's illegal."
+  },
+  {
+   "id": "L22",
+   "sc": "rubicon",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Like, parking-ticket illegal?"
+  },
+  {
+   "id": "L23",
+   "sc": "rubicon",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Like, start-a-civil-war illegal. He wins, and becomes dictator. For life."
+  },
+  {
+   "id": "L24",
+   "sc": "ides",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "March fifteenth, forty-four BC. The Ides of March. A group of senators stab Caesar to death."
+  },
+  {
+   "id": "L25",
+   "sc": "ides",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Oh. So that's what you meant by backstabbing."
+  },
+  {
+   "id": "L26",
+   "sc": "ides",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Told you. Greatest sitcom ever."
+  },
+  {
+   "id": "L27",
+   "sc": "augustus",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Caesar's adopted heir, Octavian, defeats Mark Antony and Cleopatra at the Battle of Actium, in thirty-one BC."
+  },
+  {
+   "id": "L28",
+   "sc": "augustus",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "In twenty-seven BC he takes the name Augustus. He pretends the Republic still exists... but he's the first emperor."
+  },
+  {
+   "id": "L29",
+   "sc": "augustus",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Wow. That is so sneaky."
+  },
+  {
+   "id": "L30",
+   "sc": "augustus",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "What follows is roughly two hundred years of relative peace. The Pax Romana."
+  },
+  {
+   "id": "L31",
+   "sc": "empire",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "And look at this place, Dex! Roads everywhere. Aqueducts carrying water for miles. Concrete that's still standing two thousand years later."
+  },
+  {
+   "id": "L32",
+   "sc": "empire",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Is that the Colosseum? Brand new?"
+  },
+  {
+   "id": "L33",
+   "sc": "empire",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Opened in AD eighty. It could hold tens of thousands of spectators."
+  },
+  {
+   "id": "L34",
+   "sc": "map117",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Under Emperor Trajan, around AD one seventeen, the empire hits its biggest size. From Britain to Egypt. From Spain to Mesopotamia."
+  },
+  {
+   "id": "L35",
+   "sc": "map117",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "That is a lot of map."
+  },
+  {
+   "id": "L36",
+   "sc": "emperors",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Of course, emperors varied. Some were capable. Some were... a lot."
+  },
+  {
+   "id": "L37",
+   "sc": "emperors",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Caligula! Ancient writers claim he planned to make his favourite horse a consul."
+  },
+  {
+   "id": "L38",
+   "sc": "emperors",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Wait, did he actually?"
+  },
+  {
+   "id": "L39",
+   "sc": "emperors",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Nope. It never happened, and even the plan might be gossip. Then Nero. Rome burns in AD sixty-four, and later stories say he fiddled while it burned."
+  },
+  {
+   "id": "L40",
+   "sc": "emperors",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Fun fact: the fiddle hadn't been invented yet."
+  },
+  {
+   "id": "L41",
+   "sc": "emperors",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Then come the so-called Five Good Emperors, ending with the philosopher Marcus Aurelius, in one eighty."
+  },
+  {
+   "id": "L42",
+   "sc": "crisis",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "AD two thirty-five. The Crisis of the Third Century begins."
+  },
+  {
+   "id": "L43",
+   "sc": "crisis",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Why is the throne spinning?"
+  },
+  {
+   "id": "L44",
+   "sc": "crisis",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Because in about fifty years, more than twenty men claim to be emperor. Most are generals, and most die violently."
+  },
+  {
+   "id": "L45",
+   "sc": "crisis",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Add plague, invasions, and coins with less and less silver in them."
+  },
+  {
+   "id": "L46",
+   "sc": "crisis",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "The empire is speedrunning collapse."
+  },
+  {
+   "id": "L47",
+   "sc": "constantine",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Then Diocletian takes over in two eighty-four, and says: this is too big for one guy. He splits the job between four rulers."
+  },
+  {
+   "id": "L48",
+   "sc": "constantine",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Later, Constantine reunites it, backs Christianity, and in AD three thirty dedicates a new capital. Constantinople."
+  },
+  {
+   "id": "L49",
+   "sc": "constantine",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Wait, the capital left Rome?"
+  },
+  {
+   "id": "L50",
+   "sc": "constantine",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Yep. New Rome. Keep up, Dex."
+  },
+  {
+   "id": "L51",
+   "sc": "split",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "After Emperor Theodosius dies in three ninety-five, the empire is split for good. West, and East."
+  },
+  {
+   "id": "L52",
+   "sc": "split",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Two empires. Two emperors. One very confusing family group chat."
+  },
+  {
+   "id": "L53",
+   "sc": "sack",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "In four-ten, the Visigoths sack the city of Rome itself. The first time in about eight hundred years."
+  },
+  {
+   "id": "L54",
+   "sc": "sack",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Professor, they're at the gates!"
+  },
+  {
+   "id": "L55",
+   "sc": "sack",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Relax. They're not here for us. Probably."
+  },
+  {
+   "id": "L56",
+   "sc": "fall",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Four seventy-six. A Germanic general named Odoacer removes the last western emperor, a young emperor called Romulus Augustulus."
+  },
+  {
+   "id": "L57",
+   "sc": "fall",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Wait. Romulus? Like the first guy?"
+  },
+  {
+   "id": "L58",
+   "sc": "fall",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Started with a Romulus, ended with a Romulus. The writers love a callback."
+  },
+  {
+   "id": "L59",
+   "sc": "byzantium",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "But the eastern half kept going. Historians call it the Byzantine Empire. Its people called themselves Romans."
+  },
+  {
+   "id": "L60",
+   "sc": "byzantium",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "For almost another thousand years! Until the Ottoman Turks capture Constantinople, in fourteen fifty-three."
+  },
+  {
+   "id": "L61",
+   "sc": "byzantium",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "So in total, Rome lasted..."
+  },
+  {
+   "id": "L62",
+   "sc": "byzantium",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "About twenty-two hundred years. From legend, to the last wall."
+  },
+  {
+   "id": "L63",
+   "sc": "tag",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Okay. Latin turned into Italian, Spanish, French. July and August are named after Julius and Augustus. Even the word Senate!"
+  },
+  {
+   "id": "L64",
+   "sc": "tag",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Exactly. Rome never really ended, Dex. It just became... everything."
+  },
+  {
+   "id": "L65",
+   "sc": "tag",
+   "who": "DEX",
+   "voice": "TX3LPaxmHKxFdv7VOQHJ",
+   "say": "Great. Now I'm going to think about the Roman Empire every day."
+  },
+  {
+   "id": "L66",
+   "sc": "tag",
+   "who": "GLORB",
+   "voice": "N2lVS1w4EtoT3dr4eOWO",
+   "say": "Welcome to the club. Chrona, take us home."
+  },
+  {
+   "id": "L67",
+   "sc": "tag",
+   "who": "CHRONA",
+   "voice": "cgSgspJ2msm6clMCkdW9",
+   "say": "Setting course. Next episode: whatever you comment below."
+  }
+ ]
+}

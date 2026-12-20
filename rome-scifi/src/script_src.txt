@@ -1,0 +1,69 @@
+# sc | speaker | line
+lab|DEX|Professor Glorb! Apparently people think about the Roman Empire every single day. Why?
+lab|GLORB|Because it's the greatest sitcom ever made, Dex. Twelve hundred years of backstabbing. Literally. Get in the time taxi.
+lab|CHRONA|Destination: Rome, seven fifty-three BC. Please keep all three eyes inside the vehicle.
+lab|GLORB|Two of them are on stalks, Chrona. I can't promise anything.
+title|CHRONA|Rome. The whole thing.
+founding|CHRONA|Seven fifty-three BC. According to Roman legend, twin brothers Romulus and Remus were raised by a she-wolf, and later founded a city right here.
+founding|DEX|Wait. A wolf raised them?
+founding|GLORB|Legend, Dex. Legend! What archaeologists actually find is a few huts on hills beside the Tiber river. Very humble. Very muddy.
+founding|CHRONA|In one version of the legend, Romulus kills his own brother, and names the city after himself.
+founding|DEX|Great start.
+kings|CHRONA|Roman tradition says seven kings ruled. The last one, Tarquin the Proud, was thrown out around five-oh-nine BC.
+kings|GLORB|And the Romans said: no more kings. Ever! Instead, two consuls, elected every single year, and a Senate full of rich old guys.
+kings|DEX|So, a democracy?
+kings|GLORB|A republic. Mostly run by rich families. But hey, they put it on everything. S P Q R. The Senate and People of Rome.
+punic|CHRONA|Over the next centuries, Rome conquers Italy. Then it collides with Carthage, a sea power in North Africa.
+punic|GLORB|The Punic Wars! Three of them, from two sixty-four to one forty-six BC.
+alps|DEX|Professor... are those elephants? On a mountain?
+alps|GLORB|Hannibal of Carthage marched an army with war elephants across the Alps in two eighteen BC. He crushed Roman armies for years.
+alps|CHRONA|Rome won anyway. In one forty-six BC, Carthage was destroyed.
+alps|DEX|Okay. Remind me never to annoy Rome.
+rubicon|GLORB|Now Rome is rich, huge, and absolutely furious with itself. Generals with private armies start civil wars.
+rubicon|CHRONA|Forty-nine BC. Julius Caesar crosses the Rubicon river with his army. That's illegal.
+rubicon|DEX|Like, parking-ticket illegal?
+rubicon|GLORB|Like, start-a-civil-war illegal. He wins, and becomes dictator. For life.
+ides|CHRONA|March fifteenth, forty-four BC. The Ides of March. A group of senators stab Caesar to death.
+ides|DEX|Oh. So that's what you meant by backstabbing.
+ides|GLORB|Told you. Greatest sitcom ever.
+augustus|CHRONA|Caesar's adopted heir, Octavian, defeats Mark Antony and Cleopatra at the Battle of Actium, in thirty-one BC.
+augustus|GLORB|In twenty-seven BC he takes the name Augustus. He pretends the Republic still exists... but he's the first emperor.
+augustus|DEX|Wow. That is so sneaky.
+augustus|CHRONA|What follows is roughly two hundred years of relative peace. The Pax Romana.
+empire|GLORB|And look at this place, Dex! Roads everywhere. Aqueducts carrying water for miles. Concrete that's still standing two thousand years later.
+empire|DEX|Is that the Colosseum? Brand new?
+empire|CHRONA|Opened in AD eighty. It could hold tens of thousands of spectators.
+map117|GLORB|Under Emperor Trajan, around AD one seventeen, the empire hits its biggest size. From Britain to Egypt. From Spain to Mesopotamia.
+map117|DEX|That is a lot of map.
+emperors|CHRONA|Of course, emperors varied. Some were capable. Some were... a lot.
+emperors|GLORB|Caligula! Ancient writers claim he planned to make his favourite horse a consul.
+emperors|DEX|Wait, did he actually?
+emperors|GLORB|Nope. It never happened, and even the plan might be gossip. Then Nero. Rome burns in AD sixty-four, and later stories say he fiddled while it burned.
+emperors|CHRONA|Fun fact: the fiddle hadn't been invented yet.
+emperors|GLORB|Then come the so-called Five Good Emperors, ending with the philosopher Marcus Aurelius, in one eighty.
+crisis|CHRONA|AD two thirty-five. The Crisis of the Third Century begins.
+crisis|DEX|Why is the throne spinning?
+crisis|GLORB|Because in about fifty years, more than twenty men claim to be emperor. Most are generals, and most die violently.
+crisis|CHRONA|Add plague, invasions, and coins with less and less silver in them.
+crisis|DEX|The empire is speedrunning collapse.
+constantine|GLORB|Then Diocletian takes over in two eighty-four, and says: this is too big for one guy. He splits the job between four rulers.
+constantine|CHRONA|Later, Constantine reunites it, backs Christianity, and in AD three thirty dedicates a new capital. Constantinople.
+constantine|DEX|Wait, the capital left Rome?
+constantine|GLORB|Yep. New Rome. Keep up, Dex.
+split|CHRONA|After Emperor Theodosius dies in three ninety-five, the empire is split for good. West, and East.
+split|GLORB|Two empires. Two emperors. One very confusing family group chat.
+sack|CHRONA|In four-ten, the Visigoths sack the city of Rome itself. The first time in about eight hundred years.
+sack|DEX|Professor, they're at the gates!
+sack|GLORB|Relax. They're not here for us. Probably.
+fall|CHRONA|Four seventy-six. A Germanic general named Odoacer removes the last western emperor, a young emperor called Romulus Augustulus.
+fall|DEX|Wait. Romulus? Like the first guy?
+fall|GLORB|Started with a Romulus, ended with a Romulus. The writers love a callback.
+byzantium|CHRONA|But the eastern half kept going. Historians call it the Byzantine Empire. Its people called themselves Romans.
+byzantium|GLORB|For almost another thousand years! Until the Ottoman Turks capture Constantinople, in fourteen fifty-three.
+byzantium|DEX|So in total, Rome lasted...
+byzantium|CHRONA|About twenty-two hundred years. From legend, to the last wall.
+tag|DEX|Okay. Latin turned into Italian, Spanish, French. July and August are named after Julius and Augustus. Even the word Senate!
+tag|GLORB|Exactly. Rome never really ended, Dex. It just became... everything.
+tag|DEX|Great. Now I'm going to think about the Roman Empire every day.
+tag|GLORB|Welcome to the club. Chrona, take us home.
+tag|CHRONA|Setting course. Next episode: whatever you comment below.
