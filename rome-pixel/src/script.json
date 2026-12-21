@@ -1,0 +1,812 @@
+{
+ "items": [
+  {
+   "kind": "chap",
+   "ch": 0,
+   "title": "The Entire History of Rome",
+   "years": "753 BC \u2013 AD 1453"
+  },
+  {
+   "kind": "line",
+   "id": "L000",
+   "ch": 0,
+   "shot": "title",
+   "say": "It started as a few huts on a hill. It became the greatest empire the Western world had ever seen. And even after it fell, it refused to really die. This is the story of Rome. All of it. From a legend about two brothers and a wolf, to the last emperor standing on the walls of Constantinople, more than two thousand years later."
+  },
+  {
+   "kind": "chap",
+   "ch": 1,
+   "title": "Wolves and Kings",
+   "years": "753 \u2013 509 BC"
+  },
+  {
+   "kind": "line",
+   "id": "L001",
+   "ch": 1,
+   "shot": "aeneas",
+   "say": "The Romans loved a good origin story, so they had two. In the first, a Trojan prince named Aeneas escapes the burning city of Troy and sails west, until his people settle in Italy."
+  },
+  {
+   "kind": "line",
+   "id": "L002",
+   "ch": 1,
+   "shot": "wolf",
+   "say": "In the second, two of his descendants, the twin brothers Romulus and Remus, are thrown into the Tiber river as babies. They survive, are found by a she-wolf, and she raises them."
+  },
+  {
+   "kind": "line",
+   "id": "L003",
+   "ch": 1,
+   "shot": "founding",
+   "say": "When they grow up, they decide to build a city. They argue over where. In one version of the story, Romulus kills Remus, and names the city after himself. The traditional date is seven fifty-three BC."
+  },
+  {
+   "kind": "line",
+   "id": "L004",
+   "ch": 1,
+   "shot": "village",
+   "say": "That is the legend. What archaeologists actually find is less dramatic: small Iron Age villages of wooden huts on the hills beside the Tiber, around the eighth century BC. A good spot. Hills to defend, a river to trade on, and a crossing point everyone had to use."
+  },
+  {
+   "kind": "line",
+   "id": "L005",
+   "ch": 1,
+   "shot": "kings",
+   "say": "Roman tradition says seven kings ruled the young city. Some may have been real, some probably weren't. Rome's powerful northern neighbours, the Etruscans, left a deep mark: engineering, religion, even the purple-bordered robes of office."
+  },
+  {
+   "kind": "line",
+   "id": "L006",
+   "ch": 1,
+   "shot": "forum",
+   "say": "Under the later kings, the marshy valley between the hills was drained, and it became the Forum, the beating heart of the city for the next thousand years."
+  },
+  {
+   "kind": "line",
+   "id": "L007",
+   "ch": 1,
+   "shot": "tarquin",
+   "say": "The last king, Tarquin the Proud, was remembered as a tyrant. According to the story, after his son assaulted a noblewoman named Lucretia, the Romans rose up and threw the royal family out. Tradition dates it to five-oh-nine BC. And the Romans swore they would never have a king again."
+  },
+  {
+   "kind": "chap",
+   "ch": 2,
+   "title": "The Republic",
+   "years": "509 \u2013 264 BC"
+  },
+  {
+   "kind": "line",
+   "id": "L008",
+   "ch": 2,
+   "shot": "senate",
+   "say": "In place of a king, Rome now elected two consuls, who held power for just one year, and could block each other. Advising them was the Senate, an assembly of the city's leading men. The Romans called their state the res publica, the public thing."
+  },
+  {
+   "kind": "line",
+   "id": "L009",
+   "ch": 2,
+   "shot": "plebs",
+   "say": "But the Republic began as a club for the rich. The old aristocratic families, the patricians, held almost every office. Everyone else, the plebeians, did the fighting and the farming."
+  },
+  {
+   "kind": "line",
+   "id": "L010",
+   "ch": 2,
+   "shot": "secession",
+   "say": "So the plebeians did something clever. They went on strike. According to tradition they simply walked out of the city, and refused to fight, until they got their own officials: the tribunes of the plebs, who could veto the decisions of magistrates."
+  },
+  {
+   "kind": "line",
+   "id": "L011",
+   "ch": 2,
+   "shot": "tables",
+   "say": "Around four-fifty BC, Roman law was written down for the first time, on the Twelve Tables, set up in the Forum where anyone could read them. For centuries, Roman children memorised them at school."
+  },
+  {
+   "kind": "line",
+   "id": "L012",
+   "ch": 2,
+   "shot": "cincinnatus",
+   "say": "The Romans loved stories about civic virtue. In one, a retired general named Cincinnatus was ploughing his fields when messengers arrived: Rome was in danger, and he had been named dictator. He saved the city, then resigned after sixteen days, and went back to his plough. Whether or not it happened, Romans told it for centuries as the model of a good leader."
+  },
+  {
+   "kind": "line",
+   "id": "L013",
+   "ch": 2,
+   "shot": "gauls",
+   "say": "Then, around three-ninety BC, disaster. An army of Gauls from the north crushed a Roman army and sacked the city. Rome paid them in gold to leave. It was a humiliation Romans would remember for eight hundred years."
+  },
+  {
+   "kind": "line",
+   "id": "L014",
+   "ch": 2,
+   "shot": "expansion",
+   "say": "Rome rebuilt, and then it started to expand. War by war, through alliances, colonies and conquest, it took over its neighbours: the Latins, the Etruscans, and the tough mountain peoples of the Samnites."
+  },
+  {
+   "kind": "line",
+   "id": "L015",
+   "ch": 2,
+   "shot": "appian",
+   "say": "To move armies and supplies, Rome began building roads. The first great one, the Appian Way, was started in three twelve BC. It ran south from Rome, straight and paved, and parts of it can still be walked today."
+  },
+  {
+   "kind": "line",
+   "id": "L016",
+   "ch": 2,
+   "shot": "pyrrhus",
+   "say": "In two eighty BC, the Greek king Pyrrhus of Epirus came to fight Rome, with war elephants. He won his battles, but lost so many men doing it that his name became a phrase. A Pyrrhic victory: a win that costs you everything."
+  },
+  {
+   "kind": "line",
+   "id": "L017",
+   "ch": 2,
+   "shot": "mapitaly",
+   "say": "By two sixty-four BC, Rome controlled almost the whole Italian peninsula south of the Po river. And just across a narrow strait, on the island of Sicily, it was about to run into the other great power of the western Mediterranean."
+  },
+  {
+   "kind": "chap",
+   "ch": 3,
+   "title": "Rome versus Carthage",
+   "years": "264 \u2013 146 BC"
+  },
+  {
+   "kind": "line",
+   "id": "L018",
+   "ch": 3,
+   "shot": "carthage",
+   "say": "Carthage was a rich trading city in North Africa, founded by Phoenician settlers, with the best navy in the Mediterranean. Rome had almost no navy at all. They went to war over Sicily anyway, in two sixty-four BC. The First Punic War."
+  },
+  {
+   "kind": "line",
+   "id": "L019",
+   "ch": 3,
+   "shot": "oath",
+   "say": "According to the ancient historians, the Carthaginian general Hamilcar made his young son swear an oath at an altar, to never be a friend of Rome. Keep that boy in mind."
+  },
+  {
+   "kind": "line",
+   "id": "L020",
+   "ch": 3,
+   "shot": "corvus",
+   "say": "Rome's solution was very Roman. It built hundreds of warships, and fitted them with a boarding bridge called the corvus, the raven, with a spike that slammed into enemy decks. That turned sea battles into land battles, which Romans were good at."
+  },
+  {
+   "kind": "line",
+   "id": "L021",
+   "ch": 3,
+   "shot": "sicily",
+   "say": "After twenty-three years of war, Carthage gave up Sicily. It became Rome's first province. But Carthage wanted revenge, and it had a general who had sworn, as a boy, never to be a friend of Rome."
+  },
+  {
+   "kind": "line",
+   "id": "L022",
+   "ch": 3,
+   "shot": "hannibal",
+   "say": "His name was Hannibal. In two eighteen BC, he marched an army from Spain, over the Pyrenees, and across the Alps into Italy, with war elephants. Many of his men, and most of the elephants, died on the way. The survivors came down into Italy and started winning."
+  },
+  {
+   "kind": "line",
+   "id": "L023",
+   "ch": 3,
+   "shot": "battles",
+   "say": "At the river Trebia he won. At Lake Trasimene he ambushed a whole Roman army in the fog. Then in two sixteen BC, at Cannae, he did something generals still study today."
+  },
+  {
+   "kind": "line",
+   "id": "L024",
+   "ch": 3,
+   "shot": "cannae",
+   "say": "He let the Roman centre push forward, then closed his wings around them, and trapped the larger Roman army. Tens of thousands of Romans died in a single afternoon. It was one of the worst defeats in Roman history."
+  },
+  {
+   "kind": "line",
+   "id": "L025",
+   "ch": 3,
+   "shot": "fabius",
+   "say": "And yet Rome refused to surrender. It raised new armies. It avoided big battles and wore Hannibal down. And then a young general, Scipio, took the war to Africa. Hannibal was called home, and at Zama, in two-oh-two BC, he finally lost."
+  },
+  {
+   "kind": "line",
+   "id": "L026",
+   "ch": 3,
+   "shot": "carthageburn",
+   "say": "Fifty years later, Rome came back for a third war. In one forty-six BC, Carthage was besieged, taken and destroyed. The same year, Rome also destroyed the Greek city of Corinth. Rome was now the master of the Mediterranean."
+  },
+  {
+   "kind": "line",
+   "id": "L027",
+   "ch": 3,
+   "shot": "cato",
+   "say": "For years before the final war, the old senator Cato the Elder was said to end every speech, whatever the subject, with the same line: Carthage must be destroyed. In the end, he got his wish."
+  },
+  {
+   "kind": "chap",
+   "ch": 4,
+   "title": "The Republic Breaks",
+   "years": "146 \u2013 60 BC"
+  },
+  {
+   "kind": "line",
+   "id": "L028",
+   "ch": 4,
+   "shot": "wealth",
+   "say": "Conquest made Rome rich. Spectacularly rich. But the riches flowed to the top. The wealthy bought up huge estates, worked by slaves captured in the wars, while ordinary farmer-soldiers came home to find they couldn't compete."
+  },
+  {
+   "kind": "line",
+   "id": "L029",
+   "ch": 4,
+   "shot": "gracchi",
+   "say": "Two brothers, Tiberius and Gaius Gracchus, tried to give land back to the poor. Tiberius was beaten to death by senators in one thirty-three BC. Gaius died in violence twelve years later. For the first time in centuries, Roman politics had turned to murder."
+  },
+  {
+   "kind": "line",
+   "id": "L030",
+   "ch": 4,
+   "shot": "marius",
+   "say": "A general named Gaius Marius began recruiting poor citizens into the army, men with no land who looked to their general for pay and a farm when they retired. Over time, armies became loyal to their commanders, not to the Republic."
+  },
+  {
+   "kind": "line",
+   "id": "L031",
+   "ch": 4,
+   "shot": "sulla",
+   "say": "In eighty-eight BC, a general named Sulla did the unthinkable. He marched his army on Rome itself. He later made himself dictator, and published lists of enemies who could be killed for a reward. Everyone saw that it could be done.",
+   "tts": "In 88 BC, a general named Sulla did the unthinkable. He marched his army on Rome itself. He later made himself dictator, and published lists of enemies who could be killed for a reward. Everyone saw that it could be done."
+  },
+  {
+   "kind": "line",
+   "id": "L032",
+   "ch": 4,
+   "shot": "spartacus",
+   "say": "In seventy-three BC, a gladiator named Spartacus escaped with about seventy others, and soon led a slave army of tens of thousands across Italy. It took Rome two years to crush the revolt."
+  },
+  {
+   "kind": "line",
+   "id": "L033",
+   "ch": 4,
+   "shot": "crosses",
+   "say": "When it was over, six thousand captured rebels were crucified along the Appian Way, from Capua all the way to Rome. It was a message to every slave in Italy."
+  },
+  {
+   "kind": "line",
+   "id": "L034",
+   "ch": 4,
+   "shot": "triumvirate",
+   "say": "Out of this chaos came three powerful men: Crassus, the richest man in Rome, Pompey, its most famous general, and an ambitious politician with huge debts, named Gaius Julius Caesar. In sixty BC, they made a private alliance to run things between them."
+  },
+  {
+   "kind": "line",
+   "id": "L035",
+   "ch": 4,
+   "shot": "cicero",
+   "say": "Rome's greatest orator, Cicero, tried to hold the old Republic together with words. In sixty-three BC, as consul, he exposed a plot by a nobleman named Catiline to seize power, and he never let anyone forget it."
+  },
+  {
+   "kind": "chap",
+   "ch": 5,
+   "title": "Caesar",
+   "years": "58 \u2013 44 BC"
+  },
+  {
+   "kind": "line",
+   "id": "L036",
+   "ch": 5,
+   "shot": "gaul",
+   "say": "Caesar got himself command in Gaul, roughly modern France. For eight years he fought there, and wrote about it himself, very flatteringly. At Alesia, in fifty-two BC, he built walls around a besieged fortress, and a second ring of walls facing outward, and defeated the Gallic leader Vercingetorix."
+  },
+  {
+   "kind": "line",
+   "id": "L037",
+   "ch": 5,
+   "shot": "pirates",
+   "say": "Caesar had always been bold. As a young man, according to Plutarch, he was kidnapped by pirates, and told them their ransom demand was too low. He promised to come back and crucify them. Once he was released, he raised a fleet, and did exactly that."
+  },
+  {
+   "kind": "line",
+   "id": "L038",
+   "ch": 5,
+   "shot": "rubicon",
+   "say": "Caesar came home rich, famous, and with a veteran army. His enemies in the Senate ordered him to give up his command. In January, forty-nine BC, he led his troops across the Rubicon, the little river marking the border of Italy. Legally, that meant war."
+  },
+  {
+   "kind": "line",
+   "id": "L039",
+   "ch": 5,
+   "shot": "pharsalus",
+   "say": "Pompey sided with the Senate. Caesar beat him at Pharsalus, in Greece. Pompey fled to Egypt, where he was killed on arrival, by courtiers hoping to please Caesar."
+  },
+  {
+   "kind": "line",
+   "id": "L040",
+   "ch": 5,
+   "shot": "cleopatra",
+   "say": "In Egypt, Caesar met its young queen, Cleopatra, and backed her in her own civil war. Back in Rome, he reformed the calendar, giving us a year of three hundred sixty-five days with a leap year. The month of July still carries his name."
+  },
+  {
+   "kind": "line",
+   "id": "L041",
+   "ch": 5,
+   "shot": "zela",
+   "say": "Caesar fought on in Asia, Africa and Spain. After one lightning-fast victory he sent a famous three-word report to Rome: Veni, vidi, vici. I came, I saw, I conquered.",
+   "tts": "Caesar fought on in Asia, Africa and Spain. After one lightning-fast victory he sent a famous three-word report to Rome: Vay-nee, vee-dee, vee-chee. I came, I saw, I conquered."
+  },
+  {
+   "kind": "line",
+   "id": "L042",
+   "ch": 5,
+   "shot": "ides",
+   "say": "In early forty-four BC, Caesar was named dictator for life. To many senators, that sounded like a king. On the Ides of March, the fifteenth, a group of them, including his friend Brutus, stabbed him to death in a Senate meeting. They thought they were saving the Republic."
+  },
+  {
+   "kind": "chap",
+   "ch": 6,
+   "title": "The First Emperor",
+   "years": "44 BC \u2013 AD 14"
+  },
+  {
+   "kind": "line",
+   "id": "L043",
+   "ch": 6,
+   "shot": "octavian",
+   "say": "Instead, they started another civil war. Caesar had adopted his teenage great-nephew, Octavian, as his heir. Octavian allied with Caesar's general Mark Antony, and together they defeated Brutus and the other assassins at Philippi."
+  },
+  {
+   "kind": "line",
+   "id": "L044",
+   "ch": 6,
+   "shot": "actium",
+   "say": "Then the allies turned on each other. Antony moved east, to Cleopatra. In thirty-one BC, Octavian's fleet beat theirs at the Battle of Actium. A year later, Antony and Cleopatra were both dead, and Egypt became Roman property."
+  },
+  {
+   "kind": "line",
+   "id": "L045",
+   "ch": 6,
+   "shot": "asp",
+   "say": "According to the most famous story, Cleopatra died from the bite of an asp, a venomous snake. Ancient writers themselves weren't sure exactly how she died, and historians still debate it."
+  },
+  {
+   "kind": "line",
+   "id": "L046",
+   "ch": 6,
+   "shot": "augustus",
+   "say": "In twenty-seven BC, the Senate gave Octavian a new name: Augustus. He claimed to have restored the Republic. In reality, he controlled the army, the money and the elections. He called himself simply the first citizen. Historians call him the first Roman emperor."
+  },
+  {
+   "kind": "line",
+   "id": "L047",
+   "ch": 6,
+   "shot": "marble",
+   "say": "Augustus ruled for forty years. He built temples, roads and aqueducts, and supposedly boasted that he found Rome a city of brick and left it a city of marble. The long peace that began under him is called the Pax Romana."
+  },
+  {
+   "kind": "line",
+   "id": "L048",
+   "ch": 6,
+   "shot": "teutoburg",
+   "say": "But there were limits. In AD nine, in the Teutoburg Forest in Germany, three entire Roman legions were ambushed and wiped out. Augustus, it was said, banged his head against a door shouting: Varus, give me back my legions! Rome never conquered Germany."
+  },
+  {
+   "kind": "chap",
+   "ch": 7,
+   "title": "Mad, Bad and Brilliant",
+   "years": "AD 14 \u2013 96"
+  },
+  {
+   "kind": "line",
+   "id": "L049",
+   "ch": 7,
+   "shot": "tiberius",
+   "say": "After Augustus came his family, the Julio-Claudians. Tiberius was gloomy and suspicious, and spent his last years on the island of Capri. Caligula was assassinated by his own guards after less than four years."
+  },
+  {
+   "kind": "line",
+   "id": "L050",
+   "ch": 7,
+   "shot": "claudius",
+   "say": "Claudius, laughed at by his family, turned out to be a capable ruler, and in AD forty-three he began the conquest of Britain."
+  },
+  {
+   "kind": "line",
+   "id": "L051",
+   "ch": 7,
+   "shot": "nero",
+   "say": "Then came Nero. In AD sixty-four, a great fire destroyed much of the city. Rumours blamed Nero. Nero blamed the Christians, and had many of them killed. Then he built himself an enormous golden palace on the ruins. In sixty-eight, facing revolt, he took his own life."
+  },
+  {
+   "kind": "line",
+   "id": "L052",
+   "ch": 7,
+   "shot": "fouremp",
+   "say": "The next year, sixty-nine, had four emperors, one after another. The winner was Vespasian, a tough general from a modest family, who founded the Flavian dynasty."
+  },
+  {
+   "kind": "line",
+   "id": "L053",
+   "ch": 7,
+   "shot": "colosseum",
+   "say": "Vespasian began a giant amphitheatre where Nero's palace lake had been. His son Titus opened it in AD eighty, with a hundred days of games. We call it the Colosseum. It could hold an estimated fifty thousand spectators or more."
+  },
+  {
+   "kind": "line",
+   "id": "L054",
+   "ch": 7,
+   "shot": "games",
+   "say": "The games there were a mix of sport, theatre and execution. Gladiators were mostly slaves, criminals or prisoners of war, though some volunteers signed up for fame. A star gladiator could be as famous as any athlete today."
+  },
+  {
+   "kind": "line",
+   "id": "L055",
+   "ch": 7,
+   "shot": "vesuvius",
+   "say": "The year before, in AD seventy-nine, Mount Vesuvius erupted and buried the towns of Pompeii and Herculaneum under ash, preserving a frozen snapshot of Roman life that we are still digging up today."
+  },
+  {
+   "kind": "line",
+   "id": "L056",
+   "ch": 7,
+   "shot": "pompeii",
+   "say": "In Pompeii we have found bakeries with loaves still in the ovens, bars with their counters, and thousands of graffiti scratched on the walls: election slogans, jokes, insults and love notes. Romans, it turns out, were very much like us."
+  },
+  {
+   "kind": "chap",
+   "ch": 8,
+   "title": "The Golden Age",
+   "years": "AD 96 \u2013 180"
+  },
+  {
+   "kind": "line",
+   "id": "L057",
+   "ch": 8,
+   "shot": "goodemp",
+   "say": "Next came a run of rulers later called the Five Good Emperors: Nerva, Trajan, Hadrian, Antoninus Pius and Marcus Aurelius. Each chose a capable successor, and for almost a century the empire was stable."
+  },
+  {
+   "kind": "line",
+   "id": "L058",
+   "ch": 8,
+   "shot": "trajan",
+   "say": "Trajan, a soldier from Spain, conquered Dacia, in modern Romania, and in his wars against Parthia briefly reached the Persian Gulf. By AD one seventeen, the empire was at its largest: from Britain to Egypt, from Portugal to Mesopotamia."
+  },
+  {
+   "kind": "line",
+   "id": "L059",
+   "ch": 8,
+   "shot": "column",
+   "say": "Back in Rome, Trajan's victories were carved onto a column, thirty metres tall, wrapped in a spiral comic strip of more than two thousand five hundred figures, marching, building, and fighting all the way to the top."
+  },
+  {
+   "kind": "line",
+   "id": "L060",
+   "ch": 8,
+   "shot": "maptrajan",
+   "say": "Perhaps sixty million people or more lived inside its borders, connected by tens of thousands of kilometres of paved roads, by sea lanes, and by one language of government in the west, Latin, and another in the east, Greek."
+  },
+  {
+   "kind": "line",
+   "id": "L061",
+   "ch": 8,
+   "shot": "hadrian",
+   "say": "Hadrian decided the empire was big enough. He travelled constantly, strengthened the frontiers, and in Britain built the wall that still carries his name. In Rome, he rebuilt the Pantheon, whose concrete dome is still standing."
+  },
+  {
+   "kind": "line",
+   "id": "L062",
+   "ch": 8,
+   "shot": "city",
+   "say": "Rome itself may have had around a million people: apartment blocks, public baths, chariot races at the Circus Maximus, and free grain for its citizens. Bread and circuses, as one poet put it."
+  },
+  {
+   "kind": "line",
+   "id": "L063",
+   "ch": 8,
+   "shot": "marcus",
+   "say": "Marcus Aurelius was a philosopher-emperor who wrote his private thoughts in a notebook we now call the Meditations. But his reign was hard: years of war on the Danube frontier, and a devastating epidemic, the Antonine Plague."
+  },
+  {
+   "kind": "chap",
+   "ch": 9,
+   "title": "Living in Rome",
+   "years": ""
+  },
+  {
+   "kind": "line",
+   "id": "L064",
+   "ch": 9,
+   "shot": "legion",
+   "say": "The empire rested on the legions. A legion had around five thousand heavy infantry. Eight soldiers shared a tent and a mule, ten tents made a century of eighty men under a centurion. Legionaries served for twenty years or more, and they didn't just fight: they built roads, bridges, forts and whole towns."
+  },
+  {
+   "kind": "line",
+   "id": "L065",
+   "ch": 9,
+   "shot": "concrete",
+   "say": "Roman builders mixed lime with volcanic ash to make concrete that set even underwater. Some of their harbour walls are still standing after two thousand years. In twenty twenty-three, researchers found that little lumps of lime in the mix can even help seal new cracks."
+  },
+  {
+   "kind": "line",
+   "id": "L066",
+   "ch": 9,
+   "shot": "water",
+   "say": "Eleven aqueducts eventually carried water into the city of Rome, feeding fountains, baths and the houses of the rich. Public baths were the social centre of town: hot rooms, cold pools, gyms, gossip, and business deals."
+  },
+  {
+   "kind": "line",
+   "id": "L067",
+   "ch": 9,
+   "shot": "home",
+   "say": "Most people didn't live in villas, though. They lived in crowded apartment blocks called insulae, sometimes six storeys tall, cheaply built, and always at risk of fire or collapse. The higher your floor, the cheaper your rent."
+  },
+  {
+   "kind": "line",
+   "id": "L068",
+   "ch": 9,
+   "shot": "gods",
+   "say": "Romans worshipped many gods: Jupiter, Juno, Mars, Venus, and hundreds more, plus the spirits of their own household. They happily adopted gods from conquered peoples. What they asked in return was that everyone also honour the emperor."
+  },
+  {
+   "kind": "chap",
+   "ch": 10,
+   "title": "Crisis",
+   "years": "AD 180 \u2013 284"
+  },
+  {
+   "kind": "line",
+   "id": "L069",
+   "ch": 10,
+   "shot": "commodus",
+   "say": "Marcus Aurelius broke the pattern. He made his own son, Commodus, his heir. Commodus loved to fight as a gladiator in the arena, and was eventually strangled in his bath in one ninety-two."
+  },
+  {
+   "kind": "line",
+   "id": "L070",
+   "ch": 10,
+   "shot": "auction",
+   "say": "The next year, the Praetorian Guard murdered the new emperor, and then, according to ancient writers, sold the throne to the highest bidder. The winner, Didius Julianus, lasted about two months."
+  },
+  {
+   "kind": "line",
+   "id": "L071",
+   "ch": 10,
+   "shot": "severus",
+   "say": "The general Septimius Severus took power, and gave his sons famous advice: get along, pay the soldiers, and ignore everyone else. His son Caracalla gave citizenship to almost all free people in the empire, in two twelve."
+  },
+  {
+   "kind": "line",
+   "id": "L072",
+   "ch": 10,
+   "shot": "crisis",
+   "say": "Then, from two thirty-five, the empire fell into fifty years of chaos. At least twenty-six men claimed the throne, mostly generals. Most were murdered or killed in battle."
+  },
+  {
+   "kind": "line",
+   "id": "L073",
+   "ch": 10,
+   "shot": "valerian",
+   "say": "In two sixty, Emperor Valerian was captured by the Persian king Shapur, the first Roman emperor ever taken prisoner. For a while the empire split into three pieces: a Gallic Empire in the west, a Palmyrene Empire in the east, and Rome in the middle."
+  },
+  {
+   "kind": "line",
+   "id": "L074",
+   "ch": 10,
+   "shot": "zenobia",
+   "say": "The eastern breakaway state was ruled for a time by a remarkable queen, Zenobia of Palmyra, who conquered Egypt and much of Asia Minor, before Rome defeated her."
+  },
+  {
+   "kind": "line",
+   "id": "L075",
+   "ch": 10,
+   "shot": "coins",
+   "say": "Plague returned. Invaders crossed the frontiers. Silver coins became almost pure bronze, and prices soared. Emperor Aurelian managed to reunite the empire, and built new walls around Rome itself. A city that had not needed walls in centuries now did."
+  },
+  {
+   "kind": "chap",
+   "ch": 11,
+   "title": "The Empire Remade",
+   "years": "AD 284 \u2013 395"
+  },
+  {
+   "kind": "line",
+   "id": "L076",
+   "ch": 11,
+   "shot": "diocletian",
+   "say": "In two eighty-four, a soldier named Diocletian took power. He decided the empire was too big for one man, and split the job between four rulers, two senior and two junior: the Tetrarchy. He also tried to fix prices by law, and launched the last great persecution of Christians."
+  },
+  {
+   "kind": "line",
+   "id": "L077",
+   "ch": 11,
+   "shot": "milvian",
+   "say": "After he retired, the system collapsed into civil war. In three twelve, Constantine won the Battle of the Milvian Bridge outside Rome. He later said he had seen a sign in the sky before the battle, and he credited the Christian God with his victory."
+  },
+  {
+   "kind": "line",
+   "id": "L078",
+   "ch": 11,
+   "shot": "constantine",
+   "say": "In three thirteen, Constantine and his co-emperor granted freedom of worship to Christians. In three twenty-five he hosted a great council of bishops at Nicaea. And in three thirty, he dedicated a new capital on the Bosporus: Constantinople."
+  },
+  {
+   "kind": "line",
+   "id": "L079",
+   "ch": 11,
+   "shot": "why",
+   "say": "Why move? The money, the people and the dangers were now mostly in the east and along the Danube. Constantinople sat on a strategic strait between Europe and Asia, protected by water on three sides."
+  },
+  {
+   "kind": "line",
+   "id": "L080",
+   "ch": 11,
+   "shot": "theodosius",
+   "say": "By the end of the century, under Theodosius, Christianity had become the official religion of the empire. When Theodosius died in three ninety-five, the empire was divided between his two sons, East and West. It would never be reunited under one emperor again."
+  },
+  {
+   "kind": "chap",
+   "ch": 12,
+   "title": "The Fall of the West",
+   "years": "AD 376 \u2013 476"
+  },
+  {
+   "kind": "line",
+   "id": "L081",
+   "ch": 12,
+   "shot": "huns",
+   "say": "Out on the steppe, the Huns were on the move, pushing other peoples ahead of them. In three seventy-six, thousands of Goths asked to cross the Danube into the empire. They were let in, then badly mistreated."
+  },
+  {
+   "kind": "line",
+   "id": "L082",
+   "ch": 12,
+   "shot": "adrianople",
+   "say": "In three seventy-eight, at Adrianople, the Goths destroyed a Roman army and killed Emperor Valens. From now on, whole armies of Goths, Franks and others lived inside the empire, sometimes as allies, sometimes as enemies."
+  },
+  {
+   "kind": "line",
+   "id": "L083",
+   "ch": 12,
+   "shot": "alaric",
+   "say": "In four-ten, the Visigoth leader Alaric sacked the city of Rome itself. It was the first time in about eight hundred years that a foreign enemy had taken the city. Around the same time, Rome effectively left Britain to defend itself."
+  },
+  {
+   "kind": "line",
+   "id": "L084",
+   "ch": 12,
+   "shot": "attila",
+   "say": "In the four fifties, Attila the Hun invaded Gaul and then Italy. According to tradition, Pope Leo the First rode out to meet him, and Attila turned back. In four fifty-five, the Vandals sailed from North Africa and sacked Rome again."
+  },
+  {
+   "kind": "line",
+   "id": "L085",
+   "ch": 12,
+   "shot": "puppets",
+   "say": "By now, western emperors were often puppets of their generals. Provinces were lost one by one: Spain, Gaul, Africa. The tax money dried up, and so did the armies."
+  },
+  {
+   "kind": "line",
+   "id": "L086",
+   "ch": 12,
+   "shot": "fall",
+   "say": "In four seventy-six, a Germanic general named Odoacer removed the young emperor Romulus Augustulus, and did not bother to replace him. He sent the imperial regalia to Constantinople. For many historians, that is the end of the Western Roman Empire. Ironically, its last emperor carried the name of its founder."
+  },
+  {
+   "kind": "line",
+   "id": "L087",
+   "ch": 12,
+   "shot": "debate",
+   "say": "Whether Rome fell, or slowly transformed into the kingdoms of medieval Europe, historians still argue about. But in the East, Rome had not fallen at all."
+  },
+  {
+   "kind": "chap",
+   "ch": 13,
+   "title": "The Other Rome",
+   "years": "AD 476 \u2013 1453"
+  },
+  {
+   "kind": "line",
+   "id": "L088",
+   "ch": 13,
+   "shot": "justinian",
+   "say": "The eastern empire, which historians call the Byzantine Empire, still called itself the Roman Empire. In the sixth century, Emperor Justinian reconquered North Africa and Italy, collected Roman law into a great code, and built the Hagia Sophia."
+  },
+  {
+   "kind": "line",
+   "id": "L089",
+   "ch": 13,
+   "shot": "theodora",
+   "say": "At his side was his wife, Theodora, a former actress. When riots nearly toppled Justinian in five thirty-two, he was ready to flee, and according to the historian Procopius, Theodora talked him out of it. The riots were crushed, and he ruled for another thirty years."
+  },
+  {
+   "kind": "line",
+   "id": "L090",
+   "ch": 13,
+   "shot": "hagia",
+   "say": "The Hagia Sophia, finished in five thirty-seven, had a dome so vast it seemed to float. For nearly a thousand years it was the largest cathedral in the world."
+  },
+  {
+   "kind": "line",
+   "id": "L091",
+   "ch": 13,
+   "shot": "plague",
+   "say": "But in five forty-one, a terrible plague swept the empire. And in the seventh century, Arab armies conquered Syria, Egypt and North Africa. Constantinople survived sieges by land and sea, helped by a secret weapon: Greek fire, a liquid that kept burning on water."
+  },
+  {
+   "kind": "line",
+   "id": "L092",
+   "ch": 13,
+   "shot": "heraclius",
+   "say": "Emperor Heraclius won a long, exhausting war against Persia in the early six hundreds, only to watch the new Arab caliphate sweep through the lands he had just recovered."
+  },
+  {
+   "kind": "line",
+   "id": "L093",
+   "ch": 13,
+   "shot": "crusade",
+   "say": "For centuries the empire held on, sometimes powerful, sometimes nearly dead. Then in twelve-oh-four, the armies of the Fourth Crusade, supposedly Christian allies, attacked Constantinople and looted it. The empire was restored, but it never recovered."
+  },
+  {
+   "kind": "line",
+   "id": "L094",
+   "ch": 13,
+   "shot": "manzikert",
+   "say": "Earlier, in ten seventy-one, the Byzantines had lost a major battle to the Seljuk Turks at Manzikert, and with it much of Anatolia. Their calls to the West for help were one of the sparks of the Crusades."
+  },
+  {
+   "kind": "line",
+   "id": "L095",
+   "ch": 13,
+   "shot": "restored",
+   "say": "Constantinople had been recovered from the crusaders in twelve sixty-one, but the empire was now small, poor and surrounded by rising powers, above all the Ottoman Turks."
+  },
+  {
+   "kind": "line",
+   "id": "L096",
+   "ch": 13,
+   "shot": "siege",
+   "say": "By the fourteen hundreds, the Roman Empire was little more than the city itself. In fourteen fifty-three, the Ottoman sultan Mehmed the Second besieged it with a huge army and giant cannons that pounded the ancient walls.",
+   "tts": "By the fourteen hundreds, the Roman Empire was little more than the city itself. In fourteen fifty-three, the Ottoman sultan Meh-met the Second besieged it with a huge army and giant cannons that pounded the ancient walls."
+  },
+  {
+   "kind": "line",
+   "id": "L097",
+   "ch": 13,
+   "shot": "chain",
+   "say": "The city's harbour was guarded by a great chain across the water. So Mehmed had dozens of ships dragged overland on greased logs, around the chain and into the harbour behind the defenders.",
+   "tts": "The city's harbour was guarded by a great chain across the water. So Meh-met had dozens of ships dragged overland on greased logs, around the chain and into the harbour behind the defenders."
+  },
+  {
+   "kind": "line",
+   "id": "L098",
+   "ch": 13,
+   "shot": "fall53",
+   "say": "On the twenty-ninth of May, the walls were breached. The last emperor, Constantine the Eleventh, died in the fighting. The Roman Empire was over."
+  },
+  {
+   "kind": "chap",
+   "ch": 14,
+   "title": "Rome Never Ended",
+   "years": ""
+  },
+  {
+   "kind": "line",
+   "id": "L099",
+   "ch": 14,
+   "shot": "legacy",
+   "say": "From a village of huts in seven fifty-three BC, to the fall of Constantinople in AD fourteen fifty-three: about twenty-two hundred years."
+  },
+  {
+   "kind": "line",
+   "id": "L100",
+   "ch": 14,
+   "shot": "legacy2",
+   "say": "And Rome is still everywhere. Italian, Spanish, French, Portuguese and Romanian grew out of Latin. Our calendar is Caesar's calendar. Our laws, our senates, our domes, our roads, even the letters you're reading right now, are Roman."
+  },
+  {
+   "kind": "line",
+   "id": "L101",
+   "ch": 14,
+   "shot": "outro",
+   "say": "So maybe that is why so many people think about the Roman Empire every day. In a way, we are still living in it. Thanks for watching."
+  }
+ ]
+}

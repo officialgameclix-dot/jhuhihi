@@ -61,3 +61,6 @@ Visuals
 Music and sound
 - Original score: orchestral parts from CC0 sample libraries (VSCO 2 Community Edition, VCSL by Versilian Studios), plus synthesised chiptune. Sound effects generated procedurally.
 - Narration: Kokoro TTS (Apache 2.0), an offline AI voice.
+
+Files
+- rome-pixel_part1/2/3.mp4: the video split into three ~10-minute parts (GitHub limits files to 100 MB). The full single file was sent separately.
