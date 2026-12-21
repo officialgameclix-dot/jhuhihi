@@ -1,0 +1,63 @@
+The ENTIRE History of Rome in Pixel Art (753 BC - AD 1453)
+
+From a few huts on a hill to the last emperor on the walls of Constantinople: the full 2,200-year story of Rome, in one 30-minute pixel-art documentary. The kings and the Republic, Hannibal and the elephants, Caesar and the Ides of March, Augustus and the Pax Romana, the Colosseum, mad emperors and good ones, daily life in Rome, the Crisis of the Third Century, Constantine, the fall of the West in 476, and the thousand-year Byzantine Empire that kept the name of Rome alive until 1453.
+
+Chapters
+00:00 Intro
+00:25 Wolves and Kings (753 - 509 BC)
+02:22 The Republic (509 - 264 BC)
+05:16 Rome versus Carthage (264 - 146 BC)
+08:03 The Republic Breaks (146 - 60 BC)
+10:22 Caesar (58 - 44 BC)
+12:29 The First Emperor (44 BC - AD 14)
+14:18 Mad, Bad and Brilliant (AD 14 - 96)
+16:30 The Golden Age (AD 96 - 180)
+18:31 Living in Rome
+20:08 Crisis (AD 180 - 284)
+22:02 The Empire Remade (AD 284 - 395)
+23:40 The Fall of the West (AD 376 - 476)
+25:40 The Other Rome (AD 476 - 1453)
+28:36 Rome Never Ended
+
+Which empire should we cover next? Tell us in the comments.
+
+#history #romanempire #ancientrome #pixelart #documentary #juliuscaesar #byzantine #rome
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Notes on accuracy
+- Romulus and Remus, Aeneas and the early kings are legends; dates before about 300 BC (753 BC, 509 BC, the Gallic sack c. 390 BC, Cincinnatus) follow Roman tradition.
+- Numbers such as the Cannae casualties, Rome's population (~1 million) and the empire's population (~60 million+) are scholarly estimates.
+- Quotes attributed to Augustus ("city of marble", "Varus, give me back my legions") come from ancient writers, mainly Suetonius. How Cleopatra died is debated.
+- Maps show simplified, approximate borders.
+
+Sources
+- Wikipedia, "Ancient Rome": https://en.wikipedia.org/wiki/Ancient_Rome
+- Wikipedia, "Roman Kingdom": https://en.wikipedia.org/wiki/Roman_Kingdom
+- Wikipedia, "Roman Republic": https://en.wikipedia.org/wiki/Roman_Republic
+- Wikipedia, "Punic Wars": https://en.wikipedia.org/wiki/Punic_Wars
+- Wikipedia, "Battle of Cannae": https://en.wikipedia.org/wiki/Battle_of_Cannae
+- Wikipedia, "Crisis of the Roman Republic": https://en.wikipedia.org/wiki/Crisis_of_the_Roman_Republic
+- Wikipedia, "Julius Caesar": https://en.wikipedia.org/wiki/Julius_Caesar
+- Wikipedia, "Augustus": https://en.wikipedia.org/wiki/Augustus
+- Wikipedia, "Battle of the Teutoburg Forest": https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest
+- Wikipedia, "Colosseum": https://en.wikipedia.org/wiki/Colosseum
+- Wikipedia, "Nerva-Antonine dynasty": https://en.wikipedia.org/wiki/Nerva%E2%80%93Antonine_dynasty
+- Wikipedia, "Roman concrete": https://en.wikipedia.org/wiki/Roman_concrete
+- Wikipedia, "Crisis of the Third Century": https://en.wikipedia.org/wiki/Crisis_of_the_Third_Century
+- Wikipedia, "Constantine the Great": https://en.wikipedia.org/wiki/Constantine_the_Great
+- Wikipedia, "Fall of the Western Roman Empire": https://en.wikipedia.org/wiki/Fall_of_the_Western_Roman_Empire
+- Wikipedia, "Sack of Rome (410)": https://en.wikipedia.org/wiki/Sack_of_Rome_(410)
+- Wikipedia, "Romulus Augustulus": https://en.wikipedia.org/wiki/Romulus_Augustulus
+- Wikipedia, "Justinian I": https://en.wikipedia.org/wiki/Justinian_I
+- Wikipedia, "Fall of Constantinople": https://en.wikipedia.org/wiki/Fall_of_Constantinople
+
+Visuals
+- Original pixel art made for this video (procedural, drawn in code). People are generic pixel figures, not portraits of the real historical figures.
+- Map coastlines: Natural Earth (public domain).
+- Fonts: Pixelify Sans, Press Start 2P, Silkscreen (SIL Open Font License).
+
+Music and sound
+- Original score: orchestral parts from CC0 sample libraries (VSCO 2 Community Edition, VCSL by Versilian Studios), plus synthesised chiptune. Sound effects generated procedurally.
+- Narration: Kokoro TTS (Apache 2.0), an offline AI voice.
