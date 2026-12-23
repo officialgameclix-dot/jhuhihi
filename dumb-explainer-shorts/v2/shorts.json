@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "01-why-goosebumps",
+    "title": "Why Do You Get Goosebumps?",
+    "beats": [
+      {"say": "Why do you get goosebumps? It's actually a leftover from fur.", "label": "GOOSEBUMPS"},
+      {"say": "Every hair on your body has a tiny muscle attached to it.", "label": "TINY MUSCLE"},
+      {"say": "When you're cold or scared, those muscles squeeze, and the hairs stand straight up.", "label": "HAIRS STAND UP"},
+      {"say": "For our super furry ancestors, that was actually really useful.", "label": "FURRY ANCESTORS"},
+      {"say": "Fluffed up fur traps warm air, and makes you look way bigger to anything that wants to eat you.", "label": "LOOK BIGGER"},
+      {"say": "But we lost most of our fur. So now the muscles still squeeze, and all you get is... bumps.", "label": "JUST BUMPS"},
+      {"say": "Your body is still running a fluff-up program for fur you don't even have.", "label": "NO FUR"}
+    ]
+  },
+  {
+    "slug": "02-why-you-cant-tickle-yourself",
+    "title": "Why Can't You Tickle Yourself?",
+    "beats": [
+      {"say": "Why can't you tickle yourself? Go ahead. Try it. Nothing.", "label": "TICKLE"},
+      {"say": "Your brain is constantly predicting what your own body is about to do.", "label": "PREDICTION"},
+      {"say": "Every time you move, it sends a copy of the plan ahead. Like a spoiler.", "label": "SPOILER"},
+      {"say": "So when your own fingers touch you, your brain already knows what's coming, and turns the feeling way down.", "label": "VOLUME DOWN"},
+      {"say": "But when someone else tickles you, there's no spoiler. Total surprise.", "label": "NO SPOILER"},
+      {"say": "In one experiment, a robot added a tiny delay to people's own movements, and suddenly it tickled more.", "label": "ROBOT DELAY"},
+      {"say": "So your brain is basically a spoiler machine that ruins its own jokes.", "label": "SPOILER MACHINE"}
+    ]
+  },
+  {
+    "slug": "03-what-if-the-moon-disappeared",
+    "title": "What If the Moon Disappeared?",
+    "beats": [
+      {"say": "What if the Moon just disappeared tonight?", "label": "NO MOON"},
+      {"say": "First, nights get way darker. No moonlight, ever again.", "label": "DARK NIGHTS"},
+      {"say": "Next, the tides. The Moon's gravity pulls the oceans into bulges. Without it, tides shrink to about a third, from just the Sun.", "label": "TINY TIDES"},
+      {"say": "Lots of sea creatures that live between high and low tide would be in big trouble.", "label": "TIDE POOLS"},
+      {"say": "And the big one. The Moon helps keep Earth's tilt steady. Without it, over millions of years, our tilt could wobble a lot more.", "label": "WOBBLE"},
+      {"say": "Which means seasons could get way more extreme.", "label": "WILD SEASONS"},
+      {"say": "So the Moon isn't just decoration. It's Earth's night light, ocean mover, and balance wheel.", "label": "MOON MVP"}
+    ]
+  },
+  {
+    "slug": "04-why-onions-make-you-cry",
+    "title": "Why Do Onions Make You Cry?",
+    "beats": [
+      {"say": "Why do onions make you cry? It's not sadness. It's self defense.", "label": "ONION ATTACK"},
+      {"say": "An onion is basically a plant with a chemical security system.", "label": "SECURITY SYSTEM"},
+      {"say": "Inside its cells, the ingredients are kept apart. Until you cut it.", "label": "CUT IT"},
+      {"say": "Then they mix, and make a gas called syn-propanethial S-oxide. Which honestly sounds like a villain.", "label": "THE VILLAIN"},
+      {"say": "The gas floats up into your eyes and irritates them, so your eyes flood with tears to wash it out.", "label": "TEARS"},
+      {"say": "Pro tip: chill the onion first and use a sharp knife. Less gas escapes.", "label": "PRO TIP"},
+      {"say": "So you're not crying. You just lost a fight to a vegetable.", "label": "YOU LOST"}
+    ]
+  },
+  {
+    "slug": "05-why-fingers-get-wrinkly",
+    "title": "Why Do Your Fingers Get Wrinkly in Water?",
+    "beats": [
+      {"say": "Why do your fingers get wrinkly in the bath?", "label": "PRUNE FINGERS"},
+      {"say": "Most people think the skin just soaks up water. But it's actually your nerves doing it on purpose.", "label": "ON PURPOSE"},
+      {"say": "Your nerves tell the blood vessels in your fingertips to shrink. The skin gets pulled inward, and wrinkles.", "label": "BLOOD VESSELS"},
+      {"say": "We know this because people with certain nerve damage in their fingers don't get wrinkly at all.", "label": "NO WRINKLES"},
+      {"say": "Scientists think it might help with grip, like tire treads, so you can hold wet stuff.", "label": "TIRE TREADS"},
+      {"say": "So your fingers come with built-in rain tires. They just look like raisins.", "label": "RAIN TIRES"}
+    ]
+  }
+]
