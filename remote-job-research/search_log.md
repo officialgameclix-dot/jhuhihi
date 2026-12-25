@@ -45,6 +45,10 @@ Every URL in `all_discovered_jobs.csv` (557 rows) was checked on 14 Dec 2026. Ne
 - About 2,300 listings scanned; 136 new added; CSV now 737 rows. Results in `new_jobs_2026-12-20.md`.
 - Common problem: many "Anywhere/Worldwide" tags are wrong (the text says US-only, LATAM, etc.). Every shortlisted job's text was checked.
 
+## Session 4: 25 Dec 2026
+- Re-ran all 80 Himalayas keywords plus the WWR, RemoteOK and Jobicy feeds: about 3,200 listings, 34 new; CSV now 771 rows. Results in `new_jobs_2026-12-25.md`.
+- Closed: uPhone eSIM, Terac. Reposted: Forge HQ (new URL, open until 16 Jan), Hire Hangar.
+
 ### Ideas for next session
 - Check DataAnnotation, Outlier, TELUS Digital and Welocalize directly (no API reachable this time).
 - Add the Workable/Breezy boards of agencies that appear often.
