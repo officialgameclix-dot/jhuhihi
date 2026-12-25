@@ -5,34 +5,41 @@ import { PROBES } from '../scene/layout.js';
 
 const v3 = (a) => new THREE.Vector3(...a);
 // uniforms shared by the whole interior
-export const G = { uCeil: { value: 1 }, uGain: { value: 1 }, uSpec: { value: 1 } };
+import { T, TIME } from '../world/time.js';
+export const G = { ...T, uCeil: { value: 1 }, uGain: { value: 1 }, uSpec: { value: 1 } };
 export const probeUniforms = Object.fromEntries(Object.entries(PROBES).map(([k, p]) => [k, {
-  uEnv: { value: null }, uEnvPos: { value: v3(p.pos) }, uEnvMin: { value: v3(p.min) }, uEnvMax: { value: v3(p.max) }, uEnvLod: { value: Math.log2(p.size) },
+  uEnv: { value: null }, uEnv2: { value: null }, uEnvPos: { value: v3(p.pos) }, uEnvMin: { value: v3(p.min) }, uEnvMax: { value: v3(p.max) }, uEnvLod: { value: Math.log2(p.size) },
 }]));
 
-const ENV = /* glsl */`
-uniform samplerCube uEnv; uniform vec3 uEnvPos,uEnvMin,uEnvMax; uniform float uEnvLod;
+const ENV = TIME + /* glsl */`
+uniform samplerCube uEnv,uEnv2; uniform vec3 uEnvPos,uEnvMin,uEnvMax; uniform float uEnvLod;
 vec3 envSample(vec3 P,vec3 R,float rough){
   // parallax-corrected against the room box
   vec3 q=clamp(P,uEnvMin+.01,uEnvMax-.01); vec3 t=(mix(uEnvMin,uEnvMax,step(0.,R))-q)/(abs(R)+1e-4)*sign(R+1e-6)*1.;
   t=abs(t); float d=min(t.x,min(t.y,t.z)); vec3 D=q+R*d-uEnvPos; 
   float lod=clamp(uEnvLod-1.+2.1*log2(max(rough,.02)),0.,uEnvLod-1.5);
-  return textureLod(uEnv,D,lod).rgb;
+  vec3 a=textureLod(uEnv,D,lod).rgb*uLamp; return uDay>.004?mix(a,textureLod(uEnv2,D,lod).rgb,uDay):a;
 }
 vec2 envBRDF(float r,float nv){ vec4 c0=vec4(-1.,-.0275,-.572,.022),c1=vec4(1.,.0425,1.04,-.04); vec4 k=r*c0+c1; float a=min(k.x*k.x,exp2(-9.28*nv))*k.x+k.y; return vec2(-1.04,1.04)*a+k.zw; }
 `;
 const VS = /* glsl */`
-attribute vec3 aE; attribute vec3 aD; varying vec3 vW,vN,vE,vD; varying vec2 vUv;
-void main(){ vW=position; vN=normal; vUv=uv; vE=aE*aE*16.; vD=aD; gl_Position=projectionMatrix*viewMatrix*vec4(position,1.); }`;
+attribute vec3 aE,aF; attribute vec3 aD; varying vec3 vW,vN,vE,vD,vF; varying vec2 vUv; varying float vUp; uniform float uLift;
+void main(){ vW=position; vN=normal; vUv=uv; vE=aE*aE*16.; vF=aF*aF*16.; vD=aD; vUp=0.; vec3 p=position;
+  #ifdef CEIL
+    // the ceiling leaves with the roof; joinery fixed to the back wall stays
+    vUp=(position.z>6.2&&abs(position.x)<12.7&&(position.y<2.99||normal.y>-.5))?0.:1.; p.y+=uLift*vUp;
+  #endif
+  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.); }`;
 
 const FS = /* glsl */`
 precision highp float;
-varying vec3 vW,vN,vE,vD; varying vec2 vUv;
+varying vec3 vW,vN,vE,vD,vF; varying vec2 vUv; varying float vUp; uniform vec3 uAmb; uniform float uLift; uniform mat4 uSunM; uniform highp sampler2DShadow tSunOpen,tSunShut;
 uniform vec3 uTint,uEmit; uniform float uRough,uMetal,uTile,uBump,uSheen,uFlat,uCeil,uGain,uSpec; uniform sampler2D tCol,tNrm;
 ${ENV}
+float sunShade(sampler2DShadow m,vec3 q){ float s=0.; for(int i=0;i<4;i++){ vec2 o=vec2(i<2?-.5:.5,(i==0||i==3)?-1.:1.)*vec2(1.2,.8)/float(textureSize(m,0).x); s+=texture(m,vec3(q.xy+o,q.z)); } return s*.25; }
 void main(){
   #ifdef CEIL
-    if(uCeil<.999){ vec3 q=fract(vec3(gl_FragCoord.xyx)*.1031); q+=dot(q,q.yzx+33.33); float n=fract((q.x+q.y)*q.z); if(n>=uCeil) discard; }
+    if(uCeil<.999&&vUp>.5){ vec3 q=fract(vec3(gl_FragCoord.xyx)*.1031); q+=dot(q,q.yzx+33.33); float n=fract((q.x+q.y)*q.z); if(n>=uCeil) discard; }
   #endif
   vec3 Ng=normalize(vN); vec3 V=normalize(cameraPosition-vW);
   #ifdef DOUBLE
@@ -60,18 +67,28 @@ void main(){
     #ifdef TEX
       o*=.62+.38*col.r*1.3; o*=.75+.25*max(0.,dot(Ng,V));
     #endif
-    gl_FragColor=vec4(o*uGain,1.); return;
+    gl_FragColor=vec4(o*uGain*uLamp,1.); return;
   #endif
   rough=clamp(rough,.03,1.);
-  vec3 E=vE;
+  vec3 E=vE*uLamp;
   #ifdef FLAT
     E=vec3(1.,.84,.68)*uFlat*3.;
   #endif
   // wall ends hidden behind joinery bake black; lift them once the ceiling is cut away and they show
-  if(vW.y>.05) E=max(E,vec3(1.,.84,.68)*.34*(1.-uCeil));
+  if(vW.y>.05) E=max(E,vec3(1.,.84,.68)*.34*uLamp*max(1.-uCeil,clamp(uLift/14.,0.,1.)));
   // re-light surface relief with the baked dominant direction
   float dl=length(vD); if(dl>.02){ vec3 L=vD/dl; float g=max(dot(Ng,L),.22), m=max(dot(N,L),0.); E*=clamp(mix(1.,m/g,min(dl,1.)*.85),.12,1.75); }
-  float nv=clamp(dot(N,V),.02,1.); float le=dot(vE,vec3(.2126,.7152,.0722));
+  #ifdef FLAT
+    E+=vec3(1.7,1.55,1.35)*uDay;
+  #else
+    E+=vF*uAmb;
+  #endif
+  if(uSunCol.x>0.){ float ns=dot(N,uSunDir);
+    #ifdef DOUBLE
+      ns=ns>0.?ns:-ns*.4;
+    #endif
+    if(ns>0.){ vec4 q=uSunM*vec4(vW+Ng*.02,1.); q.z-=.0006; float op=max(1.-uCeil,clamp(uLift/14.,0.,1.)), a=op>.001?sunShade(tSunOpen,q.xyz):0., b=op<.999?sunShade(tSunShut,q.xyz):0.; E+=uSunCol*ns*mix(b,a,op); } }
+  float nv=clamp(dot(N,V),.02,1.); float le=dot(E,vec3(.2126,.7152,.0722));
   vec3 F0=mix(vec3(.04),col,uMetal); vec2 ab=envBRDF(rough,nv);
   vec3 R=reflect(-V,N); R=normalize(mix(R,N,rough*rough*.5));
   float occ=mix(1.,clamp(le*1.6,.08,1.),.85*smoothstep(.02,.25,rough));

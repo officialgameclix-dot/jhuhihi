@@ -4,56 +4,66 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Residence A · Halden Point</title>
-  <meta name="description" content="Walk through Residence A, a full-floor waterfront penthouse, in real-time 3D." />
-  <meta name="theme-color" content="#0a1426" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a1426'/%3E%3Cpath d='M9 27V9q7-6 14 0v18M9 16h14' fill='none' stroke='%23f1c891' stroke-width='2'/%3E%3C/svg%3E" />
+  <meta name="description" content="Pick the penthouse on the tower, open its floor plan and look around every room in live 3D." />
+  <meta name="theme-color" content="#15100d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315100d'/%3E%3Cpath d='M9 27V9q7-6 14 0v18M9 16h14' fill='none' stroke='%23f1c891' stroke-width='2'/%3E%3C/svg%3E" />
   <script type="module" src="/src/main.js"></script>
 </head>
-<body data-view="exterior" class="overflow-hidden antialiased">
-  <canvas id="stage" class="fixed inset-0 h-full w-full touch-none" aria-label="Interactive 3D model of Residence A"></canvas>
+<!-- Viewing requests open the visitor's mail app addressed to data-email. Replace it with the sales inbox. -->
+<body data-view="exterior" data-email="sales@example.com">
+  <div id="home"><canvas id="stage" aria-label="Interactive 3D model of Residence A"></canvas></div>
+  <canvas id="backdrop" aria-hidden="true"></canvas>
 
-  <div id="loader" role="status">
-    <p class="mark">Halden Point</p>
-    <div class="track"><i id="bar"></i></div>
-    <p id="loadmsg">Preparing the residence</p>
-  </div>
+  <div id="loader" role="status"><p class="mark">Halden Point</p><div class="track"><i id="bar"></i></div><p id="loadmsg">Preparing the residence</p></div>
 
   <div id="ui">
-    <header class="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-5 md:px-10 md:py-7">
-      <a href="#exterior" data-go="exterior" class="mark" aria-label="Halden Point, back to exterior">Halden Point</a>
-      <nav class="flex items-center gap-8 text-[14px]">
-        <a href="#overview" data-go="overview" class="hidden md:inline link">Floor plan</a>
-        <a href="#living" data-go="living" class="hidden md:inline link">Interiors</a>
-        <button id="hide" class="link hidden md:inline" type="button">Hide interface</button>
+    <header>
+      <a href="#exterior" data-go="exterior" class="brand"><b>Halden Point</b><span id="where">32 levels on the bay</span></a>
+      <nav id="tabs" class="pill" aria-label="Views">
+        <button type="button" data-go="exterior" data-tab="exterior">Tower</button><button type="button" data-go="overview" data-tab="overview">Floor plan</button><button type="button" data-go="living" data-tab="walk">Walk inside</button>
       </nav>
+      <button type="button" class="btn" data-book>Book a viewing</button>
     </header>
 
-    <section id="hero" class="scene-ui">
-      <h1>The top floor,<br />facing the bay.</h1>
-      <p>Residence A takes the whole of the thirty-second floor. One room of glass, two suites, water on three sides.</p>
-      <button type="button" class="cta" data-go="overview">Explore Residence A</button>
+    <section id="hero" class="when">
+      <h1>Halden Point</h1>
+      <p>A glass tower standing in the bay. Residence A is the whole top floor, with water on three sides.</p>
+      <div class="row"><button type="button" class="btn" data-go="overview">Open the penthouse</button>
+        <dl><div><dd>32</dd><dt>levels</dt></div><div><dd>121 m</dd><dt>tall</dt></div><div><dd>1</dd><dt>penthouse</dt></div></dl></div>
     </section>
+    <button type="button" id="spin" class="pill when" aria-pressed="false"><i></i><span>360° view</span></button>
 
-    <aside id="panel" class="scene-ui" aria-label="Residence A details">
-      <div class="flex items-start justify-between">
-        <h2>Residence A</h2>
-        <span class="status">Available</span>
-      </div>
-      <p class="price">$9,850,000</p>
-      <dl>
-        <div><dt>Interior</dt><dd>3,750 sq ft</dd></div>
-        <div><dt>Bedrooms</dt><dd>2</dd></div>
-        <div><dt>Bathrooms</dt><dd>1.5</dd></div>
-        <div><dt>Floor</dt><dd>32, penthouse</dd></div>
-      </dl>
-      <ul id="rooms"></ul>
+    <button type="button" id="floor" class="glass"><span class="shot"></span><span class="txt"><b></b><small></small></span><span class="go" aria-hidden="true">→</span></button>
+    <svg id="lead" aria-hidden="true"><path /><circle r="3.5" /></svg>
+
+    <aside id="panel" class="glass when" aria-label="Residence A">
+      <button type="button" id="fold" aria-expanded="true"><span><b>Residence A</b><small>Level 32, penthouse</small></span><em>Available</em></button>
+      <div id="facts"><p class="price">$9,850,000</p><p>3,750 sq ft, 2 bedrooms, 1.5 bathrooms</p></div>
+      <ol id="rooms"></ol>
     </aside>
+    <div id="tags"></div>
+    <div id="peek" class="glass" aria-hidden="true"><span class="shot"></span><b></b><small></small></div>
 
-    <div id="tags" aria-hidden="true"></div>
-    <div id="caption" class="scene-ui" aria-live="polite"><h2></h2><p></p></div>
+    <div id="time" class="pill when"><output id="clock"></output>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></svg>
+      <input id="hour" type="range" min="12" max="21" step="0.02" aria-label="Time of day" />
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1Z" /></svg></div>
 
-    <nav id="hud" aria-label="Views"><div id="views"></div><button id="tour" type="button" aria-pressed="false"><i></i><span>Auto Tour</span></button></nav>
+    <div id="caption" class="when" aria-live="polite"><h2></h2><p></p></div>
+    <nav id="chips" class="pill when" aria-label="Rooms"></nav>
+    <button type="button" id="demo" class="quiet when">Play demo</button>
   </div>
-  <div id="toast" role="status"></div>
+
+  <section id="card" role="dialog" aria-modal="true" aria-labelledby="cname">
+    <div id="frame"><div id="dial"><svg viewBox="-32 -32 64 64" aria-hidden="true"><circle r="30" /><path id="wedge" /><circle class="dot" r="2.6" /></svg><p><b id="deg">0°</b><small>Drag to look around</small></p></div>
+      <button type="button" id="shut" aria-label="Close">✕</button></div>
+    <footer><div><small id="cwhere"></small><h2 id="cname"></h2><span id="cnote"></span></div><div class="acts"><button type="button" class="quiet" id="enter">Walk inside</button><button type="button" class="btn" data-book>Book a viewing</button></div></footer>
+  </section>
+
+  <dialog id="book"><form method="dialog"><h2>Book a viewing</h2><p id="about"></p>
+    <label>Name<input name="name" autocomplete="name" required /></label><label>Phone or email<input name="contact" required /></label>
+    <div class="two"><label>Date<input name="date" type="date" required /></label><label>Time<select name="time"><option>Morning</option><option>Afternoon</option><option selected>Sunset</option></select></label></div>
+    <div class="acts"><button type="button" class="quiet" id="nobook">Cancel</button><button class="btn" value="ok">Write the email</button></div></form></dialog>
+  <div id="toast" role="status"></div><div id="cursor" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 2.5v17.2l4.5-4.2 2.9 6.4 2.9-1.3-2.9-6.2h6.2Z" /></svg></div>
 </body>
 </html>

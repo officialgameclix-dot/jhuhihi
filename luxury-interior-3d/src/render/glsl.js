@@ -1,3 +1,4 @@
+import { TIME } from '../world/time.js';
 export const NOISE = /* glsl */`
 float h11(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h21(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -11,7 +12,7 @@ float fbm(vec2 p,vec2 per,int o){float s=0.,a=.5,n=0.;for(int i=0;i<o;i++){s+=a*
 `;
 
 // Twilight sky. Shared by the dome, ocean, glazing and atmospheric haze.
-export const SKY = /* glsl */`
+export const SKY = TIME + /* glsl */`
 vec3 skyGrad(vec3 d){
   float y=max(d.y,0.);
   float west=pow(max(0.,dot(normalize(d.xz+1e-5),normalize(vec2(-1.,-.05)))*.5+.5),2.6);
@@ -20,7 +21,11 @@ vec3 skyGrad(vec3 d){
   vec3 ember=vec3(1.05,.42,.15), rose=vec3(.42,.205,.25);
   c=mix(c,rose,west*exp(-y*8.)*.62);
   c+=ember*west*west*exp(-y*15.)*.95;
-  return c;
+  vec3 dc=mix(vec3(.62,.80,.98),vec3(.21,.43,.80),smoothstep(0.,.28,y)); dc=mix(dc,vec3(.085,.215,.56),smoothstep(.18,.9,y)); dc+=vec3(.30,.24,.16)*west*exp(-y*4.);
+  c=mix(c,dc,uDay);
+  // sunset: coral at the horizon, through rose to violet
+  vec3 gc=mix(mix(vec3(.66,.285,.225),vec3(1.15,.46,.21),west),mix(vec3(.31,.165,.225),vec3(.60,.235,.225),west),smoothstep(.0,.20,y)); gc=mix(gc,vec3(.040,.082,.200),smoothstep(.12,.55,y)); gc+=vec3(1.2,.46,.13)*west*west*exp(-y*13.);
+  return mix(c,gc,uGold*.94);
 }
 `;
 

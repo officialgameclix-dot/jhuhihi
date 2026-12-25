@@ -1,20 +1,34 @@
-// Clicks through the real page (live animation loop) and checks state, orbit, keyboard and resize.
+// Clicks through the whole site headlessly: node scripts/ui-check.mjs [outDir] [WxH]   (PART=ui or PART=demo runs one half)
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 800, height: 600 } }), errs = [];
-p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
-await p.goto(`${process.env.URL || 'http://localhost:4173'}/?low&dpr=0.15`); await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 60000 });
-const st = () => p.evaluate(() => { const a = window.__app, c = a.camera.position; return { view: a.dir.view, flying: !!a.dir.flight, tour: !!a.dir.tour, pos: [c.x, c.y, c.z].map((v) => +v.toFixed(2)), hash: location.hash }; });
-const land = () => p.waitForFunction(() => !window.__app.dir.flight, null, { timeout: 30000 });
-const ok = (n, c, x = '') => { console.log(c ? 'ok  ' : 'FAIL', n, c ? '' : JSON.stringify(x)); if (!c) errs.push(n); };
-const click = (sel) => p.locator(sel).first().dispatchEvent('click');
-await click('#hero .cta'); await land(); let s = await st(); ok('CTA opens the floor plan', s.view === 'overview' && s.hash === '#overview', s);
-ok('panel visible', await p.locator('#panel').evaluate((e) => getComputedStyle(e).visibility === 'visible'));
-await click('#rooms [data-go=kitchen]'); await land(); s = await st(); ok('room list flies to the kitchen', s.view === 'kitchen' && s.pos[1] < 2, s);
-for (const [k, l] of [['living', 'Living'], ['bedroom', 'Bedroom'], ['bathroom', 'Bath'], ['overview', 'Overview'], ['exterior', 'Exterior'], ['living', 'Living from exterior']]) { await click(`#views [data-go=${k}]`); await land(); s = await st(); ok(`HUD: ${l}`, s.view === k, s); }
-const a = await st(); await p.mouse.move(400, 250); await p.mouse.down(); await p.mouse.move(200, 270, { steps: 4 }); await p.mouse.up(); await p.waitForTimeout(500); s = await st(); ok('drag orbits', a.pos.join() !== s.pos.join(), s);
-await p.mouse.wheel(0, 3000); await p.waitForTimeout(600); s = await st(); ok('stays inside the room', s.pos[0] >= -12.61 && s.pos[0] <= 2.71 && s.pos[2] >= -6.61 && s.pos[2] <= 1.71 && s.pos[1] <= 2.61, s);
-await click('#tour'); s = await st(); ok('tour starts', s.tour); await p.waitForTimeout(1500); await p.keyboard.press('t'); s = await st(); ok('T stops the tour', !s.tour);
-await p.keyboard.press('h'); ok('H hides the interface', await p.evaluate(() => document.body.classList.contains('bare'))); await p.keyboard.press('Escape');
-await p.setViewportSize({ width: 390, height: 700 }); await p.waitForTimeout(300); ok('no horizontal overflow on phones', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-ok('no console errors', !errs.length, errs); await b.close(); process.exit(errs.length ? 1 : 0);
+const [out = '', size = '1280x720'] = process.argv.slice(2), [width, height] = size.split('x').map(Number), phone = width < 768; let bad = 0; const ok = (n, v, x = '') => { console.log(v ? 'ok  ' : 'FAIL', n, x); if (!v) bad++; };
+const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width, height }, hasTouch: phone }), errs = []; p.setDefaultTimeout(8000);
+p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 300)); });
+await p.goto(`${process.env.URL || 'http://localhost:4173'}/?manual&still&dpr=1&capture&${process.env.EXTRA || ''}`); await p.waitForFunction(() => document.body.dataset.ready, null, { timeout: 90000 }); await p.addStyleTag({ content: '*,*::before,*::after{transition:none!important}' });
+const run = (s) => p.evaluate((s) => { const a = window.__app; for (let i = 0; i < s * 30; i++) { a.dir.step(1 / 30); if (!a.dir.flight && i > 3) break; } a.ui.update(a.camera, 1); a.ui.update(a.camera, 0.1); a.frame(1e-4); }, s), S = (f, a) => p.evaluate(f, a), shot = async (n) => { if (out) { await S(() => { __app.stage.snapExposure(); __app.frame(1e-4); }); await p.screenshot({ path: `${out}/${n}.png` }); } };
+const state = () => S(() => ({ view: document.body.dataset.view, cls: document.body.className, inFrame: !!document.querySelector('#frame #stage') }));
+const part = process.env.PART || 'all';
+if (part !== 'demo') {
+const tower = await S(() => { const v = __app.camera.position.clone().set(0, 3.5, 0).project(__app.camera), w = v.clone().set(0, -40, 0).project(__app.camera); return [v, w].map((q) => [((q.x + 1) / 2) * innerWidth, ((1 - q.y) / 2) * innerHeight]); });
+if (!phone) { await p.mouse.move(...tower[1]); ok('lower floor asks for its plan', /Level \d+Plan on request/.test(await p.textContent('#floor .txt')), await p.textContent('#floor .txt')); await p.mouse.move(...tower[0]); await run(0.2); await S(() => { for (let i = 0; i < 30; i++) __app.ui.update(__app.camera, 0.03); }); ok('penthouse highlights', (await p.textContent('#floor b')) === 'Residence A'); await shot('hover'); await p.mouse.click(...tower[0]); }
+else { await p.touchscreen.tap(...tower[0]); ok('first tap highlights', (await S(() => document.body.classList.contains('pick')))); await p.touchscreen.tap(...tower[0]); }
+await run(8); ok('floor plan opens', (await state()).view === 'overview'); await shot('plan');
+if (!phone) { await p.hover('#tags button:nth-child(1)'); await run(0.1); ok('preview shows', await S(() => document.querySelector('#peek').classList.contains('on'))); await shot('peek'); }
+const marks = () => S(() => [...document.querySelectorAll('#tags button')].map((b) => b.style.transform).join()), home = await marks();
+for (let i = 1; i <= 6; i++) {
+  await (phone ? p.tap(`#rooms li:nth-child(${i}) button`) : p.click(`#tags button:nth-child(${i})`)); let s = await state(); ok(`room ${i} opens`, s.inFrame && s.cls.includes('card'), await p.textContent('#cname')); await S(() => __app.ui.update(__app.camera, 0.01)); await shot(`room${i}`);
+  if (i === 1) { const d0 = await p.textContent('#deg'), r = await p.locator('#stage').boundingBox(); await p.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await p.mouse.down(); await p.mouse.move(r.x + r.width / 4, r.y + r.height / 2, { steps: 4 }); await p.mouse.up(); await run(0.2); ok('drag turns the view', (await p.textContent('#deg')) !== d0, `${d0} -> ${await p.textContent('#deg')}`); }
+  if (i === 2) { await p.keyboard.press('Escape'); } else await p.click('#shut'); await S(() => __app.ui.update(__app.camera, 0.01)); if (i === 3) ok('markers stay put while a card closes', home.length > 20 && (await marks()) === home); await run(0.1); s = await state(); ok(`room ${i} closes`, !s.inFrame && s.view === 'overview');
+}
+await p.locator('#hour').fill('15.5'); ok('time slider', phone || (await p.textContent('#clock')) === '3:30 PM', await p.textContent('#clock')); await run(0.1); await shot('day');
+await p.locator('#hour').fill('20.5'); await run(0.1); await shot('night'); await p.locator('#hour').fill('18.64');
+await p.click('#tags button:nth-child(4)', { force: true }); await p.click('#enter'); await run(8); await run(8); ok('walk inside', (await state()).view === 'bedroom'); await shot('walk');
+for (const k of ['Living', 'Kitchen', 'Bath']) { await p.click(`#chips button:text-is("${k}")`); await run(8); ok(`walk to ${k}`, (await state()).cls.includes('walk')); }
+await p.click('#tabs [data-tab=exterior]'); await run(8); ok('back to tower', (await state()).view === 'exterior');
+await p.click('header .btn'); ok('booking opens', await S(() => document.querySelector('#book').open)); await shot('book'); await p.click('#nobook');
+ok('no sideways scroll', await S(() => document.documentElement.scrollWidth <= innerWidth));
+}
+if (!phone && part !== 'ui') { // the demo from start to finish, without drawing
+  const d = await S(() => { const a = window.__app; a.stage.grab = () => {}; a.sun.shadow = () => {}; a.ui.demo(); let t = 0, turn = 0, at = 0; const q = a.camera.quaternion.clone(), rooms = new Set(); for (; a.ui.playing && t < 90; t += 1 / 60) { const f = !!a.dir.flight; q.copy(a.camera.quaternion); a.dir.step(1 / 60); const w = (q.angleTo(a.camera.quaternion) * 180) / Math.PI * 60; if (f && a.dir.flight && w > turn) { turn = w; at = t; } a.ui.update(a.camera, 1 / 60); if (a.dir.pano) rooms.add(document.querySelector('#cname').textContent); } return { t: +t.toFixed(1), rooms: [...rooms], turn: Math.round(turn), at: +at.toFixed(1), view: a.dir.view }; }); ok('demo plays through', d.rooms.length === 4 && d.t < 60 && d.view === 'exterior' && d.turn < 200, JSON.stringify(d));
+}
+ok('no console errors', !errs.length, errs.join(' | ')); await b.close(); process.exit(bad ? 1 : 0);

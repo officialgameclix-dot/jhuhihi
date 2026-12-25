@@ -7,11 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "bake": "node scripts/bake.mjs"
+    "bake": "Q=0.9 node scripts/bake.mjs && DAY=1 Q=0.5 node scripts/bake.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource/bellefair": "^5.3.1",
     "three": "^0.188.0"
   },
   "devDependencies": {

@@ -2,6 +2,7 @@
 //  1. direct light: soft-shadow rays to every downlight, lamp and LED strip
 //  2. three gather bounces with a per-vertex irradiance cache, plus blue-hour sky
 // Writes per-vertex irradiance + dominant light direction to public/bake/light.bin
+// With DAY=1 it bakes the daylight layer to public/bake/day.bin instead (run both after changing geometry)
 import { Worker, isMainThread, workerData, parentPort } from 'node:worker_threads';
 import { cpus } from 'node:os';
 import { writeFileSync, mkdirSync } from 'node:fs';
@@ -11,8 +12,10 @@ import { BufferGeometry, BufferAttribute, Ray, Vector3, DoubleSide } from 'three
 import { MeshBVH } from 'three-mesh-bvh';
 import { buildPenthouse } from '../src/scene/penthouse.js';
 import { MATS } from '../src/scene/matdefs.js';
+import { sunAt, BAKED_SUN } from '../src/world/sun.js';
 
 const Q = Number(process.env.Q || 1); // quality multiplier
+const DAY = !!process.env.DAY; // daylight pass: sky + bounced sun only, the direct sun is shadow-mapped live
 const GATHER = Math.round(256 * Q), BOUNCES = 3;
 
 function assemble() {
@@ -39,7 +42,7 @@ if (isMainThread) {
   console.log('direct', ((Date.now() - t0) / 1000).toFixed(1) + 's');
   const { direct, dir, prev, next, ddir, valid } = shared;
   // `run('direct')` also classifies buried vertices
-  dilate(direct, valid, adj, nv, [0.42, 0.36, 0.30]);
+  dilate(direct, valid, adj, nv, DAY ? [0, 0, 0] : [0.42, 0.36, 0.30]);
   prev.set(direct);
   for (let b = 0; b < BOUNCES; b++) {
     await run('gather');
@@ -47,6 +50,12 @@ if (isMainThread) {
     smooth(next, adj, nv, 3);
     for (let i = 0; i < nv * 3; i++) prev[i] = direct[i] + next[i];
     console.log(`bounce ${b + 1}`, ((Date.now() - t0) / 1000).toFixed(1) + 's');
+  }
+  if (DAY) {
+    const out = new Uint32Array(nv + 2), enc = (v) => Math.min(1023, Math.round(1023 * Math.sqrt(Math.min(16, Math.max(0, v)) / 16))); out[0] = nv; out[1] = 0x44415931; let sum = 0;
+    for (let i = 0; i < nv; i++) { out[i + 2] = enc(next[i * 3]) | (enc(next[i * 3 + 1]) << 10) | (enc(next[i * 3 + 2]) << 20); sum += next[i * 3 + 1]; }
+    writeFileSync('public/bake/day.bin', new Uint8Array(out.buffer)); console.log(`day: mean ${(sum / nv).toFixed(3)}, ${(out.byteLength / 1e6).toFixed(2)} MB, total ${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    await Promise.all(workers.map((w) => w.terminate())); process.exit(0);
   }
   // dominant direction = luminance-weighted direct + indirect directions
   const out = new ArrayBuffer(8 + nv * 7), head = new Uint32Array(out, 0, 2), px = new Uint32Array(out, 8, nv), D = new Int8Array(out, 8 + nv * 4, nv * 3);
@@ -124,12 +133,13 @@ function worker({ direct, dir, prev, next, ddir, valid, counter }) {
   const HS = []; for (let i = 0; i < GATHER; i++) { const u = (i + 0.5) / GATHER, a = i * 2.39996323; const r = Math.sqrt(u); HS.push([r * Math.cos(a), r * Math.sin(a), Math.sqrt(1 - u)]); }
   const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   // expand strips into short segments
-  const L = []; for (const l of lights) {
+  const SUN = sunAt(BAKED_SUN).dir, L = []; for (const l of DAY ? [] : lights) {
     if (l.t !== 2) { L.push(l); continue; }
     const d = [0, 1, 2].map((k) => l.b[k] - l.a[k]), len = Math.hypot(...d), n = Math.max(1, Math.ceil(len / 0.35));
     for (let i = 0; i < n; i++) L.push({ ...l, a: [0, 1, 2].map((k) => l.a[k] + (d[k] * i) / n), b: [0, 1, 2].map((k) => l.a[k] + (d[k] * (i + 1)) / n), len: len / n, I: l.I });
   }
   const sky = (x, y, z) => { // blue hour with an afterglow to the west
+    if (DAY) { if (y < -0.02) return [0.30, 0.46, 0.56]; const g = Math.exp(-Math.max(0, y) * 4); return [0.62 + 0.75 * g, 0.98 + 0.62 * g, 1.62 + 0.30 * g]; }
     if (y < -0.02) return [0.010, 0.020, 0.036];
     const g = Math.exp(-Math.max(0, y) * 7), w = Math.max(0, -x) ** 2;
     return [0.10 + 0.16 * g + 0.8 * g * w, 0.22 + 0.16 * g + 0.32 * g * w, 0.50 + 0.14 * g];
@@ -177,6 +187,12 @@ function worker({ direct, dir, prev, next, ddir, valid, counter }) {
       e /= S; if (e <= 0) continue;
       R += e * l.c[0]; G += e * l.c[1]; Bl += e * l.c[2];
       const r = Math.sqrt(d2) || 1, w = e * lum(l.c); dx += ((c[0] - px) / r) * w; dy += ((c[1] - py) / r) * w; dz += ((c[2] - pz) / r) * w;
+    }
+    if (DAY && valid[v]) for (let s = 0; s < 6; s++) {
+      const a = s * 2.4, j = 0.012 * Math.sqrt((s + 0.5) / 6), x = SUN[0] + Math.cos(a) * j, y = SUN[1] + Math.sin(a) * j, z = SUN[2]; let cs = x * nx + y * ny + z * nz; const side = cs < 0 ? -1 : 1;
+      if (def.foliage) cs = Math.abs(cs) * 0.75 + 0.15; else if (def.double) cs = cs > 0 ? cs : -cs * 0.45; if (cs <= 0) continue;
+      ray.origin.set(px + nx * EPS * side, py + ny * EPS * side, pz + nz * EPS * side); ray.direction.set(x, y, z).normalize(); if (occluded(60)) continue;
+      R += (11 * cs) / 6; G += (9.3 * cs) / 6; Bl += (7.2 * cs) / 6;
     }
     const cap = 14, mx = Math.max(R, G, Bl), s = mx > cap ? cap / mx : 1;
     direct[v * 3] = R * s; direct[v * 3 + 1] = G * s; direct[v * 3 + 2] = Bl * s; dir[v * 3] = dx * s; dir[v * 3 + 1] = dy * s; dir[v * 3 + 2] = dz * s;
