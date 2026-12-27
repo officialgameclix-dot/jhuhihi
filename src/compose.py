@@ -458,6 +458,9 @@ def style_fx(img, r, ln, t, sp):
         img.alpha_composite(stk, (W - stk.size[0] - 10, 430))
     elif st == "diary":
         pass
+    elif st == "tutorial" and ln.get("step"):
+        R(d, [40, 270, 300, 330], (20, 20, 30), 20, 0)
+        d.text((170, 300), f"STEP {ln['step']}", font=font(find_font(), 44), fill=(255, 215, 0), anchor="mm")
 
 
 def post_fx(img, r, ln, t):
@@ -469,6 +472,131 @@ def post_fx(img, r, ln, t):
     elif st == "split" and ln.get("label") == "HUA":
         img = Image.blend(img, Image.new("RGBA", (W, H), (120, 20, 30, 255)), 0.12)
     return img
+
+
+
+# ---------------------------------------------------------------- wall scene ("tutorial" format)
+WX0, WY0, WX1, WY1 = 90, 330, 990, 1380
+LAYER = {0: (178, 84, 56), 1: (168, 168, 160), 2: (244, 242, 236), 3: (250, 206, 70)}
+
+
+def _bricks(d, box):
+    x0, y0, x1, y1 = box
+    d.rectangle(box, fill=(150, 150, 145))
+    for r, y in enumerate(range(y0, y1, 56)):
+        off = 0 if r % 2 == 0 else -60
+        for x in range(x0 + off, x1, 120):
+            d.rectangle([max(x0, x + 4), y + 4, min(x1, x + 116), min(y1, y + 52)], fill=(178, 84, 56))
+
+
+def render_wall(wl, prev, t, sp):
+    im = Image.new("RGBA", (W, H), (232, 224, 210, 255)); d = ImageDraw.Draw(im)
+    d.rectangle([0, GROUND - 120, W, H], fill=(178, 118, 74))
+    for y in range(GROUND - 120, H, 70):
+        d.line([(0, y), (W, y)], fill=(160, 104, 64), width=4)
+    box = [WX0, WY0, WX1, WY1]
+    st, pst = wl["stage"], (prev or {}).get("stage", wl["stage"])
+    prog = min(1.0, max(0.0, (t - sp["start"] + 0.1) / max(0.8, (sp["end"] - sp["start"]) * 0.8)))
+    # base layer = previous stage, new stage wipes in left->right
+    def face(stage, clip_x=None):
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); ld = ImageDraw.Draw(layer)
+        if stage == 0:
+            _bricks(ld, box)
+        else:
+            ld.rectangle(box, fill=LAYER[stage])
+            if stage == 1:
+                for k in range(40):
+                    x = WX0 + (k * 137) % (WX1 - WX0); y = WY0 + (k * 211) % (WY1 - WY0)
+                    ld.ellipse([x, y, x + 10, y + 6], fill=(150, 150, 142))
+        if clip_x is not None:
+            m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle([0, 0, clip_x, H], fill=255)
+            layer.putalpha(Image.composite(layer.getchannel("A"), Image.new("L", (W, H), 0), m))
+        im.alpha_composite(layer)
+    if st > pst:
+        nst = st - pst                      # one wipe per layer
+        k = min(nst - 1, int(prog * nst))
+        sub = prog * nst - k if prog < 1 else 1.0
+        face(pst + k)
+        cx = int(WX0 + (WX1 - WX0) * sub)
+        face(pst + k + 1, cx)
+        st_draw = pst + k + 1
+        if prog < 1:  # roller / trowel at the wipe edge
+            R(d, [cx - 30, WY0 + 380, cx + 30, WY0 + 640], LAYER[st_draw], 18, 6)
+            d.line([(cx, WY0 + 640), (cx, WY0 + 820)], fill=OUTLINE, width=12)
+    else:
+        face(st)
+    d.rectangle(box, outline=OUTLINE, width=8)
+    # cutaway corner showing the layers
+    cx0 = WX1 - 170
+    for k, col in enumerate([(178, 84, 56), (168, 168, 160), (244, 242, 236), (250, 206, 70)]):
+        if k <= (st_draw if st > pst else st):
+            d.rectangle([cx0 + k * 40, WY0 + 20, cx0 + k * 40 + 40, WY0 + 260], fill=col, outline=OUTLINE, width=3)
+    lbl = ["EENT", "PLASTER", "PUTTY", "PAINT"]
+    d.text((cx0 + 80, WY0 + 290), lbl[st_draw if st > pst else st], font=font(FONT_B, 34), fill=OUTLINE, anchor="mm")
+    pop = min(1.0, (t - sp["start"] + 0.15) / 0.3)
+    # switchboard
+    sx, sy = (260, 820) if wl["switch"] == "A" else (720, 980)
+    R(d, [sx, sy, sx + 150, sy + 110], (255, 255, 255), 10, 5)
+    for k in range(3):
+        d.rectangle([sx + 20 + k * 42, sy + 30, sx + 48 + k * 42, sy + 80], fill=(200, 200, 205), outline=OUTLINE, width=2)
+    # holes (exposed bricks with jagged edge)
+    spots = [(250, 790, 440, 960), (480, 560, 640, 700)]
+    for k in range(wl["holes"]):
+        x0, y0, x1, y1 = spots[k]
+        new = k >= (prev or {}).get("holes", 0)
+        sc = pop if new else 1.0
+        cxh, cyh = (x0 + x1) / 2, (y0 + y1) / 2
+        pts = []
+        for a in range(0, 360, 30):
+            rr = (1 + 0.18 * math.sin(a * 7)) * sc
+            pts.append((cxh + (x1 - x0) / 2 * rr * math.cos(math.radians(a)), cyh + (y1 - y0) / 2 * rr * math.sin(math.radians(a))))
+        d.polygon(pts, fill=(120, 60, 40), outline=OUTLINE)
+        for j in range(3):
+            d.line([(cxh - 60 * sc, cyh - 30 + j * 30), (cxh + 60 * sc, cyh - 30 + j * 30)], fill=(90, 45, 30), width=4)
+        if not wl["shine"]:  # bad patch rim
+            d.line(pts + [pts[0]], fill=(230, 220, 200), width=6)
+    if wl["cable"]:
+        d.line([(560, 700), (560, 1300), (980, 1300)], fill=(30, 30, 30), width=10)
+        R(d, [900, 1230, 980, 1290], (40, 40, 50), 8, 4)
+        d.ellipse([915, 1245, 925, 1255], fill=(80, 255, 80))
+    # nails + small frames
+    n = wl["nails"]
+    if n:
+        shown = n if (prev or {}).get("nails", 0) >= n else max(1, int(n * min(1, (t - sp["start"] + 0.2) / 2.0)))
+        for k in range(shown):
+            x = 160 + (k % 5) * 160 + (k // 5) * 30; y = 420 + (k // 5) * 150
+            d.ellipse([x - 7, y - 7, x + 7, y + 7], fill=(90, 90, 95))
+            if k % 2 == 0:
+                R(d, [x - 45, y + 10, x + 45, y + 100], (200, 130, 60), 6, 4)
+                d.rectangle([x - 32, y + 22, x + 32, y + 88], fill=(250, 230, 190))
+    if wl["seep"]:
+        st_l = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(st_l)
+        sd.ellipse([300, WY0 - 120, 900, WY0 + 380], fill=(140, 100, 50, 150))
+        sd.rectangle([520, WY0, 680, WY0 + 650], fill=(140, 100, 50, 110))
+        st_l = st_l.filter(ImageFilter.GaussianBlur(30))
+        m = Image.new("L", (W, H), 0); ImageDraw.Draw(m).rectangle(box, fill=255)
+        st_l.putalpha(Image.composite(st_l.getchannel("A"), Image.new("L", (W, H), 0), m))
+        im.alpha_composite(st_l)
+        d = ImageDraw.Draw(im)
+        for k in range(14):
+            x = 330 + (k * 97) % 540; y = WY0 + 40 + (k * 53) % 300
+            r_ = 10 + (k % 4) * 6
+            d.ellipse([x - r_, y - r_, x + r_, y + r_], fill=(250, 215, 110), outline=(160, 120, 50), width=3)
+    if wl["cal"]:
+        R(d, [340, WY0 - 10, 860, WY0 + 560], (255, 255, 255), 12, 8)
+        d.rectangle([340, WY0 - 10, 860, WY0 + 110], fill=(220, 30, 60))
+        d.text((600, WY0 + 50), "2027", font=font(find_font(), 80), fill="white", anchor="mm")
+        for r_ in range(5):
+            for c in range(7):
+                d.rectangle([370 + c * 68, WY0 + 150 + r_ * 75, 420 + c * 68, WY0 + 205 + r_ * 75], outline=(180, 180, 180), width=3)
+        d.ellipse([590, WY0 - 30, 610, WY0 - 10], fill=(90, 90, 95))
+    if wl["shine"]:
+        for k in range(8):
+            a = t * 3 + k
+            x = WX0 + 80 + (k * 113) % (WX1 - WX0 - 160); y = WY0 + 80 + (k * 197) % (WY1 - WY0 - 160)
+            r_ = 18 + 10 * math.sin(a)
+            d.line([(x - r_, y), (x + r_, y)], fill="white", width=6); d.line([(x, y - r_), (x, y + r_)], fill="white", width=6)
+    return im
 
 
 # ---------------------------------------------------------------- overlays
@@ -521,7 +649,7 @@ def overlays(img, title, spk, text, prog, style="classic"):
     for k, ln in enumerate(lines):
         d.text((W / 2, top + 45 + k * lh + lh / 2), ln, font=fnt, fill=fg, anchor="mm",
                stroke_width=stroke, stroke_fill="black")
-    if spk == "narrator" and style not in ("news", "pov", "quiz", "timer", "infomercial", "diary"):  # mic badge
+    if spk == "narrator" and style not in ("news", "pov", "quiz", "timer", "infomercial", "diary", "tutorial"):  # mic badge
         E(d, [W - 190, 300, W - 70, 420], (255, 196, 0), 6)
         R(d, [W - 147, 320, W - 113, 380], (40, 30, 30), 16, 3)
         d.arc([W - 160, 345, W - 100, 395], 0, 180, fill=(40, 30, 30), width=6)
@@ -593,7 +721,10 @@ def main(slug, preview=None):
             for k, wl in enumerate(wrap(ln["en"], fnt, W - 160)):
                 dd.text((W / 2, 860 + k * 120), wl, font=fnt, fill=(int(255 * a), int(215 * a), int(120 * a)), anchor="mm")
         else:
-            img = bgs[ln["scene"]].copy()
+            if ln["scene"] == "wall":
+                img = render_wall(ln["wall"], lines[idx - 1].get("wall") if idx else None, t, sp)
+            else:
+                img = bgs[ln["scene"]].copy()
             cast = ln["cast"]; props = ln.get("props", {}); shake = ln.get("shake", [])
             solo = ln.get("solo")
             order = sorted(range(len(cast)), key=lambda k: cast[k] in props)  # prop holders on top
@@ -605,6 +736,9 @@ def main(slug, preview=None):
                 if solo:
                     mult = 1.45 if who != "bunty" else 1.7
                     draw_char(img, who, 540, mouth, blink, t * 2 + k, props.get(who), talk, mult=mult, ground=GROUND + 330)
+                elif ln["scene"] == "wall":
+                    xs = {1: [880], 2: [150, 930], 3: [140, 540, 940], 4: [120, 380, 700, 960]}[len(cast)]
+                    draw_char(img, who, xs[k], mouth, blink, t * 2 + k, props.get(who), talk, mult=0.62)
                 else:
                     draw_char(img, who, POS[len(cast)][k], mouth, blink, t * 2 + k, props.get(who), talk,
                               shake=who in shake)

@@ -435,3 +435,36 @@ BATCH2 = [
 for (slug, spec), slot in zip(BATCH2, SLOTS2):
     REELS[slug] = dict(folder=B2, slot=slot, **spec)
     USED_TOPICS.append(spec["title"].rsplit(" ", 1)[0])
+
+
+# ------------------------------------------------------------------ "tutorial cycle" format (ref: process-satire explainer)
+def WL(stage=3, **kw):
+    d = dict(stage=stage, holes=0, switch="A", cable=False, nails=0, seep=False, cal=False, shine=False)
+    d.update(kw)
+    return d
+
+
+REELS["perfect-deewar"] = dict(
+    folder="trend-2026-12-27", style="tutorial", slot="TBD (after ElevenLabs quota)",
+    title="Perfect Deewar Kaise Banayein 🧱",
+    trend="Deadpan 'aaj hum banayenge ek perfect ___' process-satire format (user reference)",
+    caption="Perfect deewar banane ka asli tarika... aur phir use baar-baar khodne ka bhi 😂 Aapke ghar ki deewar kitni baar khudi hai?",
+    tags="#HindiComedy #DesiFamily #DesiPapa",
+    lines=[
+        L("narrator", "wall", [], "आज हम बनाएँगे एक परफ़ेक्ट दीवार।", "Aaj hum banayenge ek PERFECT deewar.", wall=WL(0), step=1),
+        L("narrator", "wall", [], "पहले ईंटें, फिर सीमेंट का प्लास्टर, और ऊपर चिकनी पुट्टी।", "Pehle eentein, phir cement ka plaster, aur upar chikni putty.", wall=WL(2), step=2),
+        L("narrator", "wall", ["papa"], "और सबसे ऊपर, पापा की पसंद का पीला पेंट।", "Aur sabse upar: Papa ki pasand ka PEELA paint!", wall=WL(3), step=3),
+        L("papa", "wall", ["papa"], "देखो, एकदम मक्खन जैसी दीवार।", "Dekho, ekdum makkhan jaisi deewar!", wall=WL(3, shine=True)),
+        L("narrator", "wall", [], "अब इसे तोड़ दीजिए।", "Ab ise TOD dijiye.", wall=WL(3), step=4),
+        L("mummy", "wall", ["mummy"], "स्विचबोर्ड यहाँ नहीं, वहाँ चाहिए था!", "Switchboard yahan nahi, WAHAN chahiye tha!", wall=WL(3, holes=1, switch="B")),
+        L("narrator", "wall", ["bunty"], "अगले हफ़्ते फिर खोदिए। इस बार बंटी के वाई-फ़ाई का तार।", "Agle hafte phir khodiye. Is baar Bunty ke WiFi ka taar.", wall=WL(3, holes=2, switch="B", cable=True), step=5),
+        L("dadi", "wall", ["dadi"], "कैलेंडर के लिए बस एक कील। और बारह फ़ोटो के लिए बारह और।", "Calendar ke liye bas ek keel. Aur 12 photo ke liye 12 aur!", wall=WL(3, holes=2, switch="B", cable=True, nails=13)),
+        L("narrator", "wall", [], "अब आई बारिश। पानी दरारों से अंदर, और पेंट में बुलबुले।", "Ab aayi baarish. Paani daraaron se andar... aur paint mein bulbule!", wall=WL(3, holes=2, switch="B", cable=True, nails=13, seep=True), step=6),
+        L("narrator", "wall", ["papa"], "घबराइए मत। ऊपर एक बड़ा कैलेंडर टाँग दीजिए। हाई-टेक सिस्टम है।", "Ghabraiye mat. Upar ek bada calendar taang dijiye. High-tech system!", wall=WL(3, holes=2, switch="B", cable=True, nails=13, seep=True, cal=True)),
+        L("narrator", "wall", FAM, "फिर एक रात चमत्कार। सुबह तक पूरी दीवार नई जैसी।", "Phir ek raat chamatkar: subah tak poori deewar nayi jaisi!", wall=WL(3, switch="B", shine=True), step=7),
+        L("mummy", "wall", FAM, "कल मेहमान आ रहे हैं, समझे?", "Kal MEHMAAN aa rahe hain, samjhe?", wall=WL(3, switch="B", shine=True)),
+        L("narrator", "wall", FAM, "मेहमान गए? बहुत बढ़िया। अब इसे फिर खोद दीजिए।", "Mehmaan gaye? Bahut badhiya. Ab ise phir khod dijiye.", wall=WL(3, holes=1, switch="B")),
+        L("narrator", "wall", [], "असली टिप: पेंट से पहले सारी वायरिंग और पाइप पक्के करो, और सीलन पर वॉटरप्रूफ़ प्राइमर लगाओ।", "ASLI TIP: paint se pehle wiring aur pipe pakke karo, seelan pe waterproof primer!", wall=WL(1), step=8),
+        L("narrator", "wall", FAM, "आपके घर की दीवार कितनी बार खुदी है? कमेंट करो!", "Aapke ghar ki deewar kitni baar khudi hai? Comment karo!", wall=WL(3, holes=1, switch="B")),
+    ])
+USED_TOPICS.append("Perfect Deewar Kaise Banayein")
