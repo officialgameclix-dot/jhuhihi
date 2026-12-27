@@ -1,0 +1,34 @@
+Tunguska: The Largest Impact Event in Recorded History
+
+On the morning of 30 June 1908, something exploded above the Siberian forest near the Podkamennaya Tunguska river, flattening trees over more than 2,000 square kilometres. Nobody reached the site for 19 years.
+The blast, the bright nights over Europe, the Evenk witnesses, Leonid Kulik's search for a crater that wasn't there, what scientists think it was, the myths (80 million trees, Tesla's 'death ray'), and why Tunguska still matters for planetary defence.
+Whether the object was an asteroid or a comet is still debated, and energy estimates vary; the video gives commonly cited ranges.
+
+Chapters
+0:00 Intro: Fire in the Sky
+0:44 Siberia
+1:31 The Blast
+3:07 Bright Nights
+3:52 The Witnesses
+4:43 Kulik's Expeditions
+5:59 What Was It?
+7:21 Myths
+7:58 The Next One
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Sources
+- Wikipedia, "Tunguska event" and the works it cites (Kulik expeditions; M. Boslough et al.; Chelyabinsk comparison studies): https://en.wikipedia.org/wiki/Tunguska_event
+- Wikipedia, "Chelyabinsk meteor": https://en.wikipedia.org/wiki/Chelyabinsk_meteor
+- Wikipedia, "Double Asteroid Redirection Test": https://en.wikipedia.org/wiki/Double_Asteroid_Redirection_Test
+
+Visuals
+- Original 2D animation in a constructivist poster style, drawn in code for this video. People are generic stylised figures, not portraits of real people. Maps: Natural Earth (public domain); some routes and extents are illustrative, as labelled on screen.
+- Fonts: Oswald, Rubik Mono One (SIL Open Font License / Apache 2.0).
+
+Music and sound
+- Original score from CC0 and public-domain sample libraries (VSCO 2 Community Edition, VCSL by Versilian Studios, FreePats, Salamander Grand Piano). Sound effects generated procedurally.
+- Narration: Kokoro TTS (Apache 2.0), an offline AI voice.
+
+#history #tunguska #asteroid #space #documentary #siberia #science

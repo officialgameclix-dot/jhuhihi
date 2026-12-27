@@ -1,0 +1,491 @@
+1
+00:00:01,400 --> 00:00:07,610
+At about a quarter past seven on the morning of the thirtieth of June, 1908, a man
+
+2
+00:00:07,660 --> 00:00:12,970
+named Semyon Semyonov was sitting outside the trading post at Vanavara, in central
+
+3
+00:00:13,020 --> 00:00:14,530
+Siberia.
+
+4
+00:00:14,580 --> 00:00:19,472
+Suddenly, the sky to the north seemed to split open, and fire filled it.
+
+5
+00:00:19,522 --> 00:00:25,412
+A blast of heat hit him so hard that he felt as if his shirt was on fire.
+
+6
+00:00:25,462 --> 00:00:30,492
+Then came a thunderous bang, and a shock wave that threw him to the ground.
+
+7
+00:00:30,542 --> 00:00:33,822
+He was about sixty-five kilometres from the explosion.
+
+8
+00:00:33,872 --> 00:00:39,582
+This is the story of the Tunguska event, the largest impact event in recorded
+
+9
+00:00:39,632 --> 00:00:43,391
+history, and the long search for what caused it.
+
+10
+00:00:48,091 --> 00:00:54,221
+The blast happened above the taiga, the vast forest of central Siberia, near a river
+
+11
+00:00:54,271 --> 00:00:57,141
+called the Podkamennaya Tunguska.
+
+12
+00:00:57,191 --> 00:01:02,135
+Then part of the Russian Empire, it was one of the most remote places on Earth.
+
+13
+00:01:02,185 --> 00:01:04,435
+Few people lived there.
+
+14
+00:01:04,485 --> 00:01:09,375
+The local Evenk people herded reindeer, hunted and fished, and lived in small family
+
+15
+00:01:09,425 --> 00:01:13,195
+groups, in conical tents called chums.
+
+16
+00:01:13,245 --> 00:01:17,722
+The nearest Russian village, the trading post of Vanavara, was about sixty-five
+
+17
+00:01:17,772 --> 00:01:19,759
+kilometres to the south.
+
+18
+00:01:19,809 --> 00:01:24,579
+The ground there stays frozen for eight to nine months of the year.
+
+19
+00:01:24,629 --> 00:01:30,355
+Swamps and low wooded hills stretch for hundreds of kilometres in every direction.
+
+20
+00:01:35,055 --> 00:01:41,425
+That morning, witnesses across central Siberia saw a fireball cross a clear sky.
+
+21
+00:01:41,475 --> 00:01:45,725
+They said it was brighter than the Sun, and left a thin white trail.
+
+22
+00:01:45,775 --> 00:01:50,245
+It travelled at least a thousand kilometres, from the south-east towards the
+
+23
+00:01:50,295 --> 00:01:51,245
+north-west.
+
+24
+00:01:51,295 --> 00:01:56,665
+At around fourteen minutes past seven, it exploded above the forest.
+
+25
+00:01:56,715 --> 00:02:01,250
+A column of fire and smoke rose tens of kilometres into the air.
+
+26
+00:02:01,300 --> 00:02:06,910
+The shock wave flattened millions of trees, over more than two thousand one hundred
+
+27
+00:02:06,960 --> 00:02:08,730
+square kilometres.
+
+28
+00:02:08,780 --> 00:02:13,610
+That is an area bigger than Greater London, and almost three times the size of New
+
+29
+00:02:13,660 --> 00:02:14,575
+York City.
+
+30
+00:02:14,625 --> 00:02:20,495
+The fallen trees all pointed away from the centre, in a pattern shaped like a giant
+
+31
+00:02:20,545 --> 00:02:25,114
+butterfly, about seventy kilometres from wingtip to wingtip.
+
+32
+00:02:25,164 --> 00:02:29,034
+But at the very centre, there was something strange.
+
+33
+00:02:29,084 --> 00:02:34,274
+The trees were still standing, stripped of their branches, like telegraph poles.
+
+34
+00:02:34,324 --> 00:02:37,248
+The blast had come from almost directly above them.
+
+35
+00:02:37,298 --> 00:02:43,868
+The heat was felt up to eighty kilometres away, and it started fires in the forest.
+
+36
+00:02:43,918 --> 00:02:47,768
+Windows were shattered up to two hundred kilometres away, and people were knocked
+
+37
+00:02:47,818 --> 00:02:49,056
+off their feet.
+
+38
+00:02:49,106 --> 00:02:55,356
+Seismic stations in Irkutsk, Tashkent and Tiflis, and as far away as Jena, in
+
+39
+00:02:55,406 --> 00:02:58,316
+Germany, recorded the shock.
+
+40
+00:02:58,366 --> 00:03:01,776
+Scientists later put it at close to magnitude five.
+
+41
+00:03:01,826 --> 00:03:07,021
+Air pressure instruments as far away as London and Washington picked up the wave.
+
+42
+00:03:11,721 --> 00:03:14,391
+Then came something eerie.
+
+43
+00:03:14,441 --> 00:03:18,931
+On the evening of the thirtieth of June, and for several nights afterwards, the
+
+44
+00:03:18,981 --> 00:03:23,470
+skies over Europe and western Asia glowed strangely bright.
+
+45
+00:03:23,520 --> 00:03:28,970
+Across an area of about twelve million square kilometres, people found they could
+
+46
+00:03:29,020 --> 00:03:33,170
+read a newspaper outdoors at midnight, without a lamp.
+
+47
+00:03:33,220 --> 00:03:38,250
+Astronomers in Britain had to give up their observations, because the sky was too
+
+48
+00:03:38,300 --> 00:03:39,100
+bright.
+
+49
+00:03:39,150 --> 00:03:43,940
+Newspapers such as The Times reported the glowing skies.
+
+50
+00:03:43,990 --> 00:03:48,760
+But nobody in Europe connected them to an explosion in Siberia.
+
+51
+00:03:48,810 --> 00:03:51,287
+That link would not be made for years.
+
+52
+00:03:55,987 --> 00:04:00,937
+Over the following decades, researchers gathered more than seven hundred eyewitness
+
+53
+00:04:00,987 --> 00:04:02,377
+accounts.
+
+54
+00:04:02,427 --> 00:04:07,385
+Many described a deafening noise, the ground shaking, and a burning wind.
+
+55
+00:04:07,435 --> 00:04:11,505
+Because the area was so empty, few people were close.
+
+56
+00:04:11,555 --> 00:04:14,885
+But at least three people died, all of them Evenks.
+
+57
+00:04:14,935 --> 00:04:19,425
+One man was thrown about forty metres against a tree, and later died of his
+
+58
+00:04:19,475 --> 00:04:20,665
+injuries.
+
+59
+00:04:20,715 --> 00:04:22,229
+Many reindeer were killed.
+
+60
+00:04:22,279 --> 00:04:28,629
+Some Evenks believed the blast was the anger of Ogdy, their god of fire and thunder,
+
+61
+00:04:28,679 --> 00:04:30,569
+come to punish them.
+
+62
+00:04:30,619 --> 00:04:32,983
+Others thought the end of the world had arrived.
+
+63
+00:04:33,033 --> 00:04:36,503
+And for years, no scientist came.
+
+64
+00:04:36,553 --> 00:04:39,543
+Russia was soon swept up in war and revolution.
+
+65
+00:04:39,593 --> 00:04:42,317
+The forest lay flattened, and silent.
+
+66
+00:04:47,017 --> 00:04:54,007
+In 1921, a Soviet mineral scientist named Leonid Kulik led the first scientific
+
+67
+00:04:54,057 --> 00:04:56,647
+expedition to the region.
+
+68
+00:04:56,697 --> 00:05:01,607
+After hearing the local stories, he became convinced that a giant meteorite had
+
+69
+00:05:01,657 --> 00:05:05,640
+fallen there, and that it would be full of valuable iron.
+
+70
+00:05:05,690 --> 00:05:13,200
+In 1927, with Evenk hunters as his guides, Kulik finally reached the centre of the
+
+71
+00:05:13,250 --> 00:05:14,680
+devastation.
+
+72
+00:05:14,730 --> 00:05:17,447
+He expected to find an enormous crater.
+
+73
+00:05:17,497 --> 00:05:19,747
+There was no crater.
+
+74
+00:05:19,797 --> 00:05:24,567
+Instead, he found the burned trees, still standing, and all around them, a sea of
+
+75
+00:05:24,617 --> 00:05:27,105
+fallen trunks, pointing outwards.
+
+76
+00:05:27,155 --> 00:05:30,065
+Kulik went back again and again.
+
+77
+00:05:30,115 --> 00:05:35,045
+He found boggy holes that he hoped were small craters, and drained one of them.
+
+78
+00:05:35,095 --> 00:05:37,625
+At the bottom was an old tree stump.
+
+79
+00:05:37,675 --> 00:05:40,306
+It had been there long before 1908.
+
+80
+00:05:40,356 --> 00:05:47,026
+In 1938, he organised an aerial survey, with fifteen hundred photographs of the
+
+81
+00:05:47,076 --> 00:05:48,506
+central area.
+
+82
+00:05:48,556 --> 00:05:55,026
+Decades later, in 1975, the original negatives were deliberately burned, because the
+
+83
+00:05:55,076 --> 00:05:57,566
+old film was a fire hazard.
+
+84
+00:05:57,616 --> 00:05:58,987
+Prints survive.
+
+85
+00:06:03,687 --> 00:06:08,037
+Today, most scientists agree on the basic answer.
+
+86
+00:06:08,087 --> 00:06:13,217
+An object from space, perhaps fifty to sixty metres across, entered the atmosphere
+
+87
+00:06:13,267 --> 00:06:18,899
+at tremendous speed, and exploded about five to ten kilometres above the ground.
+
+88
+00:06:18,949 --> 00:06:25,159
+The explosion is often estimated at ten to fifteen megatons, around a thousand times
+
+89
+00:06:25,209 --> 00:06:28,419
+the bomb that destroyed Hiroshima.
+
+90
+00:06:28,469 --> 00:06:31,446
+Enough to destroy an entire major city.
+
+91
+00:06:31,496 --> 00:06:36,886
+Because it blew apart in the air, it left no crater, and no fragment has ever been
+
+92
+00:06:36,936 --> 00:06:38,966
+formally identified.
+
+93
+00:06:39,016 --> 00:06:48,673
+But expeditions found tiny spheres of melted rock and metal in the soil and in tree
+
+94
+00:06:48,673 --> 00:06:49,136
+Was it a rocky asteroid, or an icy comet?
+
+95
+00:06:49,136 --> 00:06:48,623
+resin, rich in nickel, a sign of material from space.
+
+96
+00:06:52,553 --> 00:06:54,183
+That is still debated.
+
+97
+00:06:54,233 --> 00:06:59,303
+Some researchers suggest that a nearby lake, Lake Cheko, could be a crater left by a
+
+98
+00:06:59,353 --> 00:07:00,783
+fragment.
+
+99
+00:07:00,833 --> 00:07:01,856
+Others disagree.
+
+100
+00:07:01,906 --> 00:07:06,576
+In 2013, the world got a smaller reminder.
+
+101
+00:07:06,626 --> 00:07:12,396
+A meteor about twenty metres across exploded over the Russian city of Chelyabinsk.
+
+102
+00:07:12,446 --> 00:07:17,376
+Its shock wave blew out windows and injured around fifteen hundred people, and it
+
+103
+00:07:17,426 --> 00:07:20,920
+helped scientists understand Tunguska better.
+
+104
+00:07:25,620 --> 00:07:28,950
+Tunguska has also attracted myths.
+
+105
+00:07:29,000 --> 00:07:32,790
+You will often read that eighty million trees were flattened.
+
+106
+00:07:32,840 --> 00:07:36,890
+Researchers have traced that number to an inflated early estimate.
+
+107
+00:07:36,940 --> 00:07:39,996
+The real damage was several times smaller.
+
+108
+00:07:40,046 --> 00:07:45,956
+There is also a popular legend that Nikola Tesla caused the blast, by testing a
+
+109
+00:07:46,006 --> 00:07:48,876
+death ray from his tower in New York.
+
+110
+00:07:48,926 --> 00:07:54,656
+That story first appeared in a fictionalised biography in 1994.
+
+111
+00:07:54,706 --> 00:07:57,837
+Tesla's tower was never even finished.
+
+112
+00:08:02,537 --> 00:08:08,687
+Tunguska is now the benchmark for one of the planet's quiet risks, a large rock from
+
+113
+00:08:08,737 --> 00:08:09,867
+space.
+
+114
+00:08:09,917 --> 00:08:14,017
+If it had exploded over a city, the death toll could have been enormous.
+
+115
+00:08:14,067 --> 00:08:19,517
+Today, the thirtieth of June is marked as International Asteroid Day, to raise
+
+116
+00:08:19,567 --> 00:08:21,757
+awareness of the danger.
+
+117
+00:08:21,807 --> 00:08:28,117
+And in 2022, NASA crashed a spacecraft into a small asteroid, and successfully
+
+118
+00:08:28,167 --> 00:08:29,865
+changed its orbit.
+
+119
+00:08:29,915 --> 00:08:35,445
+More than a century later, the forest at Tunguska has grown back, and the site is
+
+120
+00:08:35,495 --> 00:08:37,865
+protected as a nature reserve.
+
+121
+00:08:37,915 --> 00:08:42,545
+But space is full of objects like the one that exploded that morning.
+
+122
+00:08:42,595 --> 00:08:47,365
+The question is not if another will hit the Earth, but when, and whether we will see
+
+123
+00:08:47,415 --> 00:08:48,518
+it coming.
