@@ -1,0 +1,31 @@
+Krakatoa: The Loudest Sound in History (1883)
+
+On 27 August 1883, the volcanic island of Krakatoa, in the Sunda Strait between Java and Sumatra, blew itself apart. The sound was heard 4,800 km away, its air wave circled the globe three and a half times, and its tsunamis killed tens of thousands of people.
+From the first eruptions in May 1883 to the 10:02 a.m. explosion, the tsunamis, the red sunsets around the world, and Anak Krakatau, the 'Child of Krakatoa', which collapsed into the sea in 2018.
+Some points are still debated by scientists (why people near the volcano barely heard the biggest blasts, and whether Munch's The Scream shows a Krakatoa sunset); the video says so where they come up.
+
+Chapters
+0:00 Intro: The Loudest Sound
+0:43 An Island Wakes
+2:42 The Last Night
+3:27 2 Minutes Past 10
+5:34 The Waves
+7:00 Around the World
+8:51 The Child of Krakatoa
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Sources
+- Wikipedia, "1883 eruption of Krakatoa" and the works it cites (Verbeek 1884/85; Simkin & Fiske, Krakatau 1883, Smithsonian 1983; Winchester, Krakatoa 2003): https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa
+- Wikipedia, "Anak Krakatoa" and "2018 Sunda Strait tsunami": https://en.wikipedia.org/wiki/2018_Sunda_Strait_tsunami
+
+Visuals
+- Original 2D animation in a woodblock / cut-paper style, drawn in code for this video. People are generic stylised figures, not portraits of real people. Maps: Natural Earth (public domain); some routes and extents are illustrative, as labelled on screen.
+- Fonts: Zen Antique, Shippori Mincho (SIL Open Font License / Apache 2.0).
+
+Music and sound
+- Original score from CC0 and public-domain sample libraries (VSCO 2 Community Edition, VCSL by Versilian Studios, FreePats, Salamander Grand Piano). Sound effects generated procedurally.
+- Narration: Kokoro TTS (Apache 2.0), an offline AI voice.
+
+#history #krakatoa #volcano #documentary #tsunami #indonesia #loudestsound
