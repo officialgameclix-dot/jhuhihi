@@ -1,0 +1,30 @@
+Tulip Mania: The Bubble That Wasn't? (1637)
+
+In February 1637, a single tulip bulb in the Dutch Republic could sell for more than ten times a craftsman's yearly pay. Then the market collapsed. For almost 200 years this has been told as the first great financial bubble.
+Where tulips came from, the virus behind the most prized 'broken' tulips, the 'wind trade' in tavern contracts, the crash in Haarlem, Charles Mackay's famous (and doubtful) stories, and what historians found in the archives.
+Prices from the 1630s are patchy and often come from satirical pamphlets; economists still debate whether it was a true bubble. Chart shapes in the video are illustrative.
+
+Chapters
+0:00 Intro: The Bubble
+0:34 A Flower from the East
+1:56 Broken Tulips
+3:08 The Wind Trade
+4:15 The Crash
+5:18 Was It Really a Mania?
+7:05 The Legend Lives On
+
+Voice tools: https://try.elevenlabs.io/nap1xp0lchmo
+Instagram: @teaseminds.explains | @rebuildwithakash
+
+Sources
+- Wikipedia, "Tulip mania" and the works it cites (A. Goldgar, Tulipmania, 2007; P. Garber, Famous First Bubbles, 2000; E. Thompson, "The tulipmania: Fact or artifact?", Public Choice 2007; C. Mackay, Extraordinary Popular Delusions, 1841): https://en.wikipedia.org/wiki/Tulip_mania
+
+Visuals
+- Original 2D animation in a Swiss / Bauhaus motion-graphics style, drawn in code for this video. People are generic stylised figures, not portraits of real people. Maps: Natural Earth (public domain); some routes and extents are illustrative, as labelled on screen.
+- Fonts: Archivo (SIL Open Font License / Apache 2.0).
+
+Music and sound
+- Original score from CC0 and public-domain sample libraries (VSCO 2 Community Edition, VCSL by Versilian Studios, FreePats, Salamander Grand Piano). Sound effects generated procedurally.
+- Narration: Kokoro TTS (Apache 2.0), an offline AI voice.
+
+#history #tulipmania #economics #bubble #documentary #dutchgoldenage #finance
