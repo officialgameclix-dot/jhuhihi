@@ -57,7 +57,8 @@ for e in T['episodes']:
     wav=f"{R}/out/{e['id']}.raw.wav";raw=(np.clip(X*.8,-1,1).T).astype(np.float32).tobytes()
     subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',wav],input=raw,check=True)
     j=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','loudnorm=I=-14:TP=-1.2:LRA=12:print_format=json','-f','null','-'],capture_output=True,text=True).stderr;m=json.loads(j[j.rindex('{'):])
-    subprocess.run(['ffmpeg','-y','-v','error','-i',wav,'-af',f"loudnorm=I=-14:TP=-1.2:LRA=12:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}",'-ar','48000','-c:a','aac','-b:a','256k',f"{R}/out/{e['id']}.m4a"],check=True);os.remove(wav);print(e['id'],m['input_i'],m['input_tp'],m['input_lra'])
+    # loudness by plain gain, then an oversampled limiter: dynamics (and the silences) stay as mixed
+    G=-14-float(m['input_i']);subprocess.run(['ffmpeg','-y','-v','error','-i',wav,'-af',f"volume={G+.7}dB,aresample=192000,alimiter=limit=0.80:attack=4:release=90:level=false,aresample=48000",'-ar','48000','-c:a','aac','-b:a','256k',f"{R}/out/{e['id']}.m4a"],check=True);os.remove(wav);print(e['id'],m['input_i'],m['input_tp'],m['input_lra'])
     fr=int(e['dur']*24);lv=[float(np.sqrt((V[:,int(q/24*SR):int((q+1)/24*SR)]**2).mean())) for q in range(fr)];mx=np.percentile(lv,97);env[e['id']]=[round(min(1,v/mx),3) for v in lv]
     open(f"{R}/out/{e['id']}.srt",'w').write('\n'.join(f"{i+1}\n{stamp(a)} --> {stamp(b)}\n{x}\n" for i,(a,b,x) in enumerate(srt)))
 p=R+'/src/levels.json';old=json.load(open(p)) if os.path.exists(p) else {};old.update(env);json.dump(old,open(p,'w'))

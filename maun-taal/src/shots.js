@@ -3,7 +3,7 @@ import * as THREE from 'three';import {groundH,vnoise,fbm,rng} from './world.js'
 const TL=await(await fetch('timeline.json')).json(),LV=await(await fetch('src/levels.json')).json();
 const L3=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));const key=(t,ks)=>{if(t<=ks[0][0])return ks[0][1];for(let i=0;i<ks.length-1;i++)if(t<ks[i+1][0])return L3(ks[i][1],ks[i+1][1],ease((t-ks[i][0])/(ks[i+1][0]-ks[i][0])));return ks.at(-1)[1]};
 const NIGHT={moonDir:[-.84,.44,-.10],moon:3.2,hemi:.85,hor:[.030,.048,.072],top:[.006,.011,.024],fogC:[.024,.038,.056],aer:.0007,dens:.018,exp:1.45,sat:.74};
-const DUSK={moonDir:[-.62,.20,-.70],moonC:[1,.62,.42],moon:1.3,top:[.030,.050,.105],hor:[.20,.15,.16],glow:[1.5,.58,.20],gd:[.25,.10,-1],sky:[.42,.46,.60],gnd:[.06,.055,.05],hemi:1.6,stars:.15,clouds:.85,amb:.035,fogC:[.075,.066,.080],dens:.016,aer:.00055,vm:.6,exp:1.25,sat:.95};
+const DUSK={moonDir:[-.62,.20,-.70],moonC:[1,.62,.42],moon:1.3,top:[.030,.050,.105],hor:[.20,.15,.16],glow:[1.5,.58,.20],gd:[.25,.10,-1],sky:[.42,.46,.60],gnd:[.06,.055,.05],hemi:1.6,stars:.15,clouds:.85,amb:.035,fogC:[.075,.066,.080],dens:.016,aer:.00055,vm:.6,exp:1.75,sat:1.0};
 const DAWN={moonDir:[.55,.30,-.62],moonC:[.95,.74,.58],moon:1.3,top:[.085,.12,.17],hor:[.34,.33,.34],glow:[.30,.17,.09],sky:[.55,.62,.74],gnd:[.10,.10,.09],hemi:1.5,stars:0,clouds:.95,fogC:[.25,.255,.27],dens:.022,hf:.5,aer:.0008,vm:.5,amb:.05,exp:2.1,sat:.9,env:.9};
 const S0=[0,32.05];const H=(x,z)=>groundH(x,z);
 const devAt=(W,x,z,ry,o={})=>{W.dev.visible=true;W.dev.position.set(x,H(x,z)+(o.y||0),z);W.dev.rotation.y=ry};
