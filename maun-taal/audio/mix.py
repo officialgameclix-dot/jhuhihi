@@ -35,6 +35,13 @@ def treat(name,a,b,mode):
         s=load('saruli');q=s[int(.1*SR):int(2.6*SR)] if a<48 else s[int(3.4*SR):int(5.85*SR)];q=fade(q,.02,.1);q=q/rms(q)*10**(-23/20)
         n=max(len(x),len(q));z=np.zeros(n);z[:len(x)]+=x;d=wet(z,TWIST,.22);k=min(n,len(q));Q=np.zeros(n);Q[:k]=q[:k];w=wet(Q,TWIST,.7,.75);d[0]+=w[0]*.8;d[1]+=w[1]*1.05;return d
     x=hp(x,70);x=x+.18*lp(x,190);return wet(x,ROOM,.10)
+from scipy.ndimage import maximum_filter1d,uniform_filter1d
+def vocal(V):
+    # voice bus: a little less mud, more presence (what a phone speaker can play), then gentle levelling so soft words are not lost
+    P=np.stack([c-.35*bp(c,180,340)+.55*bp(c,1800,5200) for c in V]);q=480;e=np.sqrt(uniform_filter1d((P**2).max(0),q*6)[::q]+1e-10)
+    e=uniform_filter1d(maximum_filter1d(e,5),7);g=np.minimum(4.0,(np.maximum(e,.012)/.10)**-.5);g=np.where(e<.012,np.minimum(g,1.6),g)
+    return P*np.interp(np.arange(V.shape[1]),np.arange(len(g))*q,g)
+BED,UNDER=10**(-2.5/20),10**(-13/20)  # effects level alone, and how far they step back while someone speaks
 os.makedirs(R+'/out',exist_ok=True);env={}
 def stamp(t):return '%02d:%02d:%02d,%03d'%(t//3600,t%3600//60,t%60,round(t%1*1000)%1000)
 for e in T['episodes']:
@@ -52,8 +59,10 @@ for e in T['episodes']:
     tt=np.arange(N)/SR;h=np.ones(N)
     for a,b,k in e['hush']:
         w=.18;h=np.minimum(h,1-(1-k)*np.clip((tt-a)/w,0,1)*np.clip((b-tt)/w,0,1) if b<e['dur']-.01 else 1-(1-k)*np.clip((tt-a)/.4,0,1))
-    sp=np.abs(V).max(0);k=int(.12*SR);sp=np.convolve(sp[::64],np.ones(k//64)/(k//64),'same').repeat(64)[:N];sp=np.pad(sp,(0,N-len(sp)));duck=1-.45*np.clip(sp/.08,0,1)
-    B*=h*duck;X=V+B*1.0;X=np.stack([hp(c,28) for c in X]);f=int(.35*SR);X[:,-f:]*=np.linspace(1,0,f)
+    sp=uniform_filter1d(np.abs(V).max(0),2400)[::480];talk=np.clip(sp/.03,0,1);talk=uniform_filter1d(maximum_filter1d(talk,45),23)
+    duck=UNDER**np.interp(np.arange(N),np.arange(len(talk))*480,talk);VV=vocal(V)
+    B*=h*duck*BED;X=VV+B
+    act=np.interp(np.arange(N),np.arange(len(sp))*480,sp)>.03;lev=lambda Z:10*np.log10((bp(Z.mean(0),300,4000)[act]**2).mean());print(e['id'],'voice over effects, 300-4000 Hz: %.1f dB'%(lev(VV)-lev(B)));X=np.stack([hp(c,28) for c in X]);f=int(.35*SR);X[:,-f:]*=np.linspace(1,0,f)
     wav=f"{R}/out/{e['id']}.raw.wav";raw=(np.clip(X*.8,-1,1).T).astype(np.float32).tobytes()
     subprocess.run(['ffmpeg','-y','-v','error','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_f32le',wav],input=raw,check=True)
     j=subprocess.run(['ffmpeg','-hide_banner','-i',wav,'-af','loudnorm=I=-14:TP=-1.2:LRA=12:print_format=json','-f','null','-'],capture_output=True,text=True).stderr;m=json.loads(j[j.rindex('{'):])
