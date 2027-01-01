@@ -28,6 +28,8 @@ const S={
  plaster:`float n=fbm(u,6.,7);vec2 cu=u+.05*fbm(u,8.,5);vec3 cv=vor(cu,9.,1.);float c=cv.y-cv.x;float m=smoothstep(.45,.62,fbm(u+.27,4.,5));float cr=mix(1.,smoothstep(.0,.018,c),m);float g=fbm(u,70.,4);h=.6*n+.12*cr+.16*g;col=mix(vec3(.20,.065,.032),vec3(.33,.125,.062),n);col*=mix(.6,1.,cr);col=mix(col,vec3(.40,.31,.22),.55*smoothstep(.60,.66,fbm(u+.61,5.,7)));col=mix(col,vec3(.10,.06,.04),.75*smoothstep(.52,.74,fbm(u+.13,3.,6)));col*=.8+.4*g;ro=.92;`,
  cloth:`vec2 p=u*96.;float a=abs(sin(p.x*3.14159)),b=abs(sin(p.y*3.14159));float ck=step(.5,fract((floor(p.x)+floor(p.y))*.5));h=mix(a,b,ck)*.7+.5*fbm(u,40.,4);col=vec3(.5+.5*h)*(.75+.5*fbm(u,6.,5));ro=.95;`,
  slate:`float n=ridge(u*vec2(1.,1.),3.,7);float g=fbm(u,30.,5);h=.5*n+.5*g;col=mix(vec3(.055,.058,.062),vec3(.19,.19,.19),h);col=mix(col,vec3(.075,.085,.035),.7*smoothstep(.54,.66,fbm(u+.6,6.,6)));col=mix(col,vec3(.27,.26,.21),.35*smoothstep(.6,.68,fbm(u+.1,12.,5)));ro=.62+.25*g;`,
+ mud:`float n=fbm(u,5.,6);float f=fbm(u,22.,5);vec3 v=vor(u,13.,1.);float pr=smoothstep(.30,.12,v.x)*step(.62,v.z);h=.5*n+.3*f-.3*pr+.25;col=mix(vec3(.030,.022,.015),vec3(.088,.066,.045),n*.6+f*.4);col=mix(col,vec3(.12,.10,.075),.5*smoothstep(.55,.7,fbm(u+.2,3.,6)));float pool=smoothstep(.46,.30,n+.25*f-.1*pr);ro=mix(.62,.14,pool);`,
+ concrete:`float n=fbm(u,5.,7);float g=fbm(u,60.,4);vec2 cu=u+.04*fbm(u,10.,5);vec3 a=vor(cu,4.,1.),b=vor(cu+.3,11.,1.);float c1=smoothstep(.0,.016,a.y-a.x),c2=mix(1.,smoothstep(.0,.03,b.y-b.x),smoothstep(.5,.6,fbm(u+.5,3.,5)));float cr=c1*c2;float pit=smoothstep(.22,.10,vor(u,46.,1.).x);h=.45*n+.2*g+.35*cr-.15*pit;col=mix(vec3(.20,.195,.18),vec3(.36,.345,.315),n*.7+g*.3);col*=mix(.28,1.,cr)*(1.-.4*pit);col=mix(col,vec3(.085,.085,.06),.8*smoothstep(.5,.72,fbm(u+.8,vec2(4.).x,6)));col=mix(col,vec3(.24,.12,.055),.55*smoothstep(.64,.72,fbm(u+.15,7.,5)));ro=.9-.1*g;`,
  snow:`float n=fbm(u,6.,7);h=n;col=vec3(.72,.76,.82)*(.88+.12*n);ro=.7;`,
 };
 export function bakeTextures(renderer,size=1024){
@@ -41,21 +43,21 @@ export function bakeTextures(renderer,size=1024){
  renderer.setRenderTarget(prev);return out}
 
 // Shared PBR surface: triplanar or UV sampled, optional moss on up-facing faces, wetness, subsurface transmission and lit "windows".
-export const G={time:{value:0},wind:{value:1},wet:{value:.35}};
+export const G={omen:{value:new THREE.Vector4(0,0,0,0)},omenR:{value:14},time:{value:0},wind:{value:1},wet:{value:.35}};
 export function surface(tex,{scale=1,tri=true,moss=null,mossAmt=.0,tint=[1,1,1],nrm=1,sss=null,metal=0,rough=1,side=THREE.FrontSide,vc=false,map=null,cut=0,sway=0,uvn=true}={}){
  const m=new THREE.MeshStandardMaterial({color:0xffffff,metalness:metal,roughness:1,side,vertexColors:vc,envMapIntensity:1});
  if(map){m.map=map;m.alphaTest=cut}
- m.customProgramCacheKey=()=>JSON.stringify([scale,tri,!!moss,mossAmt,tint,nrm,sss,rough,!!tex,sway,uvn]);
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uA:{value:tex?.a},uN:{value:tex?.n},uMA:{value:moss?.a},uMN:{value:moss?.n},uTime:G.time,uWind:G.wind,uWet:G.wet});
+ m.customProgramCacheKey=()=>JSON.stringify([scale,tri,!!moss,mossAmt,tint,nrm,sss,rough,!!tex,sway,uvn,metal>0]);
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uA:{value:tex?.a},uN:{value:tex?.n},uMA:{value:moss?.a},uMN:{value:moss?.n},uTime:G.time,uWind:G.wind,uWet:G.wet,uOm:G.omen,uOmR:G.omenR});
   s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-   varying vec3 vWP;varying vec3 vWN;varying vec2 vTU;varying float vRnd;uniform float uTime,uWind;`)
+   varying vec3 vWP;varying vec3 vWN;varying vec2 vTU;varying float vRnd;uniform float uTime,uWind,uOmR;uniform vec4 uOm;`)
   .replace('#include <begin_vertex>',`#include <begin_vertex>
    vTU=uv;vRnd=0.;mat4 mI=modelMatrix;
    #ifdef USE_INSTANCING
     mI=modelMatrix*instanceMatrix;vRnd=fract(dot(instanceMatrix[3].xyz,vec3(12.98,7.23,37.71)));
    #endif
    vec3 wp0=(mI*vec4(transformed,1.)).xyz;
-   ${sway?`{float k=${sway.toFixed(4)}*uWind*pow(max(position.y,0.),1.5);float g=sin(uTime*.9+wp0.x*.13+wp0.z*.11)+.5*sin(uTime*2.3+wp0.x*.7+wp0.z*.9+vRnd*6.);transformed.x+=k*g;transformed.z+=k*.6*sin(uTime*1.3+wp0.x*.5+vRnd*9.);}`:''}
+   ${sway?`{float k=${sway.toFixed(4)}*uWind*pow(max(position.y,0.),1.5)*(1.-.97*uOm.w*smoothstep(uOmR,uOmR*.4,distance(wp0,uOm.xyz)));float g=sin(uTime*.9+wp0.x*.13+wp0.z*.11)+.5*sin(uTime*2.3+wp0.x*.7+wp0.z*.9+vRnd*6.);transformed.x+=k*g;transformed.z+=k*.6*sin(uTime*1.3+wp0.x*.5+vRnd*9.);}`:''}
    vWP=(mI*vec4(transformed,1.)).xyz;vWN=normalize(mat3(mI)*objectNormal);`);
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
    varying vec3 vWP;varying vec3 vWN;varying vec2 vTU;varying float vRnd;uniform sampler2D uA,uN,uMA,uMN;uniform float uWet;
@@ -66,6 +68,7 @@ export function surface(tex,{scale=1,tri=true,moss=null,mossAmt=.0,tint=[1,1,1],
   .replace('#include <map_fragment>',`${map?'#include <map_fragment>':''}
    {vec3 gn=normalize(vWN)*(gl_FrontFacing?1.:-1.);sfN=gn;
    ${tex?(tri?`vec3 d;triS(uA,uN,vWP*${scale.toFixed(4)},gn,tA,tN,d);sfN=normalize(gn+d*${nrm.toFixed(2)});`:`tA=texture2D(uA,vTU*${scale.toFixed(4)});tN=texture2D(uN,vTU*${scale.toFixed(4)});vec3 dp1=dFdx(vWP),dp2=dFdy(vWP);vec2 du1=dFdx(vTU),du2=dFdy(vTU);vec3 T=normalize(dp1*du2.y-dp2*du1.y+1e-9),B=normalize(dp2*du1.x-dp1*du2.x+1e-9);vec2 q=(tN.xy*2.-1.)*${nrm.toFixed(2)};sfN=normalize(gn+T*q.x+B*q.y);`)+`diffuseColor.rgb*=tA.rgb*tA.rgb*vec3(${tint.map(x=>x.toFixed(3))});sfR*=tN.b;`:`diffuseColor.rgb*=vec3(${tint.map(x=>x.toFixed(3))});`}
+   ${tex&&tri&&!metal&&scale<2?`{float mv=texture2D(uA,(vWP.xz+vWP.y*.7)*${(scale*.137).toFixed(4)}+.37).a;diffuseColor.rgb*=.62+.76*mv;sfR*=.9+.2*mv;}`:''}
    diffuseColor.rgb*=.82+.36*vRnd;
    ${moss?`{vec4 mA,mN;vec3 md;triS(uMA,uMN,vWP*.55,gn,mA,mN,md);float k=smoothstep(.35,.95,sfN.y*.75+mA.a*.55+${(mossAmt-.5).toFixed(3)});diffuseColor.rgb=mix(diffuseColor.rgb,mA.rgb*mA.rgb,k);sfN=normalize(mix(sfN,normalize(gn+md),k));sfR=mix(sfR,.95,k);}`:''}
    }`)

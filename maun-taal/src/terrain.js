@@ -27,10 +27,10 @@ function field(size,n,f,er){const H=new Float32Array(n*n);for(let j=0;j<n;j++)fo
  const D=new Float32Array(n*n*4),s=size/(n-1);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const o=j*n+i,l=H[j*n+Math.max(0,i-1)],r=H[j*n+Math.min(n-1,i+1)],u=H[Math.max(0,j-1)*n+i],d=H[Math.min(n-1,j+1)*n+i];const nx=(l-r)/(2*s),nz=(u-d)/(2*s),L=Math.hypot(nx,1,nz);D[o*4]=H[o];D[o*4+1]=nx/L;D[o*4+2]=nz/L;D[o*4+3]=1}
  const t=new THREE.DataTexture(D,n,n,THREE.RGBAFormat,THREE.FloatType);t.minFilter=t.magFilter=THREE.LinearFilter;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.needsUpdate=true;return t}
 function mat(T,tex,size,far,G){const m=new THREE.MeshStandardMaterial({roughness:1,metalness:0,displacementMap:T,displacementScale:1});m.customProgramCacheKey=()=>'terr'+far;
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uH:{value:T},rA:{value:tex.rock.a},rN:{value:tex.rock.n},mA:{value:tex.moss.a},mN:{value:tex.moss.n},sA:{value:tex.soil.a},sN:{value:tex.soil.n},uWet:G.wet});
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uH:{value:T},rA:{value:tex.rock.a},rN:{value:tex.rock.n},mA:{value:tex.moss.a},mN:{value:tex.moss.n},sA:{value:tex.soil.a},sN:{value:tex.soil.n},uA2:{value:tex.mud.a},uN2:{value:tex.mud.n},uWet:G.wet});
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;varying vec2 vHU;').replace('#include <displacementmap_vertex>','vHU=uv;transformed.y+=texture2D(displacementMap,uv).x;vWP=(modelMatrix*vec4(transformed,1.)).xyz;').replace('#include <beginnormal_vertex>','vec4 hN=texture2D(displacementMap,uv);vec3 objectNormal=normalize(vec3(hN.y,sqrt(max(.01,1.-hN.y*hN.y-hN.z*hN.z)),hN.z));');
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-   varying vec3 vWP;varying vec2 vHU;uniform sampler2D uH,rA,rN,mA,mN,sA,sN;uniform float uWet;vec3 sfN;float sfR;
+   varying vec3 vWP;varying vec2 vHU;uniform sampler2D uH,rA,rN,mA,mN,sA,sN,uA2,uN2;uniform float uWet;vec3 sfN;float sfR;
    float hh(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hh(i),hh(i+vec2(1,0)),f.x),mix(hh(i+vec2(0,1)),hh(i+vec2(1,1)),f.x),f.y);}
    vec3 dN(sampler2D N,vec2 p){vec2 q=texture2D(N,p).xy*2.-1.;return vec3(q.x,0.,q.y);}`)
   .replace('#include <map_fragment>',`{vec4 H=texture2D(uH,vHU);vec3 g=normalize(vec3(H.y,sqrt(max(.01,1.-H.y*H.y-H.z*H.z)),H.z));vec2 p=vWP.xz;float slope=1.-g.y;
@@ -41,6 +41,7 @@ function mat(T,tex,size,far,G){const m=new THREE.MeshStandardMaterial({roughness
    :`float n1=vn(p*.22),n2=vn(p*.9+7.);vec4 S=texture2D(sA,p*.31),S2=texture2D(sA,p*.083+.3),M=texture2D(mA,p*.36);vec3 w=pow(abs(g),vec3(4.));w/=w.x+w.y+w.z;vec4 R=texture2D(rA,vWP.zy*.2)*w.x+texture2D(rA,p*.2)*w.y+texture2D(rA,vWP.xy*.2)*w.z;
     vec3 so=S.rgb*S.rgb*(.6+.8*S2.a);float mk=smoothstep(.38,.62,n1*.55+n2*.25+M.a*.35-.08);float rk=smoothstep(.2,.38,slope+.16*(R.a-.5));
     vec3 c=mix(so,M.rgb*M.rgb,mk);vec3 N=mix(dN(sN,p*.31),dN(mN,p*.36),mk)*.9;c=mix(c,R.rgb*R.rgb*.5*(.5+n1),rk*.9);N=mix(N,dN(rN,p*.2)*1.1,rk);sfR=mix(mix(.95,.97,mk),.85,rk);
+    float mu=smoothstep(1.15,.25,vWP.y+.9*(n1-.5)+.3*(S.a-.5))*(1.-rk)*(1.-.55*mk);{vec4 Mu=texture2D(uA2,p*.27),Mn=texture2D(uN2,p*.27);c=mix(c,Mu.rgb*Mu.rgb*(.7+.6*n2),mu);N=mix(N,dN(uN2,p*.27)*1.2,mu);sfR=mix(sfR,Mn.b,mu);}
     float wl=smoothstep(.55,.0,vWP.y+.18*(S.a-.5));c*=mix(1.,.36,wl);sfR=mix(sfR,.32,wl*.85);diffuseColor.rgb=c;sfN=normalize(g+N);`}
    }`).replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(sfR*(1.-.3*uWet*(1.-sfR*.5)),.12,1.);').replace('#include <normal_fragment_begin>','float faceDirection=1.;vec3 normal=normalize((viewMatrix*vec4(sfN,0.)).xyz);vec3 nonPerturbedNormal=normal;').replace('#include <normal_fragment_maps>','');
  };return m}
