@@ -252,6 +252,7 @@ export default (L, TL) => {
     return (lt, t) => list.forEach(d => { const k = clamp((lt - 1.0) / 1.2); d.position.copy(d.userData.p).addScaledVector(d.userData.v, k * 4); d.rotation.set(t, t * 1.3, 0); d.visible = k < .99; }); };
 
   P.ball = (root, o) => { const b = mesh(S(o.r || .4, 24, 18), clay(o.color || '#ff9f1c'), root);
+    if (o.still) { [0, 1].forEach(i => { const sm = mesh(new THREE.TorusGeometry((o.r || .4) * 1.01, .025, 6, 32), clay('#e63946'), b); sm.rotation.y = i * Math.PI / 2; }); return (lt, t) => { b.rotation.z = -t * (o.rs || 2); }; }
     const A = V3(o.from || [0, 1, 8]), B = V3(o.to || [0, 0, 1]); return (lt, t) => { const k = clamp(lt * (o.speed || .7) % 1.2); b.position.copy(A).lerp(B, Math.min(k, 1)); b.rotation.x = t * 5; }; };
 
   P.phone = (root) => { const g = group(root); mesh(new THREE.BoxGeometry(.9, 1.7, .12), clay('#22252b', { rough: .4 }), g); const sc = mesh(new THREE.BoxGeometry(.8, 1.5, .02), clay('#7fe7ff', { emissive: '#3fd0ff', ei: .9, unique: true }), g, [0, 0, .07]);
@@ -463,6 +464,51 @@ export default (L, TL) => {
     for (let i = 0; i < 4; i++) mesh(new THREE.CylinderGeometry(.1, .1, .6, 8), m, g, [i < 2 ? .5 : -.5, .3, i % 2 ? .22 : -.22]);
     const tail = mesh(new THREE.CylinderGeometry(.06, .04, .6, 8), m, g, [-.85, 1.15, 0]); tail.rotation.z = .8;
     return (lt, t) => { tail.rotation.x = Math.sin(t * 14) * .5; }; };
+
+
+  // ---- batch 4 props ----
+  P.coaster = (root, o) => { const g = group(root); const pts = []; for (let i = 0; i <= 60; i++) { const x = -5 + i / 6; pts.push(new THREE.Vector3(x, 1.2 + Math.cos(i / 60 * Math.PI * 2.2) * 1.5 + (i > 20 && i < 40 ? Math.sin((i - 20) / 20 * Math.PI) * -0.0 : 0), 0)); }
+    const curve = new THREE.CatmullRomCurve3(pts); mesh(new THREE.TubeGeometry(curve, 120, .1, 8), clay('#e63946'), g, [0, 0, .35]); mesh(new THREE.TubeGeometry(curve, 120, .1, 8), clay('#e63946'), g, [0, 0, -.35]);
+    for (let i = 0; i < 14; i++) { const p = curve.getPoint(i / 13); mesh(new THREE.CylinderGeometry(.07, .07, p.y, 6), clay('#8d99ae'), g, [p.x, p.y / 2, 0]); }
+    const cart = group(g); mesh(new THREE.BoxGeometry(.9, .45, .8), clay('#ffd166'), cart, [0, .3, 0]); const rider = L.blob(cart, { mouth: 'open' }); rider.g.scale.setScalar(.28); rider.g.position.y = .35;
+    return (lt, t) => { const k = ((lt * (o.speed || .12)) % 1); const p = curve.getPoint(k), tg = curve.getTangent(k); cart.position.copy(p); cart.rotation.z = Math.atan2(tg.y, tg.x); rider.blink(t, 2); }; };
+
+  P.slinky = (root, o) => { const g = group(root); const m = glossy(o.color || '#b8c2cc', { metal: .5 }); const rings = [];
+    for (let i = 0; i < 26; i++) { const r = mesh(new THREE.TorusGeometry(.45, .05, 8, 24), m, g); r.rotation.x = Math.PI / 2; rings.push(r); }
+    const hand = group(g, [0, 3.55, 0]); mesh(S(.3, 16, 12), clay('#f1c27d'), hand, [0, 0, 0], [1.3, .7, 1]);
+    const hang = f => 3.4 - 2.6 * (f * f * .6 + f * .4);
+    return (lt, t) => { let p = -1; if (o.drop) { const per = 3.6, q = lt - (o.at || 1); p = q < 0 ? -1 : (q % per) - 1.1; }
+      const tc = .55, yb = hang(1), top = p < 0 ? 3.4 : 3.4 - (3.4 - yb) * Math.min(1, (p / tc) ** 1.6);
+      const fall = p > tc ? Math.min(yb - .1, 4.9 * (p - tc) ** 2) : 0;
+      rings.forEach((r, i) => { const f = i / 25; let y = hang(f); if (p >= 0) { const st = top - f * .11; if (st < y) y = y; else y = st; if (p >= tc) y = yb + (25 - i) * .11 - fall - (1 - f) * 0; y = Math.max(y, hang(f)) ; if (p >= tc) y = yb + (25 - i) * .045 - fall; } r.position.y = y; });
+      hand.visible = p < 0; }; };
+
+  P.tower = (root, o) => { const g = group(root); const sway = group(g); const m = clay(o.color || '#7fb3d5');
+    for (let i = 0; i < 8; i++) { mesh(new THREE.BoxGeometry(1.6 - i * .05, .8, 1.6 - i * .05), m, sway, [0, .4 + i * .8, 0]); mesh(new THREE.BoxGeometry(1.62 - i * .05, .12, 1.62 - i * .05), clay('#dfe8ef'), sway, [0, .8 + i * .8, 0]); }
+    mesh(new THREE.ConeGeometry(.2, 1, 8), clay('#dfe8ef'), sway, [0, 6.9, 0]);
+    let ball = null; if (o.damper) { ball = group(sway, [0, 5.3, 0]); mesh(new THREE.CylinderGeometry(.02, .02, .8, 6), clay('#333'), ball, [0, -.4, 0]); mesh(S(.35, 20, 14), glossy('#ffd166', { metal: .4 }), ball, [0, -.85, .9]); }
+    return (lt, t) => { const amp = o.damper ? .06 * Math.max(.25, 1 - lt / 4) : .09; sway.rotation.z = Math.sin(t * 2) * amp; if (ball) ball.rotation.z = -Math.sin(t * 2) * .5; }; };
+
+  P.bike = (root, o) => { const g = group(root); const m = clay(o.color || '#3a86ff'), tire = clay('#2b2d42');
+    const wheels = [-1, 1].map(s => { const w = group(g, [s * 1.1, .7, 0]); mesh(new THREE.TorusGeometry(.65, .08, 10, 28), tire, w); for (let k = 0; k < 4; k++) mesh(new THREE.BoxGeometry(1.25, .03, .03), clay('#ccc'), w).rotation.z = k * Math.PI / 4; return w; });
+    const bar = (a, b) => { const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b); const c = mesh(new THREE.CylinderGeometry(.06, .06, A.distanceTo(B), 8), m, g); c.position.copy(A.clone().add(B).multiplyScalar(.5)); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize()); };
+    bar([-1.1, .7, 0], [0, .8, 0]); bar([0, .8, 0], [.8, 1.6, 0]); bar([-.5, 1.6, 0], [.8, 1.6, 0]); bar([-1.1, .7, 0], [-.5, 1.6, 0]); bar([1.1, .7, 0], [.8, 1.6, 0]); bar([.8, 1.6, 0], [.65, 2.0, 0]);
+    mesh(new THREE.BoxGeometry(.5, .1, .25), clay('#222'), g, [-.55, 1.72, 0]); mesh(new THREE.CylinderGeometry(.04, .04, .8, 8), clay('#222'), g, [.65, 2.0, 0]).rotation.x = Math.PI / 2;
+    return (lt, t) => { wheels.forEach(w => w.rotation.z = -t * (o.spin ?? 4)); g.rotation.x = o.wobble ? Math.sin(t * 1.5) * .12 : 0; }; };
+
+  P.robot = (root, o) => { const g = group(root); const m = glossy('#dfe6ee'), dk = clay('#2b2d42');
+    mesh(new THREE.BoxGeometry(1.4, 1.2, 1), m, g, [0, 1.0, 0]); const head = group(g, [0, 2.1, 0]); mesh(new THREE.BoxGeometry(1.1, .8, .8), m, head);
+    const vis = mesh(new THREE.BoxGeometry(.9, .35, .05), dk, head, [0, .05, .41]); const eyes = [-1, 1].map(s => mesh(S(.08, 10, 8), clay('#4cc9f0', { emissive: '#4cc9f0', ei: 1.2, smooth: true }), head, [s * .2, .05, .45]));
+    mesh(new THREE.CylinderGeometry(.03, .03, .4, 6), dk, head, [0, .6, 0]); const bulb = mesh(S(.1, 10, 8), clay('#ff4d6d', { emissive: '#ff4d6d', ei: 1, smooth: true }), head, [0, .85, 0]);
+    [-1, 1].forEach(s => mesh(new THREE.CapsuleGeometry(.15, .6, 6, 10), m, g, [s * .9, 1.0, 0]));
+    [-1, 1].forEach(s => mesh(new THREE.BoxGeometry(.35, .5, .4), dk, g, [s * .35, .25, 0]));
+    return (lt, t) => { head.rotation.y = Math.sin(t * 1.2) * .25; bulb.material.emissiveIntensity = .6 + Math.abs(Math.sin(t * 4)); eyes.forEach(e => e.scale.y = Math.sin(t * 2.3) > .97 ? .2 : 1); }; };
+
+  P.led = (root, o) => { const g = group(root); const col = o.color || '#ff3b3b';
+    const dome = mesh(new THREE.CapsuleGeometry(.45, .5, 10, 20), clay(col, { opacity: .8, emissive: col, ei: 1, unique: true, smooth: true }), g, [0, 1.3, 0]);
+    mesh(new THREE.CylinderGeometry(.55, .55, .12, 20), clay(col, { smooth: true }), g, [0, .9, 0]); [-1, 1].forEach(s => mesh(new THREE.CylinderGeometry(.04, .04, s > 0 ? 1.2 : .9, 6), clay('#bbb'), g, [s * .2, s > 0 ? .3 : .45, 0]));
+    const glow = mesh(S(1, 16, 12), clay(col, { opacity: .18, emissive: col, ei: 1, unique: true, smooth: true }), g, [0, 1.3, 0]); glow.castShadow = false;
+    return (lt, t) => { const on = o.off ? 0 : ease((lt - (o.at || .3)) / .3); dome.material.emissiveIntensity = on * 1.4; glow.visible = on > .1; glow.scale.setScalar(1 + Math.sin(t * 5) * .05); }; };
 
   // ---------------- motion wrapper ----------------
   function motion(g, base, a, lt, t, o) {
