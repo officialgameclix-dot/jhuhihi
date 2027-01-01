@@ -37,9 +37,9 @@ Dialogue is never synthesised. `audio/mix.py` lists every recording that is miss
 
 ## State
 
-Built: bus stand, country road, the red bus inside and out, seven people (Nikhil, conductor, four passengers, the man with the sign), planted walking and boarding, lip movement timed to the dialogue, phone, sign, fog, wet-ground reflections. Episodes: visual preview, episode 1 (`ep1`).
+Built: bus stand, country road, the red bus inside and out, seven people (Nikhil, conductor, four passengers, the man with the sign), planted walking and boarding, lip movement timed to the dialogue, phone, sign, the stopped wristwatch, the ticket, lamp failure, fog, wet-ground reflections. Episodes: visual preview, episode 1 (`ep1`), episode 2 (`ep2`).
 
-Not built yet: dhaba and its owner, abandoned stop, the entity, episodes 2–6. No voice recordings exist; episode 1 needs six (`data/dialogue/ep1.json`).
+Not built yet: dhaba and its owner, abandoned stop, the entity, episodes 3–6. No voice recordings exist; episode 1 needs six (`data/dialogue/ep1.json`), episode 2 has no spoken lines.
 
 Subtitles, dialogue and sound cues may name a `shot`; `at` then counts from the start of that shot, so changing a shot's length moves them with it.
 
@@ -48,4 +48,4 @@ Subtitles, dialogue and sound cues may name a `shot`; `at` then counts from the 
 - Bodies, faces, hair and some clothes: MakeHuman data (CC0), shaped and re-rigged by `tools/build_characters.py`. Sari, shawl, backpack, hair strands and moustaches are made in this project.
 - Surfaces: Poly Haven (CC0). Foliage photographs and leaks: ambientCG (CC0).
 - Lettering: Tiro Devanagari Hindi (SIL Open Font Licence).
-- Sound effects: generated with ElevenLabs. Drone, hum and riser are synthesised in `audio/mix.py`.
+- Sound effects: generated with ElevenLabs. Drone, hum, riser, watch tick, lamp relay and footsteps are synthesised in `audio/mix.py`.

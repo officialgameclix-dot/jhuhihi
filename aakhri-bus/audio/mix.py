@@ -13,6 +13,8 @@ def synth(n,d):
     if n=='drone':return sum(a*np.sin(2*np.pi*f*t+2*np.sin(t*w)) for f,a,w in((41,1,.31),(61.6,.55,.23),(82.7,.3,.41),(123.9,.12,.17)))
     if n=='hum':return sum(a*np.sin(2*np.pi*f*t) for f,a in((100,1),(200,.5),(300,.35),(600,.14),(1200,.05)))+.05*rs.normal(size=len(t))
     if n=='step':e=np.exp(-t*34);return (rs.normal(size=len(t))*e*.8+np.sin(2*np.pi*82*t)*np.exp(-t*26)*1.6)*np.minimum(t/.004,1)+.25*np.roll(rs.normal(size=len(t))*np.exp(-t*50),int(.07*SR))
+    if n=='tick':return rs.normal(size=len(t))*np.exp(-t*700)*.6+np.sin(2*np.pi*4300*t)*np.exp(-t*420)+.5*np.sin(2*np.pi*2100*t)*np.exp(-t*260)
+    if n=='relay':return rs.normal(size=len(t))*np.exp(-t*160)+np.sin(2*np.pi*190*t)*np.exp(-t*45)*1.2
     if n=='rise':k=t/d;return np.sin(2*np.pi*np.cumsum(46+70*k**3)/SR)*k**2+.5*sosfilt(butter(2,[300,1400],'band',fs=SR,output='sos'),rs.normal(size=len(t)))*k**3
 for c in E.get('sound',[]):
     p=f"{R}/audio/sfx/{c['src']}.mp3";at=AT(c);d=c.get('dur',D-at);a=int(c.get('from',0)*SR);x=(load(p)[a:a+int(d*SR)] if os.path.exists(p) else synth(c['src'],d))
