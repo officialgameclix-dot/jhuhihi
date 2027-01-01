@@ -33,7 +33,16 @@ The character models (`assets/characters/*.glb`) are not in the repository yet, 
 | Dialogue timing, and the recordings it needs | `data/dialogue/<episode>.json` → `audio/voice/<id>.wav` |
 | The cast: face, skin, hair, clothes | `tools/build_characters.py` |
 
-Dialogue is never synthesised. `audio/mix.py` lists every recording that is missing and leaves silence in its place.
+All voices are AI voices made with ElevenLabs (`eleven_v4`). No person recorded these lines. `audio/voice_prep.py <folder of raw takes>` picks the takes, trims them and adds the room, then writes `audio/voice/<id>.wav`; `audio/mix.py` lists every recording that is missing and leaves silence in its place.
+
+| Part | ElevenLabs voice |
+| --- | --- |
+| Narrator | Prakash – Cinematic Narrator |
+| Nikhil | Krishan Arora |
+| Conductor | ZADOK |
+| Schoolboy | Mishi (a child-like voice) |
+| Friend on the phone | Harsh |
+| Dhaba owner | Swastik M |
 
 ## State
 

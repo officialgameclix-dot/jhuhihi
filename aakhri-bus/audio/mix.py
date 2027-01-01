@@ -22,12 +22,15 @@ for c in E.get('sound',[]):
     if 'hp' in c:x=sosfilt(butter(2,c['hp'],'high',fs=SR,output='sos'),x)
     x=x*10**(c['gain']/20)/np.sqrt((x**2).mean()+1e-12);n=len(x);e=np.ones(n);i,o=int(c.get('in',.02)*SR),int(c.get('out',.02)*SR);e[:i]*=np.linspace(0,1,i);e[n-o:]*=np.linspace(1,0,o);x*=e
     q=c.get('pan',[0,0]);q=np.linspace(q[0],q[1],n);s=int(at*SR);n=min(n,N-s);th=(q[:n]+1)*np.pi/4;M[0,s:s+n]+=x[:n]*np.cos(th)*1.414;M[1,s:s+n]+=x[:n]*np.sin(th)*1.414
-missing=[]
+missing=[];V=np.zeros((2,N))
 f=f'{R}/data/dialogue/{ep}.json'
 for l in(json.load(open(f)) if os.path.exists(f) else []):
     p=f"{R}/audio/voice/{l['id']}.wav"
     if not os.path.exists(p):missing.append(l['id']);continue
-    x=load(p);x*=10**(-17/20)/np.sqrt((x**2).mean()+1e-12);s=int(AT(l)*SR);n=min(len(x),N-s);M[:,s:s+n]+=x[:n]
+    x=load(p);e=np.sqrt(np.convolve(x[::48]**2,np.ones(50)/50,'same'));x*=10**(l.get('gain',-16)/20)/np.sqrt((e[e>e.max()*.15]**2).mean()+1e-12);s=int(AT(l)*SR);n=min(len(x),N-s)  # level of the spoken parts only
+    u=np.arange(N)/SR;a,b=s/SR,(s+n)/SR;M*=10**(-5/20*np.clip(np.minimum((u-a+.3)/.3,(b+.5-u)/.5),0,1))  # everything else steps back under the line
+    V[:,s:s+n]+=x[:n]
+M+=V
 if 'hardCut' in E:s=int(E['hardCut']*SR);M[:,s:]=0;M[:,s-240:s]*=np.linspace(1,0,240)
 pk=np.abs(resample_poly(M,4,1,axis=1)).max();g=min(1,10**(-2/20)/pk);M*=g;os.makedirs(R+'/out',exist_ok=True)
 subprocess.run(['ffmpeg','-v','error','-y','-f','f32le','-ar',str(SR),'-ac','2','-i','-','-c:a','pcm_s24le',f'{R}/out/{ep}.wav'],input=M.T.astype(np.float32).tobytes(),check=True)
