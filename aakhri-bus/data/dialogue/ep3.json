@@ -1,0 +1,6 @@
+[
+{"id": "ep3_nikhil_01", "shot": "ask", "at": 0.7},
+{"id": "ep3_conductor_01", "shot": "cond", "at": 2.0},
+{"id": "ep3_nikhil_02", "shot": "call", "at": 1.1},
+{"id": "ep3_friend_01", "shot": "friend", "at": 1.0, "gain": -18},
+{"id": "ep3_narr_01", "shot": "road", "at": 0.5, "gain": -15}]

@@ -1,0 +1,9 @@
+[
+{"kind": "title", "shot": "lights", "at": 0.4, "d": 2.6, "text": "आखिरी टिकट\nभाग 6"},
+{"kind": "dialogue", "shot": "cond", "at": 0.95, "d": 2.7, "text": "आ जाओ।\nआपकी सीट खाली है।"},
+{"kind": "dialogue", "shot": "no", "at": 0.75, "d": 2.5, "text": "नहीं… मैं नहीं आऊँगा।"},
+{"kind": "dialogue", "shot": "boy", "at": 1.15, "d": 3.7, "text": "भैया… इस बार हमें\nअकेला मत छोड़ना।"},
+{"kind": "title", "shot": "end", "at": 0.3, "d": 2.5, "text": "आखिरी बस\nसमाप्त"},
+{"kind": "dialogue", "shot": "lights", "at": 1.45, "d": 3.0, "text": "और फिर… बस लौट आई।"},
+{"kind": "dialogue", "shot": "gone", "at": 0.75, "d": 4.3, "text": "कहते हैं… आखिरी बस\nआज भी चलती है।"},
+{"kind": "dialogue", "shot": "gone", "at": 5.05, "d": 3.2, "text": "हर रात…\nउसी रास्ते पर।"}]

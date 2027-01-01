@@ -1,0 +1,7 @@
+[
+{"kind": "title", "shot": "wide", "at": 0.5, "d": 3.8, "text": "पुरानी खबर\nभाग 5"},
+{"kind": "dialogue", "shot": "ask", "at": 0.85, "d": 3.1, "text": "चाचा, देवगढ़\nकितनी दूर है?"},
+{"kind": "dialogue", "shot": "owner", "at": 1.05, "d": 1.25, "text": "देवगढ़?"},
+{"kind": "dialogue", "shot": "owner", "at": 2.35, "d": 3.1, "text": "वो गाँव तो अठारह साल\nसे वीरान है।"},
+{"kind": "dialogue", "shot": "n_four", "at": 0.75, "d": 2.9, "text": "ये चारों… बस में थे।"},
+{"kind": "dialogue", "shot": "wide", "at": 0.45, "d": 4.7, "text": "उस रात… पूरी सड़क पर\nएक ही बत्ती जल रही थी।"}]

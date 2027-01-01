@@ -1,0 +1,6 @@
+[
+{"id": "ep6_conductor_01", "shot": "cond", "at": 1.0},
+{"id": "ep6_nikhil_01", "shot": "no", "at": 0.8},
+{"id": "ep6_boy_01", "shot": "boy", "at": 1.2},
+{"id": "ep6_narr_01", "shot": "lights", "at": 1.5, "gain": -15},
+{"id": "ep6_narr_02", "shot": "gone", "at": 0.8, "gain": -15}]

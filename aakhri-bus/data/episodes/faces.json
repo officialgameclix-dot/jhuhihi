@@ -1,0 +1,58 @@
+{"title":"आखिरी बस","fps":30,"hardCut":5.00,
+"shots":[
+{"id":"elder","dur":1,
+  "look":"cabin",
+  "stand":false,
+  "reflect":false,
+  "cam":{"pos": [6, 1.35, 1.35], "look": [6, 1.33, 0], "fov": 22, "focusOn": "elder", "shake": 0},
+  "tracks":{},
+  "torch":{"pos": [6.5, 2.25, 1.5], "look": [6, 1.45, 0], "a": 0.5, "k": 0.1},
+  "cast":[
+    {"who": "elder", "x": 6, "z": 0, "turn": 0, "seed": 3, "face": {"blink": 0}, "noPack": true}],
+  "grade":{"ex": 1.6, "hemi": 0.6, "fog": 0.004, "haze": 0.001}},
+
+{"id":"woman","dur":1,
+  "look":"cabin",
+  "stand":false,
+  "reflect":false,
+  "cam":{"pos": [6, 1.27, 1.35], "look": [6, 1.25, 0], "fov": 22, "focusOn": "woman", "shake": 0},
+  "tracks":{},
+  "torch":{"pos": [6.5, 2.17, 1.5], "look": [6, 1.3699999999999999, 0], "a": 0.5, "k": 0.1},
+  "cast":[
+    {"who": "woman", "x": 6, "z": 0, "turn": 0, "seed": 3, "face": {"blink": 0}, "noPack": true}],
+  "grade":{"ex": 1.6, "hemi": 0.6, "fog": 0.004, "haze": 0.001}},
+
+{"id":"boy","dur":1,
+  "look":"cabin",
+  "stand":false,
+  "reflect":false,
+  "cam":{"pos": [6, 1.05, 1.35], "look": [6, 1.03, 0], "fov": 22, "focusOn": "boy", "shake": 0},
+  "tracks":{},
+  "torch":{"pos": [6.5, 1.95, 1.5], "look": [6, 1.15, 0], "a": 0.5, "k": 0.1},
+  "cast":[
+    {"who": "boy", "x": 6, "z": 0, "turn": 0, "seed": 3, "face": {"blink": 0}, "noPack": true}],
+  "grade":{"ex": 1.6, "hemi": 0.6, "fog": 0.004, "haze": 0.001}},
+
+{"id":"youth","dur":1,
+  "look":"cabin",
+  "stand":false,
+  "reflect":false,
+  "cam":{"pos": [6, 1.4100000000000001, 1.35], "look": [6, 1.3900000000000001, 0], "fov": 22, "focusOn": "youth", "shake": 0},
+  "tracks":{},
+  "torch":{"pos": [6.5, 2.31, 1.5], "look": [6, 1.51, 0], "a": 0.5, "k": 0.1},
+  "cast":[
+    {"who": "youth", "x": 6, "z": 0, "turn": 0, "seed": 3, "face": {"blink": 0}, "noPack": true}],
+  "grade":{"ex": 1.6, "hemi": 0.6, "fog": 0.004, "haze": 0.001}},
+
+{"id":"nikhil","dur":1,
+  "look":"cabin",
+  "stand":false,
+  "reflect":false,
+  "cam":{"pos": [6, 1.4000000000000001, 1.35], "look": [6, 1.3800000000000001, 0], "fov": 22, "focusOn": "nikhil", "shake": 0},
+  "tracks":{},
+  "torch":{"pos": [6.5, 2.3, 1.5], "look": [6, 1.5, 0], "a": 0.5, "k": 0.1},
+  "cast":[
+    {"who": "nikhil", "x": 6, "z": 0, "turn": 0, "seed": 3, "face": {"blink": 0}, "noPack": true}],
+  "grade":{"ex": 1.6, "hemi": 0.6, "fog": 0.004, "haze": 0.001}}],
+"sound":[
+]}

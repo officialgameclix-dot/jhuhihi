@@ -1,0 +1,7 @@
+[
+{"kind": "title", "shot": "road", "at": 0.4, "d": 3.3, "text": "टिकट नंबर 13\nभाग 3"},
+{"kind": "dialogue", "shot": "ask", "at": 0.6, "d": 3.1, "text": "भाई साहब…\nये टिकट किसकी है?"},
+{"kind": "dialogue", "shot": "cond", "at": 1.95, "d": 2.7, "text": "जिसकी थी,\nवो उतर गया।"},
+{"kind": "dialogue", "shot": "call", "at": 1.05, "d": 2.9, "text": "यार… आज तारीख\nक्या है?"},
+{"kind": "dialogue", "shot": "friend", "at": 0.95, "d": 2.9, "text": "आज 17 जुलाई 2008 है।"},
+{"kind": "dialogue", "shot": "road", "at": 0.45, "d": 3.5, "text": "कुछ टिकटें…\nसफ़र के लिए नहीं होतीं।"}]

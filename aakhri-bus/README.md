@@ -41,14 +41,22 @@ All voices are AI voices made with ElevenLabs (`eleven_v4`). No person recorded 
 | Nikhil | Krishan Arora |
 | Conductor | ZADOK |
 | Schoolboy | Mishi (a child-like voice) |
+| Young passenger | voice id `6k85T6JiRBMgBaD2eTKu` |
 | Friend on the phone | Harsh |
 | Dhaba owner | Swastik M |
 
 ## State
 
-Built: bus stand, country road, the red bus inside and out, seven people (Nikhil, conductor, four passengers, the man with the sign), planted walking and boarding, lip movement timed to the dialogue, phone, sign, the stopped wristwatch, the ticket, lamp failure, fog, wet-ground reflections. Episodes: visual preview, episode 1 (`ep1`), episode 2 (`ep2`).
+All six episodes are written, animated and mixed: `ep1` to `ep6`, plus `preview` and `faces` (the cast portraits used in the newspaper clipping).
 
-Not built yet: dhaba and its owner, abandoned stop, the entity, episodes 3–6. No voice recordings exist; episode 1 needs six (`data/dialogue/ep1.json`), episode 2 has no spoken lines.
+Places: bus stand, country road, the red bus inside and out, the ruined Devgarh stop, the roadside dhaba with its stove and the old newspaper clipping. Cast: Nikhil, conductor, four passengers, the man with the sign, the dhaba owner.
+
+Known limits:
+
+- The voices are AI voices.
+- Lips follow the loudness of each recording, not its exact sounds. In episode 1 they stop a little before three of the lines end.
+- Episodes 1 and 2 were rendered at 1080×1920. Episodes 3 to 6 were rendered at 720×1280 and enlarged for the first delivery; render them at 1080 for full detail.
+- There is no separate creature. The story is told through the passengers, the ticket and the clipping.
 
 Subtitles, dialogue and sound cues may name a `shot`; `at` then counts from the start of that shot, so changing a shot's length moves them with it.
 
