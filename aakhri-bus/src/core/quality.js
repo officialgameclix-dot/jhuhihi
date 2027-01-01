@@ -1,0 +1,2 @@
+// High is what the film is rendered at. Medium and Low are for live preview on ordinary GPUs.
+export const QUALITY={high:{tex:1024,msaa:4,refl:.62,reflMsaa:4,vol:4,steps:17,ao:10,dof:24,shadow:2048,lantern:768,far:1,cover:1},medium:{tex:1024,msaa:2,refl:.45,reflMsaa:2,vol:4,steps:12,ao:7,dof:16,shadow:1536,lantern:512,far:.6,cover:.6},low:{tex:512,msaa:0,refl:.3,reflMsaa:0,vol:6,steps:8,ao:5,dof:10,shadow:1024,lantern:256,far:.3,cover:.3}};

@@ -1,0 +1,1 @@
+{"name":"aakhri-bus","private":true,"type":"module","scripts":{"preview":"node tools/server.mjs"},"dependencies":{"@fontsource/tiro-devanagari-hindi":"^6.0.1","three":"^0.188.0"}}
