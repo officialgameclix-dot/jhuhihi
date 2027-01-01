@@ -113,7 +113,8 @@ def weave(col,border,stripe=0,N=512):
     return jpg(Image.fromarray((np.clip(a,0,1)**(1/2.2)*255).astype(np.uint8)))
 def facemask(P):  # where a beard grows, from the face's own proportions
     h=W[:,ID['head']]+W[:,ID['jaw']]+sum(W[:,i] for i in range(NB) if under(i,ID['jaw']) or under(i,ID['head']));nz=P[P[:,2].argmax()] ;f=P[(h>.5)];ey=P[(W[:,ID['eye.L']]>.5)].mean(0);chin=f[(abs(f[:,0])<.15)&(f[:,2]>ey[2]-.3)];chin=chin[chin[:,1]<ey[1]-.6];cy=chin[chin[:,2]>ey[2]-.2][:,1].min();L=ey[1]-cy;q=(ey[1]-P[:,1])/L;x=abs(P[:,0]);z=P[:,2]-ey[2]
-    sm=lambda a,b,v:np.clip((v-a)/(b-a),0,1)**2*(3-2*np.clip((v-a)/(b-a),0,1));jaw=sm(.50,.72,q+.16*sm(.25,.75,x))*(1-sm(1.25,1.5,q))*sm(-1.15,-.55,z)*(h>.4);lip=sm(.475,.53,q)*(1-sm(.60,.635,q))*(1-sm(.27,.37,x))*(z>-.1);mouth=np.exp(-((q-.70)/.065)**2)*(x<.30)*(z>-.1);return np.clip(jaw*(1-mouth),0,1),lip,q
+    D=np.zeros_like(P);add(D,'expression/units/caucasian/mouth-open',1);line=q[(x<.12)&(D[:,1]<-.15)&(z>.1)].min()-.632
+    sm=lambda a,b,v:np.clip((v-a)/(b-a),0,1)**2*(3-2*np.clip((v-a)/(b-a),0,1));jaw=sm(.50,.72,q+.16*sm(.25,.75,x))*(1-sm(1.25,1.5,q))*sm(-1.15,-.55,z)*(h>.4);lip=sm(.475,.53,q-line)*(1-sm(.59,.625,q-line))*(1-sm(.19,.38,x))*(z>-.1);mouth=np.exp(-((q-line-.70)/.065)**2)*(x<.30)*(z>-.1);return np.clip(jaw*(1-mouth),0,1),lip,q
 # ---------- glb
 class GLB:
     def __init__(s):
@@ -176,6 +177,20 @@ def drapeV(V,J,kind,seed):
     keep=W;W=np.concatenate([W,np.zeros((len(V)-len(W),NB))])
     try:return drape(V,J,kind,seed)
     finally:W=keep
+def loop(Q,T,uv,w,relax=0):
+    """evens out skin weights and folds, then one step of Loop subdivision, so collars and sleeves keep round edges"""
+    n=len(Q);V=T[...,0];E=np.concatenate([V[:,[0,1]],V[:,[1,2]],V[:,[2,0]]]);O=np.concatenate([V[:,2],V[:,0],V[:,1]]);UE=np.concatenate([T[:,[0,1],1],T[:,[1,2],1],T[:,[2,0],1]]);e,inv,cnt=np.unique(np.sort(E,1),axis=0,return_inverse=True,return_counts=True);inv=inv.reshape(-1);deg=np.bincount(e.ravel(),minlength=n).astype(float);bd=np.zeros(n,bool);be=e[cnt==1];bd[be.ravel()]=True
+    def nb(X,ed):
+        a=np.zeros_like(X);np.add.at(a,ed[:,0],X[ed[:,1]]);np.add.at(a,ed[:,1],X[ed[:,0]]);return a
+    Q,w=Q.copy(),w.copy();dg=np.maximum(deg,1)[:,None];bg=np.maximum(np.bincount(be.ravel(),minlength=n),1)[:,None]
+    Q=Q+normals(Q,V)*.045
+    for _ in range(relax):w=.5*w+.5*nb(w,e)/dg
+    for k in range(min(relax,4)):
+        for f in(.5,-.45):Q=Q+f*np.where(bd[:,None],nb(Q,be)/bg-Q,nb(Q,e)/dg-Q)
+    def up(X):
+        o=np.zeros((len(e),X.shape[1]));np.add.at(o,inv,X[O]);m=X[e].sum(1);i=(cnt==2)[:,None];mid=np.where(i,.375*m+.125*o,.5*m);b=.375/dg*np.ones_like(dg);old=np.where(bd[:,None],.75*X+.25*nb(X,be)/bg,X*(1-b*dg)+b*nb(X,e));return np.concatenate([old,mid])
+    ue,ui=np.unique(np.sort(UE,1),axis=0,return_inverse=True);ui=ui.reshape(-1);f=len(V);pm=n+inv.reshape(3,f).T;um=len(uv)+ui.reshape(3,f).T;A=np.stack([T[...,0],T[...,1]],-1);B=np.stack([pm,um],-1)
+    T2=np.concatenate([np.stack([A[:,0],B[:,0],B[:,2]],1),np.stack([A[:,1],B[:,1],B[:,0]],1),np.stack([A[:,2],B[:,2],B[:,1]],1),np.stack([B[:,0],B[:,1],B[:,2]],1)]);return up(Q),T2,np.concatenate([uv,uv[ue].mean(1)]),up(w)
 def build(name,c):
     P=shape(c);g=GLB();HX={}
     for k,v in EX.items():
@@ -192,6 +207,7 @@ def build(name,c):
         m=next(x for x in CAT['outfits'] if x['id']==o['id'])['material'];t=img(m['dye'] if o.get('dye',True) else m['diffuse']).convert('RGB')
         if 'gain' in o:t=Image.fromarray(np.clip(np.asarray(t,float)*o['gain'],0,255).astype(np.uint8))
         proxy('outfit',o['id'],dict(name='cloth',map=jpg(t),normal=jpg(img(m['normal'])) if 'normal' in m else None,rough=.92,top=o.get('top'),bottom=o.get('bottom')))
+        if c.get('relax'):k,Q,T,uv,w,mo,mt=parts[-1];parts[-1]=(k,*loop(Q,T,uv,w,c['relax']),mo,mt)
     m=next(x for x in CAT['shoes'] if x['id']==c['shoes'])['material'];sh=proxy('shoes',c['shoes'],dict(name='shoe',map=jpg(img(m['diffuse'])),rough=.6,tint=c.get('shoeTint',[.35,.3,.27])))
     hm=next(x for x in CAT['hair'] if x['id']==c['hair'])['material'];a=np.asarray(img(hm['diffuse']).convert('RGBA'),float)/255;l=a[...,:3].mean(-1);l=l/max(l[a[...,3]>.5].mean(),1e-3);rgb=np.clip(l[...,None]*np.array(c['hairCol']),0,1)**(1/2.2)
     proxy('hair',c['hair'],dict(name='hair',map=png(Image.fromarray((np.dstack([rgb,a[...,3]])*255).astype(np.uint8))),rough=.55,alpha=True))
@@ -244,8 +260,9 @@ CAST={
  'conductor':dict(gender=1,age=52,race=IN,muscle=.42,weight=.70,height=.46,skin=mm,tone=[.58,.54,.50],outfit=[dict(id='male_casualsuit01',top=KH,bottom=[.27,.21,.125],gain=1.25)],shoes='shoes02',hair='short04',hairCol=[.030,.028,.027],brow='eyebrow007',beard=(.45,[.40,.42,.45]),moustache=(1.15,[.030,.027,.025]),mod={'head/head-round':.5,'neck/neck-double-incr':.6,'nose/nose-width2-incr':.5,'nose/nose-hump-incr':.4,'*eyes/eye-bag-incr':.8,'*cheek/cheek-volume-incr':.4}),
  'elder':dict(gender=1,age=76,race=IN,muscle=.25,weight=.32,height=.42,skin=om,tone=[.60,.56,.53],outfit=[dict(id='male_casualsuit03',top=[.50,.47,.40],bottom=[.50,.48,.43],gain=1.4)],shoes='shoes02',hair='short04',hairCol=[.34,.33,.31],brow='eyebrow003',browCol=GR,pore=13,beard=(.30,[1.5,1.5,1.5]),moustache=(1.1,GR),cloth=[('shawl',[.085,.075,.065],None,9)],mod={'head/head-age-incr':.7,'*cheek/cheek-inner-decr':.7,'*eyes/eye-bag-incr':1,'nose/nose-hump-incr':.5,'nose/nose-scale-vert-incr':.4}),
  'woman':dict(gender=0,age=46,race=IN,muscle=.4,weight=.58,height=.42,skin=mf,tone=[.66,.62,.59],outfit=[dict(id='female_casualsuit02',top=[.10,.02,.022],bottom=[.10,.02,.022])],shoes='shoes03',hair='rehmanpolanski_hair_bun_brown',hairCol=BL,brow='eyebrow004',strand=(7000,.62),cloth=[('skirt',[.105,.022,.022],[.42,.27,.10],0),('hood',[.105,.022,.022],[.42,.27,.10],0)],mod={'head/head-round':.3,'*eyes/eye-bag-incr':.5}),
- 'boy':dict(gender=1,age=10.5,race=IN,muscle=.45,weight=.42,height=.5,skin=ym,tone=[.68,.65,.62],outfit=[dict(id='male_casualsuit01',top=[.56,.56,.54],bottom=[.022,.030,.065],gain=1.4)],shoes='shoes02',hair='short02',hairCol=BL,brow='eyebrow001',browlift=.055,beltw=1.6,belt=.06,mod={'*eyes/eye-scale-incr':.55,'head/head-round':.5,'head/head-age-decr':.6,'*cheek/cheek-volume-incr':.5,'nose/nose-scale-vert-decr':.2}),
+ 'boy':dict(relax=8,gender=1,age=10.5,race=IN,muscle=.45,weight=.42,height=.5,skin=ym,tone=[.68,.65,.62],outfit=[dict(id='male_casualsuit01',top=[.56,.56,.54],bottom=[.022,.030,.065],gain=1.4)],shoes='shoes02',hair='short02',hairCol=BL,brow='eyebrow001',browlift=.055,beltw=1.6,belt=.06,mod={'*eyes/eye-scale-incr':.55,'head/head-round':.5,'head/head-age-decr':.6,'*cheek/cheek-volume-incr':.5,'nose/nose-scale-vert-decr':.2}),
  'youth':dict(gender=1,age=22,race=IN,muscle=.5,weight=.40,height=.56,skin=ym,tone=[.54,.50,.47],outfit=[dict(id='male_casualsuit03',dye=False,gain=.75)],shoes='shoes05',hair='short01',hairCol=BL,brow='eyebrow005',beard=(.5,[.30,.31,.34]),mod={'head/head-rectangular':.4,'nose/nose-width2-incr':.3,'chin/chin-width-incr':.3}),
+ 'signman':dict(relax=4,gender=1,age=58,race=IN,muscle=.35,weight=.36,height=.50,skin=om,tone=[.46,.42,.39],outfit=[dict(id='male_casualsuit03',top=[.17,.155,.13],bottom=[.20,.19,.165],gain=1.3)],shoes='shoes02',hair='short04',hairCol=[.10,.095,.09],brow='eyebrow003',browCol=[.06,.055,.05],beard=(.55,[.40,.40,.42]),moustache=(1.0,[.10,.095,.09]),cloth=[('hood',[.060,.056,.052],None,0)],mod={'head/head-oval':.5,'*cheek/cheek-inner-decr':.8,'*eyes/eye-bag-incr':.8,'nose/nose-scale-vert-incr':.4}),
 }
 if __name__=='__main__':
     for n in(sys.argv[2:] or CAST):build(n,CAST[n])

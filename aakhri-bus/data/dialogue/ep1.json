@@ -1,0 +1,7 @@
+[
+{"id": "ep1_conductor_01", "shot": "ask", "at": 1.2, "max": 1.9, "text": "कहाँ जाना है?"},
+{"id": "ep1_nikhil_01", "shot": "answer", "at": 0.9, "max": 1.6, "text": "पिपलिया गाँव।"},
+{"id": "ep1_conductor_02", "shot": "sit", "at": 0.9, "max": 3.0, "text": "बैठ जाओ। आखिरी बस है।"},
+{"id": "ep1_nikhil_02", "shot": "road_q", "at": 1.1, "max": 2.5, "text": "भाई साहब, ये कौन सा रास्ता है?"},
+{"id": "ep1_conductor_03", "shot": "reply", "at": 1.9, "max": 3.5, "text": "आपको जहाँ जाना है, बस वहीं जा रही है।"},
+{"id": "ep1_boy_01", "shot": "boy", "at": 1.9, "max": 3.2, "text": "भैया… आपको भी ये बस पहली बार मिली है क्या?"}]

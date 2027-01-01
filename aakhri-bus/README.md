@@ -37,9 +37,11 @@ Dialogue is never synthesised. `audio/mix.py` lists every recording that is miss
 
 ## State
 
-Built: bus stand, country road, the red bus inside and out, six people (Nikhil, conductor, four passengers), fog, wet-ground reflections, the visual preview.
+Built: bus stand, country road, the red bus inside and out, seven people (Nikhil, conductor, four passengers, the man with the sign), planted walking and boarding, lip movement timed to the dialogue, phone, sign, fog, wet-ground reflections. Episodes: visual preview, episode 1 (`ep1`).
 
-Not built yet: dhaba and its owner, abandoned stop, the man with the sign, the entity, episodes 1–6, all voice recordings.
+Not built yet: dhaba and its owner, abandoned stop, the entity, episodes 2–6. No voice recordings exist; episode 1 needs six (`data/dialogue/ep1.json`).
+
+Subtitles, dialogue and sound cues may name a `shot`; `at` then counts from the start of that shot, so changing a shot's length moves them with it.
 
 ## Sources
 
