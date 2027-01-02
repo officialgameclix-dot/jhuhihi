@@ -47,7 +47,7 @@ All voices are AI voices made with ElevenLabs (`eleven_v4`). No person recorded 
 
 ## State
 
-All six episodes are written, animated and mixed: `ep1` to `ep6`, plus `preview` and `faces` (the cast portraits used in the newspaper clipping).
+All six episodes are written, animated and mixed: `ep1` to `ep6`, plus `preview` and `faces` (the cast portraits used in the newspaper clipping). The finished videos are in `episodes/`.
 
 Places: bus stand, country road, the red bus inside and out, the ruined Devgarh stop, the roadside dhaba with its stove and the old newspaper clipping. Cast: Nikhil, conductor, four passengers, the man with the sign, the dhaba owner.
 
