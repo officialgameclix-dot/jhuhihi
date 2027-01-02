@@ -1,0 +1,78 @@
+[
+  {
+    "slug": "01-jet-engine-speed-limit",
+    "title": "Why Do Jet Engines Have a Speed Limit?",
+    "tag": "JET ENGINES",
+    "bg": ["#7dd3fc", "#fde047"],
+    "beats": [
+      {"say": "Jet engines have a speed limit. And it's not because they're tired.", "props": "✈️", "anim": "zoom", "sticker": "SPEED LIMIT?!"},
+      {"say": "Here's the dumb version. A jet engine is basically a big fan that eats air.", "props": "🌀😋", "anim": "spin", "sticker": "FAN THAT EATS AIR"},
+      {"say": "And the fan blades only like air that's moving slower than the speed of sound.", "props": "🐢💨", "anim": "float"},
+      {"say": "Fly too fast, and air slams into the front at supersonic speed. Shockwaves everywhere. The engine chokes.", "props": "💥😵", "anim": "shake", "sticker": "CHOKE"},
+      {"say": "So fast jets cheat. Specially shaped inlets slow the air down before it ever reaches the fan.", "props": "🚧🐌", "anim": "bounce"},
+      {"say": "But squishing air to slow it down makes it hot. Around Mach three, the incoming air is so hot, the engine can't add much more heat without melting itself.", "props": "🔥🫠", "anim": "shake", "sticker": "TOO HOT"},
+      {"say": "That's why the SR seventy one's engines sent air around the core at top speed, acting partly like a ramjet.", "props": "🛩️", "anim": "zoom"},
+      {"say": "So the limit isn't power. The engine just can't handle air that's too fast and too spicy.", "props": "🌶️✈️", "anim": "bounce", "sticker": "SPICY AIR"}
+    ]
+  },
+  {
+    "slug": "02-coyote-paradox",
+    "title": "Why Killing Coyotes Makes MORE Coyotes",
+    "tag": "THE COYOTE PARADOX",
+    "bg": ["#fdba74", "#fef3c7"],
+    "beats": [
+      {"say": "For over a hundred years, people in America tried to wipe out coyotes. Today, coyotes live in more places than ever.", "props": "🐺📈", "anim": "zoom", "sticker": "WAIT WHAT"},
+      {"say": "Dumb version: a coyote pack is a family business.", "props": "👨‍👩‍👧🐺", "anim": "bounce"},
+      {"say": "Normally one boss couple runs the territory, and usually only they have pups. Numbers stay chill.", "props": "👑🐺", "anim": "float", "sticker": "BOSS COUPLE"},
+      {"say": "Remove the bosses, and the family breaks up. Suddenly more coyotes are pairing off, and everybody's having babies.", "props": "💔➡️💕💕💕", "anim": "shake"},
+      {"say": "Coyotes under pressure also tend to have bigger litters. More pups per mom.", "props": "🍼🍼🍼", "anim": "bounce", "sticker": "MORE PUPS"},
+      {"say": "Then the young ones wander off to find new turf. Which is how coyotes spread from the prairies all the way to New York City.", "props": "🌾➡️🏙️", "anim": "float"},
+      {"say": "So killing coyotes is like trying to fix too many coyotes with... more coyotes.", "props": "🐺🐺🐺🐺", "anim": "spin", "sticker": "OOPS"}
+    ]
+  },
+  {
+    "slug": "03-sharpest-thing-in-the-world",
+    "title": "What's the Sharpest Thing in the World?",
+    "tag": "SHARPNESS",
+    "bg": ["#c4b5fd", "#fbcfe8"],
+    "beats": [
+      {"say": "What's the sharpest thing in the world? Not a katana. Not a razor. Not your group chat.", "props": "🗡️🪒💬", "anim": "shake", "sticker": "SHARPEST?"},
+      {"say": "Dumb version: sharpness is just how tiny the pointy part is.", "props": "📏🤏", "anim": "zoom"},
+      {"say": "A good razor blade's edge is still hundreds of atoms wide. Chunky, honestly.", "props": "🪒", "anim": "float", "sticker": "CHUNKY"},
+      {"say": "Obsidian, which is volcanic glass, can break into an edge only a few nanometers thin. Some surgeons have actually used obsidian scalpels.", "props": "🌋🔪", "anim": "bounce"},
+      {"say": "But the champion is a tungsten needle so sharp, the very tip is one single atom.", "props": "🏆📍", "anim": "zoom", "sticker": "ONE ATOM"},
+      {"say": "Scientists make these for microscopes that basically feel their way across individual atoms.", "props": "🔬⚛️", "anim": "spin"},
+      {"say": "And you can't get sharper than one atom. Unless you sharpen the atom. Please do not sharpen the atom.", "props": "⚛️🚫", "anim": "shake", "sticker": "DON'T"}
+    ]
+  },
+  {
+    "slug": "04-why-geothermal-isnt-everywhere",
+    "title": "Why Isn't Geothermal Energy Everywhere?",
+    "tag": "GEOTHERMAL",
+    "bg": ["#86efac", "#fca5a5"],
+    "beats": [
+      {"say": "The ground under your feet gets really hot. So why isn't every house running on free planet heat?", "props": "🏠🌍🔥", "anim": "zoom", "sticker": "FREE HEAT?"},
+      {"say": "Dumb version: the heat is there. It's just really, really far down.", "props": "⬇️⬇️⬇️", "anim": "float"},
+      {"say": "In most places, the earth only gets about twenty five degrees Celsius hotter for every kilometer you dig.", "props": "🌡️⛏️", "anim": "bounce", "sticker": "+25°C / KM"},
+      {"say": "To make electricity, you want rock hot enough to turn water into strong steam. That usually means drilling several kilometers deep.", "props": "💨⚡", "anim": "float"},
+      {"say": "Drilling through deep, hard, hot rock is slow and super expensive. And a lot of that rock is dry, so there's no water to carry the heat up.", "props": "💸🪨", "anim": "shake", "sticker": "$$$"},
+      {"say": "So geothermal wins where the heat comes up to meet you. Like Iceland, which sits right on a crack between two tectonic plates.", "props": "🇮🇸🌋", "anim": "bounce", "sticker": "ICELAND WINS"},
+      {"say": "Everywhere else, it's like trying to reach the oven by digging through the kitchen floor.", "props": "🍳⛏️", "anim": "spin"}
+    ]
+  },
+  {
+    "slug": "05-why-elephant-toothpaste-explodes",
+    "title": "Why Does Elephant Toothpaste Explode?",
+    "tag": "ELEPHANT TOOTHPASTE",
+    "bg": ["#f9a8d4", "#a5f3fc"],
+    "beats": [
+      {"say": "This is elephant toothpaste. No elephants were involved. No teeth were cleaned.", "props": "🐘🪥", "anim": "zoom", "sticker": "LIES"},
+      {"say": "Dumb version: hydrogen peroxide is basically water with one extra oxygen, and it really wants to get rid of it.", "props": "💧➕🫧", "anim": "float", "sticker": "H₂O₂"},
+      {"say": "On its own, it lets go of that oxygen super slowly.", "props": "🐌", "anim": "float"},
+      {"say": "Add a catalyst, like yeast or potassium iodide, and it lets go almost instantly.", "props": "🧪⚡", "anim": "shake", "sticker": "INSTANT"},
+      {"say": "That dumps a huge amount of oxygen gas all at once. Add dish soap, and all that gas gets trapped in bubbles.", "props": "🧼🫧🫧🫧", "anim": "bounce", "sticker": "FOAM"},
+      {"say": "The reaction also gives off heat, so the foam comes out warm.", "props": "♨️", "anim": "float"},
+      {"say": "So it's not toothpaste. It's soap that got way too excited about oxygen. And don't try the giant version at home. Strong peroxide burns skin.", "props": "🤪🫧", "anim": "bounce", "sticker": "TOO EXCITED"}
+    ]
+  }
+]
